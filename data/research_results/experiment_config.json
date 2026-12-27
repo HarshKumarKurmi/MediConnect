@@ -1,0 +1,110 @@
+{
+  "synthetic": true,
+  "repetitions": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "alpha_candidates": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "selected_alpha": 0.25,
+  "alpha_selection_reason": "Selected by minimum mean calibration load imbalance; unmet allocation rate was the secondary criterion and alpha was the final tie-break.",
+  "calibration_metrics": [
+    {
+      "alpha": 0.25,
+      "load_imbalance": 0.07997951842365818,
+      "unmet_allocation_rate": 0.5625367619334891,
+      "capacity_pressure_events": 0.0
+    },
+    {
+      "alpha": 0.5,
+      "load_imbalance": 0.13705390968852732,
+      "unmet_allocation_rate": 0.5623331573787799,
+      "capacity_pressure_events": 0.0
+    },
+    {
+      "alpha": 0.75,
+      "load_imbalance": 0.15725211219926621,
+      "unmet_allocation_rate": 0.562306764195762,
+      "capacity_pressure_events": 0.0
+    }
+  ],
+  "date_ranges": {
+    "train": {
+      "start": "2025-01-01",
+      "end": "2025-04-18",
+      "days": 108
+    },
+    "calibration": {
+      "start": "2025-04-19",
+      "end": "2025-05-24",
+      "days": 36
+    },
+    "final": {
+      "start": "2025-05-25",
+      "end": "2025-06-29",
+      "days": 36
+    }
+  },
+  "scenario_parameters": {
+    "normal": {
+      "label": "Normal Demand",
+      "demand_multiplier": 1.0,
+      "icu_capacity_multiplier": 1.0,
+      "uneven": false
+    },
+    "surge": {
+      "label": "High Demand Surge",
+      "demand_multiplier": 1.25,
+      "icu_capacity_multiplier": 1.0,
+      "uneven": false
+    },
+    "icu_shortage": {
+      "label": "ICU Shortage",
+      "demand_multiplier": 1.0,
+      "icu_capacity_multiplier": 0.75,
+      "uneven": false
+    },
+    "uneven": {
+      "label": "Uneven Demand",
+      "demand_multiplier": 1.0,
+      "icu_capacity_multiplier": 1.0,
+      "uneven": true
+    }
+  },
+  "scenario_transformations": {
+    "normal": "Use the held-out demand rows unchanged.",
+    "surge": "Multiply daily patient and category bed demand by 1.25 and round arrivals to whole patients.",
+    "icu_shortage": "Multiply configured ICU capacity and starting available ICU beds by 0.75; other capacities are unchanged.",
+    "uneven": "For hospital h, multiply demand by m_h = (0.55 + 0.90 * mean_h / network_mean), normalize the multipliers by the demand-weighted mean, then rescale each day back to its original network total."
+  },
+  "model_settings": {
+    "demand_architecture": "RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=1)",
+    "training_split": "first 60% chronological dates",
+    "forecast": "one-step-ahead; lag/rolling features use rows strictly before forecast date",
+    "los_model": "C:\\Users\\Kritayush\\OneDrive\\Desktop\\MediConnect\\models\\model.pkl",
+    "production_proximity": "current score winner plus existing 10% operational tolerance, then nearest acceptable hospital"
+  },
+  "patient_locations": "deterministic synthetic coordinates uniformly sampled within hospital study-area bounds"
+}

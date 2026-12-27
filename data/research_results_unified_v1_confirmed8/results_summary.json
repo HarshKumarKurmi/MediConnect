@@ -1,0 +1,510 @@
+{
+  "experiment_version": "unified_four_strategy_confirmed8_v1",
+  "row_count": 320,
+  "summary_row_count": 240,
+  "paired_row_count": 360,
+  "matched_stream_count": 80,
+  "candidate_hospital_ids": [
+    "REAL-01",
+    "REAL-04",
+    "REAL-05",
+    "REAL-07",
+    "REAL-08",
+    "REAL-09",
+    "REAL-10",
+    "REAL-11"
+  ],
+  "excluded_hospital_ids": [
+    "REAL-02",
+    "REAL-03",
+    "REAL-06"
+  ],
+  "overall_means": [
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "avg_distance_km",
+      "n": 80,
+      "mean": 10.52525269189072,
+      "std": 0.21241720852132387,
+      "ci95_low": 10.478704718741968,
+      "ci95_high": 10.571800665039474
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "avg_estimated_wait_minutes",
+      "n": 80,
+      "mean": 2.656157411056639,
+      "std": 0.050325454628891216,
+      "ci95_low": 2.6451293595768584,
+      "ci95_high": 2.6671854625364193
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "p90_estimated_wait_minutes",
+      "n": 80,
+      "mean": 6.566149017883046,
+      "std": 0.17681519667706402,
+      "ci95_low": 6.527402679559005,
+      "ci95_high": 6.604895356207088
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "p95_estimated_wait_minutes",
+      "n": 80,
+      "mean": 7.420319508312682,
+      "std": 0.24728372631054762,
+      "ci95_low": 7.366131072580218,
+      "ci95_high": 7.474507944045146
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "load_imbalance",
+      "n": 80,
+      "mean": 0.06843857869764332,
+      "std": 0.006504461356097885,
+      "ci95_low": 0.06701322575821629,
+      "ci95_high": 0.06986393163707035
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "unmet_allocation_rate",
+      "n": 80,
+      "mean": 0.3939356135721952,
+      "std": 0.024634692945918597,
+      "ci95_low": 0.3885372984650682,
+      "ci95_high": 0.3993339286793222
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "resource_utilization",
+      "n": 80,
+      "mean": 0.4304547788502656,
+      "std": 0.014811922302522972,
+      "ci95_low": 0.42720897326596874,
+      "ci95_high": 0.4337005844345625
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "eligibility_violations",
+      "n": 80,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "priority_wait_critical",
+      "n": 80,
+      "mean": 1.1859994030599217,
+      "std": 0.3924239987710296,
+      "ci95_low": 1.1000057028089987,
+      "ci95_high": 1.2719931033108447
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "priority_wait_high",
+      "n": 80,
+      "mean": 2.5527800573853865,
+      "std": 0.15904056477337403,
+      "ci95_low": 2.5179287570120907,
+      "ci95_high": 2.5876313577586822
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "priority_wait_moderate",
+      "n": 80,
+      "mean": 3.4424997512620115,
+      "std": 0.16264743858167705,
+      "ci95_low": 3.406858059816596,
+      "ci95_high": 3.478141442707427
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Current Score",
+      "metric": "priority_wait_low",
+      "n": 80,
+      "mean": 3.016879565889706,
+      "std": 0.19027564304375671,
+      "ci95_low": 2.9751835772034902,
+      "ci95_high": 3.058575554575922
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "avg_distance_km",
+      "n": 80,
+      "mean": 6.281984473234883,
+      "std": 0.2621815110802032,
+      "ci95_low": 6.2245314164754255,
+      "ci95_high": 6.33943752999434
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "avg_estimated_wait_minutes",
+      "n": 80,
+      "mean": 2.6864966065341798,
+      "std": 0.060910707341635825,
+      "ci95_low": 2.6731489592811775,
+      "ci95_high": 2.699844253787182
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "p90_estimated_wait_minutes",
+      "n": 80,
+      "mean": 6.748980009601192,
+      "std": 0.14017686023177647,
+      "ci95_low": 6.7182624007428196,
+      "ci95_high": 6.779697618459565
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "p95_estimated_wait_minutes",
+      "n": 80,
+      "mean": 7.452272740037406,
+      "std": 0.1636478025291382,
+      "ci95_low": 7.416411834176692,
+      "ci95_high": 7.48813364589812
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "load_imbalance",
+      "n": 80,
+      "mean": 0.11627574871571542,
+      "std": 0.01030094463372054,
+      "ci95_low": 0.11401845469723626,
+      "ci95_high": 0.11853304273419457
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "unmet_allocation_rate",
+      "n": 80,
+      "mean": 0.40156660067138167,
+      "std": 0.023785029996801915,
+      "ci95_low": 0.39635447616724906,
+      "ci95_high": 0.4067787251755143
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "resource_utilization",
+      "n": 80,
+      "mean": 0.4306018889996325,
+      "std": 0.015009517880284907,
+      "ci95_low": 0.42731278337523054,
+      "ci95_high": 0.4338909946240344
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "eligibility_violations",
+      "n": 80,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "priority_wait_critical",
+      "n": 80,
+      "mean": 0.9928017003731806,
+      "std": 0.3571945371312468,
+      "ci95_low": 0.9145279962839106,
+      "ci95_high": 1.0710754044624506
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "priority_wait_high",
+      "n": 80,
+      "mean": 2.4617393328929436,
+      "std": 0.15809722128725112,
+      "ci95_low": 2.427094751775436,
+      "ci95_high": 2.496383914010451
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "priority_wait_moderate",
+      "n": 80,
+      "mean": 3.4798366333944744,
+      "std": 0.1626714523985584,
+      "ci95_low": 3.4441896796894182,
+      "ci95_high": 3.5154835870995305
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Nearest Eligible",
+      "metric": "priority_wait_low",
+      "n": 80,
+      "mean": 3.255747652190178,
+      "std": 0.2228892928152214,
+      "ci95_low": 3.206904882391392,
+      "ci95_high": 3.3045904219889635
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "avg_distance_km",
+      "n": 80,
+      "mean": 14.793637819818471,
+      "std": 0.21001512157713229,
+      "ci95_low": 14.747616227179835,
+      "ci95_high": 14.839659412457108
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "avg_estimated_wait_minutes",
+      "n": 80,
+      "mean": 2.2561324398225304,
+      "std": 0.053145637039583055,
+      "ci95_low": 2.2444863886239825,
+      "ci95_high": 2.2677784910210783
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "p90_estimated_wait_minutes",
+      "n": 80,
+      "mean": 5.315661197614907,
+      "std": 0.0990946983981952,
+      "ci95_low": 5.293946114395743,
+      "ci95_high": 5.3373762808340715
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "p95_estimated_wait_minutes",
+      "n": 80,
+      "mean": 6.1441913702216775,
+      "std": 0.19850079750373256,
+      "ci95_low": 6.100692965094663,
+      "ci95_high": 6.187689775348692
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "load_imbalance",
+      "n": 80,
+      "mean": 0.09124930759220992,
+      "std": 0.007334067876040672,
+      "ci95_low": 0.08964215910861233,
+      "ci95_high": 0.09285645607580752
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "unmet_allocation_rate",
+      "n": 80,
+      "mean": 0.39354296663843785,
+      "std": 0.024579015382910754,
+      "ci95_low": 0.3881568524152501,
+      "ci95_high": 0.3989290808616256
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "resource_utilization",
+      "n": 80,
+      "mean": 0.42346425661289383,
+      "std": 0.014286157796746229,
+      "ci95_low": 0.42033366425575414,
+      "ci95_high": 0.4265948489700335
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "eligibility_violations",
+      "n": 80,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "priority_wait_critical",
+      "n": 80,
+      "mean": 1.13496119986998,
+      "std": 0.39825499316157625,
+      "ci95_low": 1.0476897266353562,
+      "ci95_high": 1.2222326731046038
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "priority_wait_high",
+      "n": 80,
+      "mean": 2.346206041321655,
+      "std": 0.15172647508829568,
+      "ci95_low": 2.312957511517837,
+      "ci95_high": 2.379454571125473
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "priority_wait_moderate",
+      "n": 80,
+      "mean": 2.769035211200647,
+      "std": 0.14962398809465657,
+      "ci95_low": 2.7362474091731084,
+      "ci95_high": 2.8018230132281854
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Predictive Demand-Aware",
+      "metric": "priority_wait_low",
+      "n": 80,
+      "mean": 2.4535423142206443,
+      "std": 0.14027490618326754,
+      "ci95_low": 2.4228032200958514,
+      "ci95_high": 2.484281408345437
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "avg_distance_km",
+      "n": 80,
+      "mean": 13.810566537633383,
+      "std": 0.26448885746402717,
+      "ci95_low": 13.752607861304464,
+      "ci95_high": 13.868525213962302
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "avg_estimated_wait_minutes",
+      "n": 80,
+      "mean": 2.8125964110829784,
+      "std": 0.04452581266238733,
+      "ci95_low": 2.8028392621840594,
+      "ci95_high": 2.8223535599818974
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "p90_estimated_wait_minutes",
+      "n": 80,
+      "mean": 6.664677981088647,
+      "std": 0.13965109641477766,
+      "ci95_low": 6.634075585306497,
+      "ci95_high": 6.695280376870797
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "p95_estimated_wait_minutes",
+      "n": 80,
+      "mean": 7.144585780760883,
+      "std": 0.1531686893187426,
+      "ci95_low": 7.11102121182944,
+      "ci95_high": 7.178150349692325
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "load_imbalance",
+      "n": 80,
+      "mean": 0.12664136694123346,
+      "std": 0.010882380034727647,
+      "ci95_low": 0.12425666027279898,
+      "ci95_high": 0.12902607360966795
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "unmet_allocation_rate",
+      "n": 80,
+      "mean": 0.39344879106874997,
+      "std": 0.024579142500373043,
+      "ci95_low": 0.3880626489897201,
+      "ci95_high": 0.39883493314777985
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "resource_utilization",
+      "n": 80,
+      "mean": 0.40455789402422787,
+      "std": 0.012652642749105191,
+      "ci95_low": 0.40178526143459,
+      "ci95_high": 0.40733052661386576
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "eligibility_violations",
+      "n": 80,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "priority_wait_critical",
+      "n": 80,
+      "mean": 1.3152451402438685,
+      "std": 0.36413827355581246,
+      "ci95_low": 1.235449822821608,
+      "ci95_high": 1.395040457666129
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "priority_wait_high",
+      "n": 80,
+      "mean": 2.652240451022056,
+      "std": 0.16070758627197768,
+      "ci95_low": 2.617023848456459,
+      "ci95_high": 2.687457053587653
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "priority_wait_moderate",
+      "n": 80,
+      "mean": 3.410642218596456,
+      "std": 0.16794560669048353,
+      "ci95_low": 3.3738395148743843,
+      "ci95_high": 3.447444922318528
+    },
+    {
+      "scenario": "overall",
+      "strategy": "Reinforcement Learning",
+      "metric": "priority_wait_low",
+      "n": 80,
+      "mean": 3.4184123110226183,
+      "std": 0.24483028439049961,
+      "ci95_low": 3.3647615094555374,
+      "ci95_high": 3.4720631125896992
+    }
+  ],
+  "limitations": [
+    "Coordinate sensitivity only; not a replacement for the primary unified experiment.",
+    "Operational state, demand and waiting values are synthetic/model-derived.",
+    "Estimated waiting is a pre-allocation proxy, not measured elapsed patient time.",
+    "Three V2 hospitals with unresolved/review-required coordinates are excluded from this sensitivity subset."
+  ]
+}

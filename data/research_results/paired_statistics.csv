@@ -1,0 +1,25 @@
+scenario,strategy,metric,paired_mean_difference_vs_current_score,test,statistic,p_value,paired_effect_size,n
+icu_shortage,Nearest Eligible,load_imbalance,-0.012545209166569931,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-6.685411160479043,20
+icu_shortage,Nearest Eligible,unmet_allocation_rate,0.0034703984392586594,paired Wilcoxon signed-rank,0.0,8.844915021211901e-05,3.2449570255313964,20
+icu_shortage,Nearest Eligible,capacity_pressure_events,0.0,not run,,,0.0,20
+icu_shortage,Predictive Demand-Aware,load_imbalance,-0.0820534047927177,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-39.24866164517672,20
+icu_shortage,Predictive Demand-Aware,unmet_allocation_rate,0.00018383732272829744,paired Wilcoxon signed-rank,12.5,0.002410808364009501,0.8365958433399022,20
+icu_shortage,Predictive Demand-Aware,capacity_pressure_events,0.0,not run,,,0.0,20
+normal,Nearest Eligible,load_imbalance,-0.012129449616406985,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-6.949593757308396,20
+normal,Nearest Eligible,unmet_allocation_rate,0.0033090718091093375,paired Wilcoxon signed-rank,0.0,8.832385863081277e-05,2.9086001217517343,20
+normal,Nearest Eligible,capacity_pressure_events,0.0,not run,,,0.0,20
+normal,Predictive Demand-Aware,load_imbalance,-0.0806388623365681,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-42.65168233356507,20
+normal,Predictive Demand-Aware,unmet_allocation_rate,0.00027388009304420423,paired Wilcoxon signed-rank,32.5,0.0067202363838286955,0.6744000151756923,20
+normal,Predictive Demand-Aware,capacity_pressure_events,0.0,not run,,,0.0,20
+surge,Nearest Eligible,load_imbalance,-0.0029796840525968737,paired Wilcoxon signed-rank,5.0,1.9073486328125e-05,-1.5513682731298233,20
+surge,Nearest Eligible,unmet_allocation_rate,0.004349261616040323,paired Wilcoxon signed-rank,0.0,8.794879347050151e-05,4.083476911678319,20
+surge,Nearest Eligible,capacity_pressure_events,0.0,not run,,,0.0,20
+surge,Predictive Demand-Aware,load_imbalance,-0.052485529194776157,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-21.647861993965336,20
+surge,Predictive Demand-Aware,unmet_allocation_rate,-0.014095329571377135,paired Wilcoxon signed-rank,0.0,8.832385863081277e-05,-10.086894978482762,20
+surge,Predictive Demand-Aware,capacity_pressure_events,0.0,not run,,,0.0,20
+uneven,Nearest Eligible,load_imbalance,-0.012129449616406985,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-6.949593757308396,20
+uneven,Nearest Eligible,unmet_allocation_rate,0.0033090718091093375,paired Wilcoxon signed-rank,0.0,8.832385863081277e-05,2.9086001217517343,20
+uneven,Nearest Eligible,capacity_pressure_events,0.0,not run,,,0.0,20
+uneven,Predictive Demand-Aware,load_imbalance,-0.07788028450521849,paired Wilcoxon signed-rank,0.0,1.9073486328125e-06,-42.9654739466342,20
+uneven,Predictive Demand-Aware,unmet_allocation_rate,0.0002663765288512143,paired Wilcoxon signed-rank,28.0,0.006898581885863536,0.801271780368071,20
+uneven,Predictive Demand-Aware,capacity_pressure_events,0.0,not run,,,0.0,20

@@ -1,0 +1,72 @@
+{
+  "dataset": {
+    "observations": 1800,
+    "feature_rows": 1780,
+    "train_dates_through": "2025-05-23",
+    "test_dates_from": "2025-05-24",
+    "split": "chronological; final 20% of dates held out",
+    "synthetic": true
+  },
+  "models": {
+    "patient_demand": {
+      "mae": 2.3568,
+      "rmse": 2.8765,
+      "r2": 0.8792,
+      "features": [
+        "day_of_week",
+        "patient_demand_lag_1",
+        "bed_demand_lag_1",
+        "general_bed_demand_lag_1",
+        "icu_bed_demand_lag_1",
+        "emergency_bed_demand_lag_1",
+        "average_severity_lag_1",
+        "patient_demand_rolling_7",
+        "bed_demand_rolling_7",
+        "general_bed_demand_rolling_7",
+        "icu_bed_demand_rolling_7",
+        "emergency_bed_demand_rolling_7",
+        "average_severity_rolling_7",
+        "hospital_id_1",
+        "hospital_id_10",
+        "hospital_id_2",
+        "hospital_id_3",
+        "hospital_id_4",
+        "hospital_id_5",
+        "hospital_id_6",
+        "hospital_id_7",
+        "hospital_id_8",
+        "hospital_id_9"
+      ]
+    },
+    "bed_demand": {
+      "mae": 3.2842,
+      "rmse": 4.2192,
+      "r2": 0.979,
+      "features": [
+        "day_of_week",
+        "patient_demand_lag_1",
+        "bed_demand_lag_1",
+        "general_bed_demand_lag_1",
+        "icu_bed_demand_lag_1",
+        "emergency_bed_demand_lag_1",
+        "average_severity_lag_1",
+        "patient_demand_rolling_7",
+        "bed_demand_rolling_7",
+        "general_bed_demand_rolling_7",
+        "icu_bed_demand_rolling_7",
+        "emergency_bed_demand_rolling_7",
+        "average_severity_rolling_7",
+        "hospital_id_1",
+        "hospital_id_10",
+        "hospital_id_2",
+        "hospital_id_3",
+        "hospital_id_4",
+        "hospital_id_5",
+        "hospital_id_6",
+        "hospital_id_7",
+        "hospital_id_8",
+        "hospital_id_9"
+      ]
+    }
+  }
+}

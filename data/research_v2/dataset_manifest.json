@@ -1,0 +1,83 @@
+{
+  "dataset_version": "research_v2",
+  "constructed_at": "2026-10-06",
+  "purpose": "Isolated V2 real-hospital reference and synthetic simulation inputs; no experiment results.",
+  "source_files": {
+    "manifest": {
+      "path": "data/real_hospitals_manifest_v2.csv",
+      "sha256": "878bcf15dd0cff94da1dbbda81fe61087d97969c8ce03cb80b0bf3337778346c"
+    },
+    "verification_addendum": {
+      "path": "MediConnect_real_hospital_verification_addendum_2026-10-05.csv",
+      "sha256": "0e730e6008c47b5d1d658dfb7db2ba39b35b97eeb4b7eebc4970fc22354106b8"
+    },
+    "coordinate_recommendations": {
+      "path": "MediConnect_V2_final_coordinate_recommendations.csv",
+      "sha256": "23fe96d29d4eb1cadce2ec3c5b7fc42e118b091ee25e757e2da3b284ac3aef9d"
+    },
+    "synthetic_patient_profiles": {
+      "path": "data/patients.csv",
+      "sha256": "40ed9dd8b6469264eb312f41b46e6d08fe784b9e15ce03bf02a2fb2213201e3f"
+    }
+  },
+  "row_counts": {
+    "hospital_reference": 11,
+    "hospital_field_provenance": 423,
+    "hospital_derived_fields": 1,
+    "simulation_hospital_config": 11,
+    "patient_profiles": 1000,
+    "demand_history": 1980
+  },
+  "provenance_value_origins": {
+    "REAL_SOURCE_OFFICIAL": 181,
+    "SYNTHETIC": 121,
+    "REAL_SOURCE_SECONDARY": 74,
+    "UNKNOWN": 45,
+    "DERIVED_FROM_SOURCE": 2
+  },
+  "rules": {
+    "primary_totals": "Approved values; lower_bound rows use conservative numeric floors, never exact real capacity claims.",
+    "category_capacities": "Explicit source-backed values first; missing categories use synthetic 622/144/74 proportions with largest remainder.",
+    "operational_state": "Synthetic initial availability is floor(75% of category capacity); ventilators=max(1, round(ICU*0.20)); oxygen=max(1, round(ICU*0.75)); availability starts at those totals.",
+    "demand_generation": {
+      "seed": 20260828,
+      "days": 180,
+      "method": "Independent synthetic arrivals plus persistent synthetic bed occupancy; category demand sums to bed_demand."
+    },
+    "lower_bound_sensitivity": {
+      "primary_multiplier": 1.0,
+      "sensitivity_multipliers": [
+        1.0,
+        1.2
+      ],
+      "applies_to": [
+        "REAL-07",
+        "REAL-08",
+        "REAL-10"
+      ],
+      "note": "Multipliers are synthetic sensitivity scenarios only; they are not claims of real capacity."
+    }
+  },
+  "coordinate_policy": {
+    "distance_comparable_ids": [
+      "REAL-01",
+      "REAL-02",
+      "REAL-03",
+      "REAL-04",
+      "REAL-05",
+      "REAL-06",
+      "REAL-07",
+      "REAL-08",
+      "REAL-09",
+      "REAL-10",
+      "REAL-11"
+    ],
+    "REAL-03": "approved V2 secondary coordinate; not an official Apollo-published coordinate"
+  },
+  "preservation": [
+    "V1 files, original manifest, application code, database, and V1 research results are not modified.",
+    "Original coordinate versions and all approved alternates are preserved in provenance; REAL-03 is not presented as official-published.",
+    "Fortis Cunningham HDU remains separate; no conversion into General/ICU/Emergency."
+  ],
+  "experiment_status": "NOT RUN"
+}

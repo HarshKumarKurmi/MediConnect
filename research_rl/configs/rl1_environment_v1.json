@@ -1,0 +1,15 @@
+{
+  "environment_version": "rl1_environment_v1",
+  "dataset_version": "research_v2",
+  "scenario": "normal",
+  "start_day": 0,
+  "episode_days": 30,
+  "max_episode_steps": null,
+  "decision_granularity": "one_patient_arrival",
+  "no_allocation_action": 11,
+  "hospital_order": ["REAL-01", "REAL-02", "REAL-03", "REAL-04", "REAL-05", "REAL-06", "REAL-07", "REAL-08", "REAL-09", "REAL-10", "REAL-11"],
+  "available_wait_minutes_per_day": 5.0,
+  "distance_scale_km": 50.0,
+  "los_observation_scale_days": 30.0,
+  "seed_policy": "episode_seed_is_offset_from_dedicated_rl_seed"
+}

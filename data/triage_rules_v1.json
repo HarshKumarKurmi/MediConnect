@@ -1,0 +1,17 @@
+{
+  "schema_name": "mediconnect_triage_rules",
+  "schema_version": "v1",
+  "rule_set_status": "DISABLED_DRAFT",
+  "activation": {
+    "enabled": false,
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "rules": [],
+  "notes": [
+    "Infrastructure-only rule set; no clinical decision rules are active.",
+    "Existing legacy application rules are not copied into this file.",
+    "Presentation routing proposals are not interpreted as approved rules."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "evaluation_version": "rl2_evaluation_v1",
+  "status": "HELD_OUT_EVALUATION",
+  "held_out_seeds": [3200, 3201],
+  "held_out_seed_range": [3200, 3299],
+  "episode_days": 3,
+  "scenarios": ["normal", "surge", "icu_reduction", "uneven"],
+  "paired_test": "Wilcoxon signed-rank on matched seed/scenario pairs",
+  "alpha": 0.05,
+  "candidate": "Reinforcement Learning",
+  "baselines": ["Nearest Eligible", "Current Score", "Predictive Demand-Aware"],
+  "metrics": [
+    "avg_distance_km", "avg_estimated_wait_minutes", "p90_estimated_wait_minutes",
+    "p95_estimated_wait_minutes", "load_imbalance", "unmet_allocation_rate",
+    "resource_utilization", "resource_bottleneck_frequency", "priority_wait_critical",
+    "priority_wait_high", "priority_wait_moderate", "priority_wait_low",
+    "eligibility_violations"
+  ]
+}

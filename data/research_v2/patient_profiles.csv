@@ -1,0 +1,1001 @@
+profile_id,age,symptoms,num_symptoms,emergency_flag,severity_score,priority_level,required_department,required_care_level,requires_ventilator,requires_oxygen,expected_los_days,value_origin
+1,49,"cold, severe bleeding, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+2,90,"seizures, severe bleeding",2,1,15,Critical,Neurology,ICU,0,0,17,SYNTHETIC
+3,15,dizziness,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+4,56,"shortness of breath, dizziness, mild headache",3,1,12,High,Pulmonology,ICU,1,1,8,SYNTHETIC
+5,53,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+6,73,"mild headache, fatigue, vomiting",3,0,7,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+7,10,"mild headache, sore throat, dizziness, chest pain",4,1,15,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+8,10,"moderate breathing difficulty, cough, high fever",3,0,7,Medium,Pulmonology,General,0,1,5,SYNTHETIC
+9,1,"high fever, cold",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+10,67,"seizures, vomiting, cold, abdominal pain",4,1,19,Critical,Neurology,ICU,0,0,16,SYNTHETIC
+11,69,dizziness,1,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+12,37,"mild headache, stroke symptoms, body pain, seizures",4,1,17,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+13,22,"abdominal pain, cold, sore throat, cough",4,0,8,High,Gastroenterology,Emergency,0,0,6,SYNTHETIC
+14,13,"shortness of breath, severe headache, severe bleeding",3,1,16,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+15,77,"mild headache, cough, cold, body pain",4,0,8,High,General Medicine,Emergency,0,0,6,SYNTHETIC
+16,15,"mild headache, palpitations, fatigue",3,0,5,Medium,Cardiology,General,0,0,5,SYNTHETIC
+17,46,"stroke symptoms, unconscious",2,1,13,Critical,Neurology,ICU,1,0,20,SYNTHETIC
+18,41,"chest pain, body pain, stroke symptoms",3,1,14,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+19,84,"sore throat, mild fever, body pain",3,0,5,Medium,General Medicine,General,0,0,3,SYNTHETIC
+20,56,"moderate breathing difficulty, dizziness",2,0,6,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+21,59,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+22,35,"unconscious, cold",2,1,9,High,General Medicine,ICU,0,0,8,SYNTHETIC
+23,13,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+24,60,"shortness of breath, abdominal pain",2,1,11,High,Pulmonology,ICU,0,1,8,SYNTHETIC
+25,86,body pain,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+26,76,"seizures, cough, mild headache",3,1,12,High,Neurology,ICU,0,0,7,SYNTHETIC
+27,26,"seizures, stroke symptoms",2,1,13,Critical,Neurology,ICU,0,0,17,SYNTHETIC
+28,14,"vomiting, dizziness, fatigue, body pain",4,0,10,High,Gastroenterology,Emergency,0,0,9,SYNTHETIC
+29,52,"high fever, severe bleeding, unconscious",3,1,16,Critical,General Medicine,ICU,1,0,20,SYNTHETIC
+30,30,"severe bleeding, abdominal pain, body pain",3,1,12,High,Gastroenterology,ICU,0,0,8,SYNTHETIC
+31,15,"sore throat, mild headache, cough",3,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+32,5,"chest pain, mild headache, mild fever",3,1,10,High,Cardiology,ICU,0,0,8,SYNTHETIC
+33,34,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+34,66,sore throat,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+35,65,mild headache,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+36,38,"palpitations, dizziness, abdominal pain",3,0,9,High,Cardiology,Emergency,0,0,9,SYNTHETIC
+37,35,palpitations,1,0,3,Low,Cardiology,General,0,0,1,SYNTHETIC
+38,26,"unconscious, chest pain",2,1,13,Critical,Cardiology,ICU,1,0,18,SYNTHETIC
+39,53,"dizziness, severe headache, mild fever",3,0,7,Medium,Neurology,General,0,0,2,SYNTHETIC
+40,49,"stroke symptoms, mild fever, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+41,53,"mild headache, abdominal pain",2,0,4,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+42,4,"body pain, sore throat",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+43,84,"mild fever, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+44,47,"cough, body pain, sore throat, vomiting",4,0,8,High,Gastroenterology,Emergency,0,0,6,SYNTHETIC
+45,52,"dizziness, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+46,47,body pain,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+47,17,"shortness of breath, mild headache, cold",3,1,10,High,Pulmonology,ICU,0,1,8,SYNTHETIC
+48,18,"body pain, dizziness",2,0,4,Medium,General Medicine,General,0,0,2,SYNTHETIC
+49,73,"palpitations, severe headache, cough",3,0,9,High,Cardiology,Emergency,0,0,8,SYNTHETIC
+50,85,"cold, high fever",2,0,6,Medium,General Medicine,General,0,0,5,SYNTHETIC
+51,30,"dizziness, abdominal pain, unconscious, stroke symptoms",4,1,21,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+52,15,palpitations,1,0,3,Low,Cardiology,General,0,0,1,SYNTHETIC
+53,64,"shortness of breath, vomiting",2,1,13,Critical,Pulmonology,ICU,1,1,13,SYNTHETIC
+54,21,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+55,86,high fever,1,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+56,31,"sore throat, mild headache, moderate breathing difficulty, high fever",4,0,10,High,Pulmonology,Emergency,0,1,10,SYNTHETIC
+57,12,"sore throat, dizziness",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+58,81,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,5,SYNTHETIC
+59,15,chest pain,1,1,8,High,Cardiology,ICU,0,0,8,SYNTHETIC
+60,68,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+61,16,"seizures, severe headache, fatigue, cold",4,1,15,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+62,57,"severe bleeding, moderate breathing difficulty, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,17,SYNTHETIC
+63,12,"mild fever, high fever",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+64,16,"body pain, dizziness, mild fever",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+65,30,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+66,30,dizziness,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+67,20,chest pain,1,1,8,High,Cardiology,ICU,0,0,8,SYNTHETIC
+68,29,"sore throat, abdominal pain, shortness of breath, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+69,49,"severe headache, cold, mild fever, stroke symptoms",4,1,15,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+70,53,"sore throat, cough",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+71,36,"unconscious, palpitations",2,1,11,High,Cardiology,ICU,0,0,5,SYNTHETIC
+72,66,"mild headache, seizures, moderate breathing difficulty, vomiting",4,1,19,Critical,Pulmonology,ICU,0,1,15,SYNTHETIC
+73,22,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+74,9,"seizures, severe headache",2,1,11,High,Neurology,ICU,0,0,5,SYNTHETIC
+75,15,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+76,23,"fatigue, severe headache, body pain, vomiting",4,0,10,High,Neurology,Emergency,0,0,6,SYNTHETIC
+77,2,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+78,69,"moderate breathing difficulty, cold, mild headache, seizures",4,1,17,Critical,Pulmonology,ICU,0,1,19,SYNTHETIC
+79,43,"severe bleeding, severe headache, fatigue",3,1,12,High,Neurology,ICU,0,0,8,SYNTHETIC
+80,28,"high fever, mild headache, dizziness",3,0,7,Medium,General Medicine,General,0,0,4,SYNTHETIC
+81,78,cold,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+82,74,"seizures, vomiting, dizziness",3,1,16,Critical,Neurology,ICU,0,0,16,SYNTHETIC
+83,76,"mild fever, dizziness, severe bleeding",3,1,14,Critical,General Medicine,ICU,0,0,12,SYNTHETIC
+84,15,"severe bleeding, unconscious, vomiting, dizziness",4,1,21,Critical,Gastroenterology,ICU,1,0,16,SYNTHETIC
+85,74,"stroke symptoms, unconscious, palpitations",3,1,18,Critical,Cardiology,ICU,1,0,10,SYNTHETIC
+86,82,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+87,78,"mild headache, cough, dizziness, cold",4,0,10,High,General Medicine,Emergency,0,0,6,SYNTHETIC
+88,15,"vomiting, dizziness",2,0,6,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+89,9,"cold, severe headache, moderate breathing difficulty",3,0,7,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+90,49,"stroke symptoms, seizures, unconscious, severe bleeding",4,1,25,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+91,48,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+92,76,dizziness,1,0,5,Medium,General Medicine,General,0,0,3,SYNTHETIC
+93,86,severe headache,1,0,5,Medium,Neurology,General,0,0,3,SYNTHETIC
+94,79,seizures,1,1,10,High,Neurology,ICU,0,0,10,SYNTHETIC
+95,28,"stroke symptoms, fatigue, sore throat, unconscious",4,1,17,Critical,Neurology,ICU,1,0,14,SYNTHETIC
+96,52,"body pain, fatigue",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+97,19,sore throat,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+98,80,"unconscious, cough, dizziness, palpitations",4,1,19,Critical,Cardiology,ICU,1,0,11,SYNTHETIC
+99,29,mild fever,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+100,75,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,10,SYNTHETIC
+101,90,"chest pain, shortness of breath, mild headache",3,1,16,Critical,Cardiology,ICU,1,1,18,SYNTHETIC
+102,11,"sore throat, severe bleeding, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+103,75,fatigue,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+104,39,"severe headache, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,6,SYNTHETIC
+105,1,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,9,SYNTHETIC
+106,71,"high fever, moderate breathing difficulty, unconscious, cough",4,1,19,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+107,10,"vomiting, mild headache, unconscious, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+108,45,"mild headache, shortness of breath, cough",3,1,10,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+109,12,"palpitations, vomiting, shortness of breath",3,1,14,Critical,Cardiology,ICU,1,1,10,SYNTHETIC
+110,23,seizures,1,1,8,High,Neurology,ICU,0,0,9,SYNTHETIC
+111,10,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+112,74,dizziness,1,0,5,Medium,General Medicine,General,0,0,3,SYNTHETIC
+113,18,"cold, stroke symptoms, abdominal pain",3,1,12,High,Neurology,ICU,0,0,9,SYNTHETIC
+114,82,"sore throat, body pain, high fever",3,0,7,Medium,General Medicine,General,0,0,4,SYNTHETIC
+115,26,"cold, fatigue",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+116,41,sore throat,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+117,56,"palpitations, cough, shortness of breath",3,1,12,High,Cardiology,ICU,1,1,5,SYNTHETIC
+118,58,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,9,SYNTHETIC
+119,10,"unconscious, shortness of breath, abdominal pain, body pain",4,1,19,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+120,77,"abdominal pain, palpitations",2,0,8,High,Cardiology,Emergency,0,0,8,SYNTHETIC
+121,20,"palpitations, stroke symptoms",2,1,11,High,Cardiology,ICU,0,0,7,SYNTHETIC
+122,61,"sore throat, dizziness",2,0,6,Medium,General Medicine,General,0,0,4,SYNTHETIC
+123,7,"cold, mild fever, severe headache",3,0,5,Medium,Neurology,General,0,0,2,SYNTHETIC
+124,73,"dizziness, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+125,75,"chest pain, palpitations, shortness of breath",3,1,18,Critical,Cardiology,ICU,1,1,13,SYNTHETIC
+126,5,"mild headache, severe headache, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5,SYNTHETIC
+127,59,"sore throat, vomiting, high fever, cough",4,0,10,High,Gastroenterology,Emergency,0,0,9,SYNTHETIC
+128,77,"severe bleeding, body pain, mild fever, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+129,38,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+130,13,"vomiting, severe bleeding, severe headache",3,1,14,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+131,3,"high fever, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+132,75,"severe headache, cold, vomiting",3,0,9,High,Neurology,Emergency,0,0,9,SYNTHETIC
+133,76,"seizures, high fever, shortness of breath, mild headache",4,1,21,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+134,19,cough,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+135,14,"shortness of breath, chest pain, unconscious",3,1,18,Critical,Cardiology,ICU,1,1,11,SYNTHETIC
+136,24,"moderate breathing difficulty, body pain, unconscious, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+137,77,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8,SYNTHETIC
+138,86,"mild headache, body pain",2,0,4,Medium,General Medicine,General,0,0,4,SYNTHETIC
+139,58,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+140,9,"cough, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+141,87,"cold, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,7,SYNTHETIC
+142,79,"high fever, fatigue, severe bleeding, abdominal pain",4,1,19,Critical,Gastroenterology,ICU,0,0,10,SYNTHETIC
+143,19,"unconscious, cough, mild fever, high fever",4,1,15,Critical,General Medicine,ICU,1,0,15,SYNTHETIC
+144,34,"chest pain, dizziness",2,1,11,High,Cardiology,ICU,0,0,7,SYNTHETIC
+145,37,"unconscious, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+146,11,"body pain, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,8,SYNTHETIC
+147,5,"mild headache, palpitations",2,0,4,Medium,Cardiology,General,0,0,3,SYNTHETIC
+148,80,"moderate breathing difficulty, abdominal pain, unconscious",3,1,16,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+149,83,"high fever, chest pain, mild headache, fatigue",4,1,17,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+150,5,dizziness,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+151,27,"severe headache, high fever, mild headache",3,0,7,Medium,Neurology,General,0,0,5,SYNTHETIC
+152,6,"severe headache, stroke symptoms, sore throat",3,1,12,High,Neurology,ICU,0,0,6,SYNTHETIC
+153,74,"mild headache, shortness of breath, vomiting, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+154,4,"high fever, fatigue",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+155,85,cold,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+156,3,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+157,27,"cough, abdominal pain",2,0,4,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+158,35,"stroke symptoms, unconscious, cough, sore throat",4,1,17,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+159,34,"shortness of breath, unconscious, cough, abdominal pain",4,1,19,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+160,6,"severe bleeding, fatigue",2,1,9,High,General Medicine,ICU,0,0,8,SYNTHETIC
+161,18,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+162,32,"chest pain, high fever, dizziness",3,1,14,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+163,6,"shortness of breath, moderate breathing difficulty, mild headache, vomiting",4,1,17,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+164,88,"mild headache, seizures, cough",3,1,12,High,Neurology,ICU,0,0,9,SYNTHETIC
+165,49,"abdominal pain, body pain, mild headache, vomiting",4,0,10,High,Gastroenterology,Emergency,0,0,7,SYNTHETIC
+166,63,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9,SYNTHETIC
+167,81,palpitations,1,0,5,Medium,Cardiology,General,0,0,5,SYNTHETIC
+168,6,"seizures, cold",2,1,9,High,Neurology,ICU,0,0,9,SYNTHETIC
+169,21,"mild headache, body pain, severe bleeding, sore throat",4,1,13,Critical,General Medicine,ICU,0,0,14,SYNTHETIC
+170,65,"stroke symptoms, high fever, vomiting, cough",4,1,19,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+171,14,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+172,19,"shortness of breath, dizziness, unconscious, high fever",4,1,21,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+173,36,"cough, fatigue, chest pain",3,1,10,High,Cardiology,ICU,0,0,6,SYNTHETIC
+174,46,"vomiting, chest pain, mild fever, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,20,SYNTHETIC
+175,67,"seizures, palpitations",2,1,13,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+176,83,"palpitations, cough, abdominal pain, dizziness",4,0,14,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+177,38,"stroke symptoms, fatigue, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+178,37,"high fever, body pain, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,9,SYNTHETIC
+179,36,"shortness of breath, chest pain, fatigue, high fever",4,1,19,Critical,Cardiology,ICU,1,1,10,SYNTHETIC
+180,18,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+181,72,high fever,1,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+182,5,"moderate breathing difficulty, high fever, vomiting, cough",4,0,12,High,Pulmonology,Emergency,0,1,10,SYNTHETIC
+183,61,"abdominal pain, palpitations, stroke symptoms, vomiting",4,1,21,Critical,Cardiology,ICU,0,0,15,SYNTHETIC
+184,84,"high fever, palpitations",2,0,8,High,Cardiology,Emergency,0,0,9,SYNTHETIC
+185,36,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+186,59,sore throat,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+187,41,"body pain, stroke symptoms, severe headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+188,84,"chest pain, moderate breathing difficulty, cold, sore throat",4,1,17,Critical,Cardiology,ICU,0,1,19,SYNTHETIC
+189,72,"vomiting, high fever",2,0,8,High,Gastroenterology,Emergency,0,0,6,SYNTHETIC
+190,14,"sore throat, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+191,59,"chest pain, abdominal pain",2,1,11,High,Cardiology,ICU,0,0,5,SYNTHETIC
+192,76,"sore throat, mild fever, mild headache",3,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+193,71,mild headache,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+194,6,mild fever,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+195,25,seizures,1,1,8,High,Neurology,ICU,0,0,7,SYNTHETIC
+196,19,"sore throat, moderate breathing difficulty, seizures, dizziness",4,1,17,Critical,Pulmonology,ICU,0,1,18,SYNTHETIC
+197,12,"unconscious, sore throat, abdominal pain, chest pain",4,1,19,Critical,Cardiology,ICU,1,0,12,SYNTHETIC
+198,22,"body pain, seizures",2,1,9,High,Neurology,ICU,0,0,9,SYNTHETIC
+199,29,"mild fever, unconscious, stroke symptoms, vomiting",4,1,19,Critical,Neurology,ICU,1,0,20,SYNTHETIC
+200,66,"mild headache, sore throat, vomiting, body pain",4,0,10,High,Gastroenterology,Emergency,0,0,5,SYNTHETIC
+201,21,"abdominal pain, body pain",2,0,4,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+202,67,"mild headache, unconscious, severe bleeding, mild fever",4,1,19,Critical,General Medicine,ICU,1,0,11,SYNTHETIC
+203,90,"dizziness, vomiting, unconscious, cold",4,1,19,Critical,Gastroenterology,ICU,1,0,18,SYNTHETIC
+204,23,"body pain, chest pain, unconscious, shortness of breath",4,1,21,Critical,Cardiology,ICU,1,1,11,SYNTHETIC
+205,8,"body pain, stroke symptoms",2,1,9,High,Neurology,ICU,0,0,10,SYNTHETIC
+206,63,"dizziness, sore throat",2,0,6,Medium,General Medicine,General,0,0,5,SYNTHETIC
+207,64,fatigue,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+208,5,"dizziness, unconscious, vomiting, stroke symptoms",4,1,21,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+209,39,"abdominal pain, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+210,40,"cold, abdominal pain, severe bleeding, severe headache",4,1,17,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+211,62,"cough, fatigue, palpitations, shortness of breath",4,1,17,Critical,Cardiology,ICU,1,1,11,SYNTHETIC
+212,67,"moderate breathing difficulty, seizures, palpitations, sore throat",4,1,19,Critical,Cardiology,ICU,0,1,16,SYNTHETIC
+213,37,"mild headache, unconscious, severe bleeding",3,1,14,Critical,General Medicine,ICU,1,0,19,SYNTHETIC
+214,89,seizures,1,1,10,High,Neurology,ICU,0,0,8,SYNTHETIC
+215,28,"severe bleeding, mild fever, dizziness",3,1,12,High,General Medicine,ICU,0,0,5,SYNTHETIC
+216,72,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8,SYNTHETIC
+217,46,"dizziness, mild fever, sore throat",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+218,64,"sore throat, cough",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+219,83,"moderate breathing difficulty, palpitations, mild headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,15,SYNTHETIC
+220,22,"mild fever, vomiting, unconscious, body pain",4,1,15,Critical,Gastroenterology,ICU,1,0,11,SYNTHETIC
+221,22,"shortness of breath, dizziness, abdominal pain, severe bleeding",4,1,21,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+222,44,"shortness of breath, severe bleeding, mild fever",3,1,14,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+223,64,severe headache,1,0,5,Medium,Neurology,General,0,0,5,SYNTHETIC
+224,89,"cold, vomiting, sore throat, seizures",4,1,17,Critical,Neurology,ICU,0,0,13,SYNTHETIC
+225,87,"palpitations, stroke symptoms",2,1,13,Critical,Cardiology,ICU,0,0,14,SYNTHETIC
+226,17,"sore throat, body pain",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+227,77,"cold, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+228,80,"severe bleeding, unconscious",2,1,15,Critical,General Medicine,ICU,1,0,11,SYNTHETIC
+229,35,severe headache,1,0,3,Low,Neurology,General,0,0,1,SYNTHETIC
+230,59,"seizures, sore throat, palpitations, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,12,SYNTHETIC
+231,71,mild fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+232,70,mild fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+233,7,"seizures, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+234,31,"dizziness, mild headache, mild fever, body pain",4,0,8,High,General Medicine,Emergency,0,0,5,SYNTHETIC
+235,56,"stroke symptoms, sore throat, palpitations, severe headache",4,1,17,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+236,90,"high fever, shortness of breath, vomiting, seizures",4,1,23,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+237,26,"vomiting, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,9,SYNTHETIC
+238,10,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+239,75,"vomiting, fatigue, unconscious",3,1,14,Critical,Gastroenterology,ICU,1,0,12,SYNTHETIC
+240,5,high fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+241,72,"sore throat, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,8,SYNTHETIC
+242,56,sore throat,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+243,57,"cough, severe bleeding, abdominal pain",3,1,12,High,Gastroenterology,ICU,0,0,8,SYNTHETIC
+244,79,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8,SYNTHETIC
+245,64,"stroke symptoms, mild headache, dizziness",3,1,14,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+246,3,"abdominal pain, high fever",2,0,6,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+247,40,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+248,65,"severe bleeding, chest pain",2,1,15,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+249,43,dizziness,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+250,87,"moderate breathing difficulty, stroke symptoms",2,1,13,Critical,Pulmonology,ICU,0,1,10,SYNTHETIC
+251,20,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+252,21,"severe headache, abdominal pain",2,0,6,Medium,Neurology,General,0,0,2,SYNTHETIC
+253,49,"vomiting, severe bleeding, unconscious, mild fever",4,1,19,Critical,Gastroenterology,ICU,1,0,18,SYNTHETIC
+254,74,"mild fever, chest pain, fatigue, palpitations",4,1,17,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+255,30,"dizziness, severe bleeding, chest pain, body pain",4,1,19,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+256,90,"dizziness, mild headache",2,0,6,Medium,General Medicine,General,0,0,5,SYNTHETIC
+257,89,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,7,SYNTHETIC
+258,21,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+259,44,"stroke symptoms, unconscious",2,1,13,Critical,Neurology,ICU,1,0,17,SYNTHETIC
+260,43,seizures,1,1,8,High,Neurology,ICU,0,0,10,SYNTHETIC
+261,49,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+262,73,"severe bleeding, vomiting, body pain, fatigue",4,1,17,Critical,Gastroenterology,ICU,0,0,18,SYNTHETIC
+263,57,"chest pain, unconscious, mild headache, severe bleeding",4,1,21,Critical,Cardiology,ICU,1,0,11,SYNTHETIC
+264,55,"moderate breathing difficulty, seizures, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,16,SYNTHETIC
+265,14,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+266,58,"severe headache, severe bleeding",2,1,11,High,Neurology,ICU,0,0,9,SYNTHETIC
+267,73,"dizziness, moderate breathing difficulty, severe headache",3,0,11,High,Pulmonology,Emergency,0,1,8,SYNTHETIC
+268,29,"mild headache, cough, palpitations",3,0,5,Medium,Cardiology,General,0,0,4,SYNTHETIC
+269,89,palpitations,1,0,5,Medium,Cardiology,General,0,0,2,SYNTHETIC
+270,40,"cough, severe headache",2,0,4,Medium,Neurology,General,0,0,2,SYNTHETIC
+271,28,seizures,1,1,8,High,Neurology,ICU,0,0,7,SYNTHETIC
+272,43,"dizziness, seizures, cold, stroke symptoms",4,1,19,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+273,48,"stroke symptoms, shortness of breath, unconscious, severe bleeding",4,1,25,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+274,18,severe headache,1,0,3,Low,Neurology,General,0,0,1,SYNTHETIC
+275,20,"cold, seizures, stroke symptoms, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+276,70,body pain,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+277,83,unconscious,1,1,10,High,General Medicine,ICU,0,0,8,SYNTHETIC
+278,53,"seizures, mild headache",2,1,9,High,Neurology,ICU,0,0,5,SYNTHETIC
+279,38,"high fever, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+280,37,"cough, vomiting, body pain",3,0,5,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+281,6,"fatigue, moderate breathing difficulty, sore throat, high fever",4,0,10,High,Pulmonology,Emergency,0,1,8,SYNTHETIC
+282,18,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8,SYNTHETIC
+283,50,"body pain, high fever",2,0,4,Medium,General Medicine,General,0,0,3,SYNTHETIC
+284,59,"severe bleeding, cold, shortness of breath, mild fever",4,1,17,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+285,29,"cold, stroke symptoms",2,1,9,High,Neurology,ICU,0,0,9,SYNTHETIC
+286,50,seizures,1,1,8,High,Neurology,ICU,0,0,8,SYNTHETIC
+287,61,"shortness of breath, palpitations",2,1,13,Critical,Cardiology,ICU,1,1,20,SYNTHETIC
+288,24,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+289,6,"mild fever, shortness of breath, moderate breathing difficulty, mild headache",4,1,15,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+290,90,body pain,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+291,80,"body pain, abdominal pain, seizures",3,1,14,Critical,Neurology,ICU,0,0,17,SYNTHETIC
+292,29,"cough, stroke symptoms, palpitations, severe bleeding",4,1,19,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+293,6,"stroke symptoms, mild headache, mild fever, high fever",4,1,15,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+294,75,"sore throat, body pain, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+295,69,"seizures, abdominal pain",2,1,13,Critical,Neurology,ICU,0,0,16,SYNTHETIC
+296,48,"high fever, seizures, fatigue",3,1,12,High,Neurology,ICU,0,0,6,SYNTHETIC
+297,20,"mild fever, moderate breathing difficulty, severe headache, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+298,55,"palpitations, cold",2,0,4,Medium,Cardiology,General,0,0,5,SYNTHETIC
+299,49,"dizziness, chest pain, cough",3,1,12,High,Cardiology,ICU,0,0,8,SYNTHETIC
+300,64,"severe headache, moderate breathing difficulty, palpitations, shortness of breath",4,1,21,Critical,Cardiology,ICU,1,1,18,SYNTHETIC
+301,10,"dizziness, vomiting, stroke symptoms, sore throat",4,1,17,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+302,16,"palpitations, body pain",2,0,4,Medium,Cardiology,General,0,0,4,SYNTHETIC
+303,83,"cold, chest pain",2,1,11,High,Cardiology,ICU,0,0,10,SYNTHETIC
+304,89,"dizziness, mild fever, body pain",3,0,7,Medium,General Medicine,General,0,0,2,SYNTHETIC
+305,88,"severe headache, abdominal pain, seizures",3,1,16,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+306,80,high fever,1,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+307,60,"fatigue, severe headache, stroke symptoms, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+308,74,high fever,1,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+309,51,"seizures, cough, shortness of breath, abdominal pain",4,1,19,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+310,36,"high fever, body pain",2,0,4,Medium,General Medicine,General,0,0,4,SYNTHETIC
+311,62,"fatigue, dizziness",2,0,6,Medium,General Medicine,General,0,0,4,SYNTHETIC
+312,68,"mild headache, body pain, seizures, fatigue",4,1,15,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+313,2,"shortness of breath, unconscious, dizziness, fatigue",4,1,19,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+314,54,"dizziness, cold, body pain, palpitations",4,0,10,High,Cardiology,Emergency,0,0,8,SYNTHETIC
+315,88,"body pain, palpitations",2,0,6,Medium,Cardiology,General,0,0,5,SYNTHETIC
+316,6,"unconscious, severe headache",2,1,11,High,Neurology,ICU,0,0,10,SYNTHETIC
+317,63,"chest pain, cold, unconscious",3,1,16,Critical,Cardiology,ICU,1,0,17,SYNTHETIC
+318,2,"cold, severe bleeding, vomiting, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+319,53,"sore throat, shortness of breath, palpitations, seizures",4,1,19,Critical,Cardiology,ICU,1,1,17,SYNTHETIC
+320,75,"fatigue, sore throat",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+321,24,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,6,SYNTHETIC
+322,78,"body pain, high fever",2,0,6,Medium,General Medicine,General,0,0,2,SYNTHETIC
+323,71,"mild fever, fatigue, moderate breathing difficulty",3,0,7,Medium,Pulmonology,General,0,1,3,SYNTHETIC
+324,84,"body pain, fatigue, chest pain",3,1,12,High,Cardiology,ICU,0,0,6,SYNTHETIC
+325,57,"high fever, palpitations, severe headache, shortness of breath",4,1,19,Critical,Cardiology,ICU,1,1,20,SYNTHETIC
+326,68,"palpitations, mild headache",2,0,6,Medium,Cardiology,General,0,0,2,SYNTHETIC
+327,59,"chest pain, abdominal pain",2,1,11,High,Cardiology,ICU,0,0,6,SYNTHETIC
+328,41,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,3,SYNTHETIC
+329,50,mild fever,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+330,8,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+331,6,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+332,90,"chest pain, mild headache, abdominal pain",3,1,14,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+333,49,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+334,5,"cough, abdominal pain, chest pain",3,1,12,High,Cardiology,ICU,0,0,8,SYNTHETIC
+335,66,"abdominal pain, seizures, severe headache",3,1,16,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+336,33,"sore throat, abdominal pain, seizures, high fever",4,1,17,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+337,40,"body pain, palpitations, seizures",3,1,12,High,Cardiology,ICU,0,0,10,SYNTHETIC
+338,86,"body pain, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,7,SYNTHETIC
+339,54,"shortness of breath, body pain, moderate breathing difficulty, dizziness",4,1,17,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+340,25,"seizures, body pain, severe headache, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+341,35,"cough, severe headache",2,0,4,Medium,Neurology,General,0,0,5,SYNTHETIC
+342,45,"unconscious, stroke symptoms",2,1,13,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+343,8,"abdominal pain, unconscious",2,1,11,High,Gastroenterology,ICU,0,0,7,SYNTHETIC
+344,74,"sore throat, unconscious",2,1,11,High,General Medicine,ICU,0,0,9,SYNTHETIC
+345,7,"body pain, seizures",2,1,9,High,Neurology,ICU,0,0,8,SYNTHETIC
+346,27,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+347,52,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+348,10,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+349,18,"dizziness, mild fever, chest pain",3,1,12,High,Cardiology,ICU,0,0,10,SYNTHETIC
+350,69,"mild fever, body pain, unconscious",3,1,12,High,General Medicine,ICU,1,0,5,SYNTHETIC
+351,88,"mild headache, unconscious, cold, sore throat",4,1,15,Critical,General Medicine,ICU,1,0,17,SYNTHETIC
+352,20,"moderate breathing difficulty, vomiting",2,0,6,Medium,Pulmonology,General,0,1,5,SYNTHETIC
+353,78,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,9,SYNTHETIC
+354,46,"sore throat, vomiting, mild headache",3,0,5,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+355,54,"mild fever, mild headache, stroke symptoms",3,1,10,High,Neurology,ICU,0,0,10,SYNTHETIC
+356,77,"chest pain, severe headache",2,1,13,Critical,Cardiology,ICU,0,0,15,SYNTHETIC
+357,59,"unconscious, moderate breathing difficulty, mild headache",3,1,12,High,Pulmonology,ICU,1,1,8,SYNTHETIC
+358,14,"high fever, dizziness, vomiting, mild headache",4,0,12,High,Gastroenterology,Emergency,0,0,6,SYNTHETIC
+359,38,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,5,SYNTHETIC
+360,11,"vomiting, mild headache, dizziness, unconscious",4,1,17,Critical,Gastroenterology,ICU,1,0,12,SYNTHETIC
+361,30,chest pain,1,1,8,High,Cardiology,ICU,0,0,6,SYNTHETIC
+362,70,"cough, vomiting, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+363,46,"severe headache, fatigue, high fever, chest pain",4,1,17,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+364,16,"chest pain, vomiting, body pain, abdominal pain",4,1,17,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+365,45,"severe bleeding, cold, stroke symptoms, dizziness",4,1,19,Critical,Neurology,ICU,0,0,13,SYNTHETIC
+366,88,"fatigue, severe headache, moderate breathing difficulty, dizziness",4,0,14,Critical,Pulmonology,ICU,0,1,14,SYNTHETIC
+367,24,"severe bleeding, fatigue, abdominal pain, severe headache",4,1,17,Critical,Neurology,ICU,0,0,15,SYNTHETIC
+368,4,"body pain, cold, stroke symptoms, severe bleeding",4,1,17,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+369,37,"cough, sore throat",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+370,64,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,7,SYNTHETIC
+371,67,"dizziness, unconscious, moderate breathing difficulty",3,1,16,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+372,69,"mild fever, body pain, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+373,66,"abdominal pain, vomiting, mild headache, high fever",4,0,14,Critical,Gastroenterology,ICU,0,0,18,SYNTHETIC
+374,62,"fatigue, mild headache, shortness of breath, mild fever",4,1,15,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+375,52,mild fever,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+376,38,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+377,4,"vomiting, fatigue, seizures, mild headache",4,1,15,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+378,25,chest pain,1,1,8,High,Cardiology,ICU,0,0,8,SYNTHETIC
+379,47,"cough, stroke symptoms, mild fever, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+380,71,sore throat,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+381,7,"shortness of breath, mild headache, moderate breathing difficulty, mild fever",4,1,15,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+382,12,"mild headache, cough, shortness of breath",3,1,10,High,Pulmonology,ICU,0,1,8,SYNTHETIC
+383,4,"palpitations, moderate breathing difficulty",2,0,6,Medium,Cardiology,General,0,1,3,SYNTHETIC
+384,88,"body pain, unconscious, shortness of breath, sore throat",4,1,19,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+385,66,"chest pain, dizziness, shortness of breath",3,1,18,Critical,Cardiology,ICU,1,1,18,SYNTHETIC
+386,23,"stroke symptoms, severe headache",2,1,11,High,Neurology,ICU,0,0,5,SYNTHETIC
+387,23,"stroke symptoms, palpitations, unconscious",3,1,16,Critical,Cardiology,ICU,1,0,12,SYNTHETIC
+388,81,"fatigue, dizziness, palpitations",3,0,9,High,Cardiology,Emergency,0,0,5,SYNTHETIC
+389,38,"seizures, vomiting, mild headache",3,1,12,High,Neurology,ICU,0,0,10,SYNTHETIC
+390,25,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8,SYNTHETIC
+391,32,"high fever, chest pain, cold, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,15,SYNTHETIC
+392,18,palpitations,1,0,3,Low,Cardiology,General,0,0,2,SYNTHETIC
+393,38,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+394,10,"shortness of breath, stroke symptoms, mild headache",3,1,14,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+395,52,"cough, dizziness, severe headache, moderate breathing difficulty",4,0,12,High,Pulmonology,Emergency,0,1,8,SYNTHETIC
+396,86,"high fever, seizures, body pain",3,1,14,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+397,40,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+398,19,"seizures, vomiting, moderate breathing difficulty, palpitations",4,1,19,Critical,Cardiology,ICU,0,1,11,SYNTHETIC
+399,57,"mild headache, abdominal pain, cough, mild fever",4,0,8,High,Gastroenterology,Emergency,0,0,8,SYNTHETIC
+400,53,"seizures, vomiting, palpitations",3,1,14,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+401,36,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+402,20,"dizziness, stroke symptoms, cough, cold",4,1,15,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+403,65,"severe bleeding, mild headache, moderate breathing difficulty",3,1,14,Critical,Pulmonology,ICU,0,1,14,SYNTHETIC
+404,17,"abdominal pain, vomiting, seizures, body pain",4,1,17,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+405,34,"cold, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+406,16,"unconscious, shortness of breath, vomiting, high fever",4,1,21,Critical,Pulmonology,ICU,1,1,13,SYNTHETIC
+407,49,"vomiting, moderate breathing difficulty",2,0,6,Medium,Pulmonology,General,0,1,5,SYNTHETIC
+408,51,"severe bleeding, fatigue",2,1,9,High,General Medicine,ICU,0,0,10,SYNTHETIC
+409,30,"chest pain, cold, mild fever, severe bleeding",4,1,17,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+410,12,"sore throat, mild fever, high fever",3,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+411,10,"cold, mild headache, cough",3,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+412,28,dizziness,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+413,31,"sore throat, cough",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+414,66,"severe headache, unconscious, sore throat",3,1,14,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+415,54,"severe headache, palpitations, stroke symptoms",3,1,14,Critical,Cardiology,ICU,0,0,17,SYNTHETIC
+416,77,"mild headache, severe headache, unconscious",3,1,14,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+417,85,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+418,79,"vomiting, unconscious, stroke symptoms",3,1,18,Critical,Neurology,ICU,1,0,11,SYNTHETIC
+419,15,"severe headache, palpitations, mild headache",3,0,7,Medium,Cardiology,General,0,0,4,SYNTHETIC
+420,11,"severe headache, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,10,SYNTHETIC
+421,81,cough,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+422,16,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+423,78,chest pain,1,1,10,High,Cardiology,ICU,0,0,8,SYNTHETIC
+424,78,"fatigue, palpitations",2,0,6,Medium,Cardiology,General,0,0,4,SYNTHETIC
+425,71,"sore throat, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+426,17,seizures,1,1,8,High,Neurology,ICU,0,0,7,SYNTHETIC
+427,60,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+428,42,"moderate breathing difficulty, abdominal pain, palpitations, mild headache",4,0,12,High,Cardiology,Emergency,0,1,10,SYNTHETIC
+429,51,"sore throat, mild fever, cough",3,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+430,30,"cold, severe headache",2,0,4,Medium,Neurology,General,0,0,4,SYNTHETIC
+431,3,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+432,15,"abdominal pain, seizures",2,1,11,High,Neurology,ICU,0,0,9,SYNTHETIC
+433,61,"moderate breathing difficulty, cough, palpitations, vomiting",4,0,14,Critical,Cardiology,ICU,0,1,20,SYNTHETIC
+434,41,"unconscious, dizziness, vomiting, seizures",4,1,21,Critical,Neurology,ICU,1,0,10,SYNTHETIC
+435,56,"sore throat, shortness of breath, severe headache, body pain",4,1,15,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+436,49,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+437,87,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,7,SYNTHETIC
+438,73,"cough, severe headache, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+439,77,"body pain, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+440,43,"body pain, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,7,SYNTHETIC
+441,29,"mild headache, mild fever, high fever",3,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+442,27,"unconscious, mild fever, cough, severe bleeding",4,1,17,Critical,General Medicine,ICU,1,0,12,SYNTHETIC
+443,52,"mild fever, cough",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+444,8,severe headache,1,0,3,Low,Neurology,General,0,0,1,SYNTHETIC
+445,37,"unconscious, moderate breathing difficulty",2,1,11,High,Pulmonology,ICU,0,1,7,SYNTHETIC
+446,3,body pain,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+447,35,"cough, mild headache, cold, severe headache",4,0,8,High,Neurology,Emergency,0,0,5,SYNTHETIC
+448,29,"seizures, vomiting",2,1,11,High,Neurology,ICU,0,0,8,SYNTHETIC
+449,34,"fatigue, severe bleeding, palpitations, mild fever",4,1,15,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+450,18,"seizures, moderate breathing difficulty, mild fever, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,19,SYNTHETIC
+451,35,"cough, fatigue",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+452,82,"stroke symptoms, shortness of breath, severe headache, severe bleeding",4,1,25,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+453,28,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+454,32,mild fever,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+455,39,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+456,15,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+457,31,"palpitations, cough, fatigue",3,0,5,Medium,Cardiology,General,0,0,4,SYNTHETIC
+458,89,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,6,SYNTHETIC
+459,49,"high fever, sore throat, seizures, vomiting",4,1,17,Critical,Neurology,ICU,0,0,15,SYNTHETIC
+460,74,"fatigue, mild headache, cough",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+461,68,"stroke symptoms, dizziness",2,1,13,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+462,65,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+463,15,"severe bleeding, dizziness",2,1,11,High,General Medicine,ICU,0,0,6,SYNTHETIC
+464,24,chest pain,1,1,8,High,Cardiology,ICU,0,0,9,SYNTHETIC
+465,33,high fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+466,56,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+467,5,mild fever,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+468,86,mild headache,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+469,88,"seizures, cold, chest pain, high fever",4,1,21,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+470,6,"stroke symptoms, vomiting, sore throat",3,1,12,High,Neurology,ICU,0,0,7,SYNTHETIC
+471,20,"mild headache, mild fever",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+472,30,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+473,33,"severe bleeding, abdominal pain",2,1,11,High,Gastroenterology,ICU,0,0,5,SYNTHETIC
+474,85,"moderate breathing difficulty, mild headache",2,0,6,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+475,75,"severe bleeding, chest pain, high fever",3,1,18,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+476,2,"stroke symptoms, shortness of breath, mild fever",3,1,14,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+477,35,"unconscious, chest pain, vomiting",3,1,16,Critical,Cardiology,ICU,1,0,19,SYNTHETIC
+478,38,"mild fever, seizures, unconscious",3,1,14,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+479,55,"cough, mild fever",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+480,88,"chest pain, mild fever, severe bleeding",3,1,16,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+481,17,"dizziness, unconscious, abdominal pain",3,1,14,Critical,Gastroenterology,ICU,1,0,12,SYNTHETIC
+482,7,cough,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+483,19,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+484,6,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+485,27,"mild fever, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+486,6,"cough, severe headache, vomiting, stroke symptoms",4,1,17,Critical,Neurology,ICU,0,0,16,SYNTHETIC
+487,61,"shortness of breath, vomiting, mild headache",3,1,14,Critical,Pulmonology,ICU,1,1,18,SYNTHETIC
+488,60,"shortness of breath, stroke symptoms, unconscious, palpitations",4,1,23,Critical,Cardiology,ICU,1,1,12,SYNTHETIC
+489,9,"severe headache, moderate breathing difficulty, cough, mild fever",4,0,10,High,Pulmonology,Emergency,0,1,8,SYNTHETIC
+490,55,"seizures, severe headache, body pain, palpitations",4,1,17,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+491,72,"vomiting, high fever",2,0,8,High,Gastroenterology,Emergency,0,0,8,SYNTHETIC
+492,74,"moderate breathing difficulty, high fever",2,0,8,High,Pulmonology,Emergency,0,1,7,SYNTHETIC
+493,7,"body pain, moderate breathing difficulty, severe bleeding, high fever",4,1,17,Critical,Pulmonology,ICU,0,1,20,SYNTHETIC
+494,33,dizziness,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+495,41,"mild headache, mild fever, stroke symptoms",3,1,10,High,Neurology,ICU,0,0,10,SYNTHETIC
+496,85,"mild fever, fatigue, high fever, severe bleeding",4,1,17,Critical,General Medicine,ICU,0,0,13,SYNTHETIC
+497,17,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,5,SYNTHETIC
+498,7,mild headache,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+499,34,sore throat,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+500,66,"severe headache, mild fever",2,0,6,Medium,Neurology,General,0,0,3,SYNTHETIC
+501,56,"sore throat, cold, dizziness, body pain",4,0,8,High,General Medicine,Emergency,0,0,10,SYNTHETIC
+502,68,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,8,SYNTHETIC
+503,16,"abdominal pain, shortness of breath, high fever, stroke symptoms",4,1,21,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+504,9,"severe bleeding, fatigue, unconscious, vomiting",4,1,19,Critical,Gastroenterology,ICU,1,0,17,SYNTHETIC
+505,33,"mild headache, seizures",2,1,9,High,Neurology,ICU,0,0,10,SYNTHETIC
+506,1,"unconscious, chest pain, moderate breathing difficulty, shortness of breath",4,1,23,Critical,Cardiology,ICU,1,1,13,SYNTHETIC
+507,47,mild headache,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+508,51,"moderate breathing difficulty, stroke symptoms, sore throat, palpitations",4,1,17,Critical,Cardiology,ICU,0,1,10,SYNTHETIC
+509,77,dizziness,1,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+510,5,mild fever,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+511,11,chest pain,1,1,8,High,Cardiology,ICU,0,0,5,SYNTHETIC
+512,31,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+513,62,"moderate breathing difficulty, stroke symptoms, mild fever, abdominal pain",4,1,19,Critical,Pulmonology,ICU,0,1,19,SYNTHETIC
+514,30,fatigue,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+515,67,"vomiting, unconscious",2,1,13,Critical,Gastroenterology,ICU,1,0,13,SYNTHETIC
+516,64,"stroke symptoms, severe headache",2,1,13,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+517,32,"abdominal pain, dizziness, vomiting",3,0,9,High,Gastroenterology,Emergency,0,0,8,SYNTHETIC
+518,30,"fatigue, abdominal pain, mild fever",3,0,5,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+519,79,"body pain, mild fever, dizziness",3,0,7,Medium,General Medicine,General,0,0,5,SYNTHETIC
+520,37,"high fever, cough, chest pain, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+521,32,"severe headache, cough, sore throat",3,0,5,Medium,Neurology,General,0,0,5,SYNTHETIC
+522,80,"mild headache, palpitations, high fever, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,18,SYNTHETIC
+523,20,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+524,8,"high fever, seizures, dizziness",3,1,14,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+525,72,"dizziness, mild headache",2,0,6,Medium,General Medicine,General,0,0,2,SYNTHETIC
+526,79,"fatigue, cough, sore throat",3,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+527,83,"vomiting, seizures",2,1,13,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+528,7,"severe bleeding, high fever, unconscious, severe headache",4,1,21,Critical,Neurology,ICU,1,0,11,SYNTHETIC
+529,66,"chest pain, mild fever, dizziness",3,1,14,Critical,Cardiology,ICU,0,0,17,SYNTHETIC
+530,39,"cold, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,6,SYNTHETIC
+531,78,"mild headache, seizures",2,1,11,High,Neurology,ICU,0,0,10,SYNTHETIC
+532,66,"mild fever, body pain",2,0,4,Medium,General Medicine,General,0,0,4,SYNTHETIC
+533,16,"moderate breathing difficulty, high fever",2,0,6,Medium,Pulmonology,General,0,1,5,SYNTHETIC
+534,49,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+535,27,"mild headache, stroke symptoms, palpitations, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,20,SYNTHETIC
+536,89,"cold, cough",2,0,4,Medium,General Medicine,General,0,0,2,SYNTHETIC
+537,22,"severe headache, fatigue",2,0,4,Medium,Neurology,General,0,0,2,SYNTHETIC
+538,86,"body pain, mild headache, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+539,79,"cough, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+540,43,"chest pain, fatigue",2,1,9,High,Cardiology,ICU,0,0,9,SYNTHETIC
+541,80,chest pain,1,1,10,High,Cardiology,ICU,0,0,6,SYNTHETIC
+542,58,"shortness of breath, chest pain",2,1,13,Critical,Cardiology,ICU,1,1,16,SYNTHETIC
+543,59,unconscious,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+544,68,"abdominal pain, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,19,SYNTHETIC
+545,12,"unconscious, sore throat, cough, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+546,74,"high fever, mild fever, dizziness",3,0,9,High,General Medicine,Emergency,0,0,8,SYNTHETIC
+547,25,"body pain, fatigue, abdominal pain, seizures",4,1,15,Critical,Neurology,ICU,0,0,17,SYNTHETIC
+548,41,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+549,69,"severe headache, abdominal pain, mild fever",3,0,9,High,Neurology,Emergency,0,0,10,SYNTHETIC
+550,84,"cold, palpitations, cough",3,0,7,Medium,Cardiology,General,0,0,3,SYNTHETIC
+551,20,"high fever, palpitations",2,0,6,Medium,Cardiology,General,0,0,4,SYNTHETIC
+552,23,high fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+553,74,high fever,1,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+554,40,"abdominal pain, sore throat",2,0,4,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+555,24,"vomiting, cold, moderate breathing difficulty, cough",4,0,10,High,Pulmonology,Emergency,0,1,7,SYNTHETIC
+556,85,"mild headache, sore throat, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+557,2,unconscious,1,1,8,High,General Medicine,ICU,0,0,8,SYNTHETIC
+558,55,palpitations,1,0,3,Low,Cardiology,General,0,0,1,SYNTHETIC
+559,13,"severe bleeding, dizziness, stroke symptoms, cough",4,1,19,Critical,Neurology,ICU,0,0,13,SYNTHETIC
+560,62,"cold, palpitations, mild fever, abdominal pain",4,0,12,High,Cardiology,Emergency,0,0,8,SYNTHETIC
+561,66,"unconscious, sore throat, severe headache, fatigue",4,1,17,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+562,33,palpitations,1,0,3,Low,Cardiology,General,0,0,2,SYNTHETIC
+563,43,"chest pain, mild fever",2,1,9,High,Cardiology,ICU,0,0,10,SYNTHETIC
+564,54,unconscious,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+565,20,"seizures, mild headache, moderate breathing difficulty, severe bleeding",4,1,19,Critical,Pulmonology,ICU,0,1,11,SYNTHETIC
+566,33,"palpitations, severe bleeding, vomiting, sore throat",4,1,17,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+567,70,sore throat,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+568,28,"body pain, cough, mild fever",3,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+569,1,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+570,69,"cold, mild headache, dizziness, fatigue",4,0,10,High,General Medicine,Emergency,0,0,7,SYNTHETIC
+571,39,seizures,1,1,8,High,Neurology,ICU,0,0,8,SYNTHETIC
+572,89,"abdominal pain, severe bleeding, high fever",3,1,16,Critical,Gastroenterology,ICU,0,0,10,SYNTHETIC
+573,67,"dizziness, severe headache, cold",3,0,9,High,Neurology,Emergency,0,0,9,SYNTHETIC
+574,11,"unconscious, moderate breathing difficulty",2,1,11,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+575,53,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,5,SYNTHETIC
+576,9,"chest pain, palpitations",2,1,11,High,Cardiology,ICU,0,0,5,SYNTHETIC
+577,57,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+578,43,"severe headache, chest pain",2,1,11,High,Cardiology,ICU,0,0,5,SYNTHETIC
+579,50,"vomiting, sore throat",2,0,4,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+580,47,"stroke symptoms, palpitations, moderate breathing difficulty, abdominal pain",4,1,19,Critical,Cardiology,ICU,0,1,15,SYNTHETIC
+581,36,"body pain, fatigue, mild fever",3,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+582,63,"cold, cough, palpitations",3,0,7,Medium,Cardiology,General,0,0,2,SYNTHETIC
+583,51,"stroke symptoms, chest pain, seizures, moderate breathing difficulty",4,1,23,Critical,Cardiology,ICU,0,1,19,SYNTHETIC
+584,64,cough,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+585,73,"palpitations, moderate breathing difficulty, fatigue",3,0,9,High,Cardiology,Emergency,0,1,9,SYNTHETIC
+586,64,"unconscious, severe bleeding, stroke symptoms, vomiting",4,1,25,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+587,86,"dizziness, fatigue",2,0,6,Medium,General Medicine,General,0,0,2,SYNTHETIC
+588,77,"unconscious, dizziness, sore throat, abdominal pain",4,1,19,Critical,Gastroenterology,ICU,1,0,19,SYNTHETIC
+589,51,"cough, sore throat, seizures, severe bleeding",4,1,17,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+590,5,"mild headache, cough",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+591,8,dizziness,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+592,42,"chest pain, palpitations, body pain",3,1,12,High,Cardiology,ICU,0,0,5,SYNTHETIC
+593,21,"seizures, high fever, abdominal pain",3,1,14,Critical,Neurology,ICU,0,0,17,SYNTHETIC
+594,77,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+595,6,"moderate breathing difficulty, stroke symptoms, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,13,SYNTHETIC
+596,75,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+597,29,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+598,46,"shortness of breath, fatigue",2,1,9,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+599,84,"palpitations, shortness of breath",2,1,13,Critical,Cardiology,ICU,1,1,15,SYNTHETIC
+600,74,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+601,34,"abdominal pain, mild fever, stroke symptoms, seizures",4,1,19,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+602,82,mild fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+603,39,unconscious,1,1,8,High,General Medicine,ICU,0,0,9,SYNTHETIC
+604,86,palpitations,1,0,5,Medium,Cardiology,General,0,0,5,SYNTHETIC
+605,34,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+606,63,"mild fever, body pain, cold",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+607,34,"high fever, vomiting, seizures, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,0,1,13,SYNTHETIC
+608,24,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+609,39,"body pain, unconscious, severe bleeding, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+610,73,"fatigue, abdominal pain, seizures",3,1,14,Critical,Neurology,ICU,0,0,15,SYNTHETIC
+611,2,"fatigue, high fever, cough",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+612,23,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+613,11,"high fever, cold, mild fever",3,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+614,75,"mild fever, dizziness, high fever",3,0,9,High,General Medicine,Emergency,0,0,9,SYNTHETIC
+615,41,"vomiting, abdominal pain, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+616,68,"high fever, severe headache",2,0,8,High,Neurology,Emergency,0,0,9,SYNTHETIC
+617,70,"mild fever, chest pain",2,1,11,High,Cardiology,ICU,0,0,8,SYNTHETIC
+618,71,body pain,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+619,22,"seizures, cough",2,1,9,High,Neurology,ICU,0,0,9,SYNTHETIC
+620,56,"mild headache, moderate breathing difficulty, unconscious, high fever",4,1,17,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+621,4,severe headache,1,0,3,Low,Neurology,General,0,0,1,SYNTHETIC
+622,14,"dizziness, abdominal pain, mild fever",3,0,7,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+623,25,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,10,SYNTHETIC
+624,29,severe headache,1,0,3,Low,Neurology,General,0,0,2,SYNTHETIC
+625,28,"unconscious, mild fever, shortness of breath, severe bleeding",4,1,21,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+626,20,"severe bleeding, chest pain, abdominal pain",3,1,16,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+627,42,"abdominal pain, cough, mild headache, severe headache",4,0,10,High,Neurology,Emergency,0,0,6,SYNTHETIC
+628,77,"stroke symptoms, severe bleeding, seizures, vomiting",4,1,25,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+629,51,unconscious,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+630,42,"palpitations, body pain, shortness of breath, cough",4,1,15,Critical,Cardiology,ICU,1,1,18,SYNTHETIC
+631,58,"moderate breathing difficulty, high fever, mild headache, body pain",4,0,10,High,Pulmonology,Emergency,0,1,8,SYNTHETIC
+632,66,body pain,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+633,16,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+634,69,"palpitations, severe headache, unconscious, vomiting",4,1,21,Critical,Cardiology,ICU,1,0,10,SYNTHETIC
+635,8,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+636,90,"sore throat, mild fever, fatigue",3,0,5,Medium,General Medicine,General,0,0,2,SYNTHETIC
+637,6,cough,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+638,72,"seizures, mild headache, severe headache, abdominal pain",4,1,19,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+639,48,"fatigue, sore throat",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+640,42,"cold, severe headache, chest pain, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,13,SYNTHETIC
+641,49,"shortness of breath, body pain, fatigue, cold",4,1,13,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+642,20,"mild fever, sore throat, high fever, body pain",4,0,8,High,General Medicine,Emergency,0,0,9,SYNTHETIC
+643,16,"moderate breathing difficulty, seizures, fatigue",3,1,12,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+644,71,"sore throat, body pain, vomiting",3,0,7,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+645,34,"dizziness, cough, unconscious",3,1,12,High,General Medicine,ICU,1,0,5,SYNTHETIC
+646,51,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+647,3,"unconscious, mild headache, palpitations, high fever",4,1,17,Critical,Cardiology,ICU,1,0,19,SYNTHETIC
+648,4,"dizziness, shortness of breath, seizures",3,1,16,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+649,36,"cold, mild fever",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+650,20,"severe headache, vomiting, cold, seizures",4,1,17,Critical,Neurology,ICU,0,0,16,SYNTHETIC
+651,83,"cold, palpitations, shortness of breath, stroke symptoms",4,1,21,Critical,Cardiology,ICU,1,1,12,SYNTHETIC
+652,33,"palpitations, stroke symptoms, high fever",3,1,14,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+653,39,"moderate breathing difficulty, high fever, mild fever",3,0,7,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+654,62,"fatigue, unconscious, cold, severe bleeding",4,1,19,Critical,General Medicine,ICU,1,0,15,SYNTHETIC
+655,36,"cough, shortness of breath, dizziness, cold",4,1,15,Critical,Pulmonology,ICU,1,1,16,SYNTHETIC
+656,9,"cough, seizures, mild fever",3,1,10,High,Neurology,ICU,0,0,10,SYNTHETIC
+657,21,"vomiting, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+658,2,"severe bleeding, seizures, moderate breathing difficulty, shortness of breath",4,1,23,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+659,53,"abdominal pain, severe headache",2,0,6,Medium,Neurology,General,0,0,2,SYNTHETIC
+660,42,"moderate breathing difficulty, dizziness, fatigue",3,0,7,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+661,56,unconscious,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+662,7,"abdominal pain, shortness of breath, high fever",3,1,14,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+663,17,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+664,9,"chest pain, mild headache, shortness of breath, fatigue",4,1,17,Critical,Cardiology,ICU,1,1,16,SYNTHETIC
+665,51,"cold, dizziness, chest pain",3,1,12,High,Cardiology,ICU,0,0,8,SYNTHETIC
+666,28,body pain,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+667,37,"severe headache, chest pain, seizures, moderate breathing difficulty",4,1,21,Critical,Cardiology,ICU,0,1,17,SYNTHETIC
+668,39,"vomiting, dizziness, severe headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+669,48,"high fever, severe bleeding, vomiting, severe headache",4,1,19,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+670,28,"abdominal pain, shortness of breath, body pain, sore throat",4,1,15,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+671,23,"high fever, severe headache, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+672,2,"palpitations, severe bleeding, shortness of breath, body pain",4,1,19,Critical,Cardiology,ICU,1,1,17,SYNTHETIC
+673,30,"severe bleeding, sore throat, cold",3,1,10,High,General Medicine,ICU,0,0,5,SYNTHETIC
+674,12,"chest pain, shortness of breath, abdominal pain",3,1,16,Critical,Cardiology,ICU,1,1,10,SYNTHETIC
+675,66,"cough, severe headache, palpitations, abdominal pain",4,0,14,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+676,81,"severe headache, body pain",2,0,6,Medium,Neurology,General,0,0,2,SYNTHETIC
+677,49,"abdominal pain, severe headache",2,0,6,Medium,Neurology,General,0,0,2,SYNTHETIC
+678,32,"severe bleeding, sore throat, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,14,SYNTHETIC
+679,8,"severe bleeding, shortness of breath, vomiting, cold",4,1,19,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+680,15,cough,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+681,21,"mild headache, stroke symptoms, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+682,7,"stroke symptoms, seizures, severe bleeding",3,1,18,Critical,Neurology,ICU,0,0,20,SYNTHETIC
+683,51,chest pain,1,1,8,High,Cardiology,ICU,0,0,10,SYNTHETIC
+684,80,"vomiting, moderate breathing difficulty, sore throat, palpitations",4,0,14,Critical,Cardiology,ICU,0,1,18,SYNTHETIC
+685,27,"abdominal pain, chest pain, severe headache, fatigue",4,1,17,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+686,18,"cold, fatigue",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+687,5,"shortness of breath, mild headache",2,1,9,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+688,22,"shortness of breath, cold, stroke symptoms, high fever",4,1,19,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+689,56,"mild fever, mild headache, dizziness",3,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+690,9,"cold, severe headache, stroke symptoms, body pain",4,1,15,Critical,Neurology,ICU,0,0,14,SYNTHETIC
+691,78,unconscious,1,1,10,High,General Medicine,ICU,0,0,7,SYNTHETIC
+692,49,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+693,30,palpitations,1,0,3,Low,Cardiology,General,0,0,2,SYNTHETIC
+694,48,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+695,54,"high fever, moderate breathing difficulty, sore throat, dizziness",4,0,12,High,Pulmonology,Emergency,0,1,7,SYNTHETIC
+696,12,"stroke symptoms, vomiting, high fever, chest pain",4,1,21,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+697,54,"vomiting, shortness of breath, unconscious",3,1,16,Critical,Pulmonology,ICU,1,1,13,SYNTHETIC
+698,62,"severe bleeding, high fever, cold",3,1,14,Critical,General Medicine,ICU,0,0,16,SYNTHETIC
+699,76,"abdominal pain, severe headache",2,0,8,High,Neurology,Emergency,0,0,8,SYNTHETIC
+700,51,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+701,60,mild headache,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+702,57,"stroke symptoms, shortness of breath, dizziness, mild headache",4,1,19,Critical,Pulmonology,ICU,1,1,18,SYNTHETIC
+703,33,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+704,68,"cough, shortness of breath, seizures",3,1,16,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+705,77,"stroke symptoms, dizziness",2,1,13,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+706,9,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,5,SYNTHETIC
+707,61,"unconscious, body pain, mild fever, cough",4,1,15,Critical,General Medicine,ICU,1,0,12,SYNTHETIC
+708,78,fatigue,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+709,72,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,6,SYNTHETIC
+710,14,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,9,SYNTHETIC
+711,76,"seizures, severe bleeding, stroke symptoms, cough",4,1,23,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+712,69,"severe bleeding, mild headache, severe headache",3,1,14,Critical,Neurology,ICU,0,0,10,SYNTHETIC
+713,43,"palpitations, chest pain, moderate breathing difficulty, unconscious",4,1,21,Critical,Cardiology,ICU,1,1,15,SYNTHETIC
+714,62,"dizziness, fatigue, cold, moderate breathing difficulty",4,0,12,High,Pulmonology,Emergency,0,1,5,SYNTHETIC
+715,83,"moderate breathing difficulty, fatigue",2,0,6,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+716,73,"vomiting, mild fever, fatigue, dizziness",4,0,12,High,Gastroenterology,Emergency,0,0,5,SYNTHETIC
+717,78,"moderate breathing difficulty, unconscious, sore throat, stroke symptoms",4,1,21,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+718,58,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+719,69,"cold, stroke symptoms, body pain, seizures",4,1,19,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+720,15,"palpitations, severe bleeding",2,1,11,High,Cardiology,ICU,0,0,7,SYNTHETIC
+721,33,"shortness of breath, body pain",2,1,9,High,Pulmonology,ICU,0,1,7,SYNTHETIC
+722,29,"cold, dizziness, sore throat",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+723,4,"seizures, severe bleeding, chest pain, high fever",4,1,23,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+724,79,"sore throat, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+725,47,"seizures, unconscious",2,1,13,Critical,Neurology,ICU,1,0,13,SYNTHETIC
+726,16,"severe bleeding, vomiting, body pain",3,1,12,High,Gastroenterology,ICU,0,0,7,SYNTHETIC
+727,36,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2,SYNTHETIC
+728,82,"severe bleeding, dizziness, stroke symptoms, fatigue",4,1,21,Critical,Neurology,ICU,0,0,13,SYNTHETIC
+729,35,sore throat,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+730,30,"mild headache, vomiting, palpitations, abdominal pain",4,0,12,High,Cardiology,Emergency,0,0,6,SYNTHETIC
+731,82,dizziness,1,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+732,34,"dizziness, vomiting, seizures, stroke symptoms",4,1,21,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+733,79,"moderate breathing difficulty, fatigue",2,0,6,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+734,30,"moderate breathing difficulty, sore throat, seizures",3,1,12,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+735,39,chest pain,1,1,8,High,Cardiology,ICU,0,0,5,SYNTHETIC
+736,60,"vomiting, unconscious, mild fever",3,1,12,High,Gastroenterology,ICU,1,0,7,SYNTHETIC
+737,74,"abdominal pain, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+738,36,"palpitations, chest pain, cold, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,17,SYNTHETIC
+739,75,"palpitations, stroke symptoms, severe bleeding, body pain",4,1,21,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+740,17,"body pain, seizures, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+741,20,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8,SYNTHETIC
+742,7,"fatigue, stroke symptoms, palpitations",3,1,12,High,Cardiology,ICU,0,0,9,SYNTHETIC
+743,9,"vomiting, mild fever",2,0,4,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+744,28,"palpitations, fatigue, chest pain",3,1,12,High,Cardiology,ICU,0,0,7,SYNTHETIC
+745,23,"stroke symptoms, moderate breathing difficulty, dizziness",3,1,14,Critical,Pulmonology,ICU,0,1,16,SYNTHETIC
+746,48,"seizures, cold, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+747,85,"cold, moderate breathing difficulty, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,13,SYNTHETIC
+748,57,"body pain, high fever, palpitations",3,0,7,Medium,Cardiology,General,0,0,2,SYNTHETIC
+749,49,"palpitations, shortness of breath, cold",3,1,12,High,Cardiology,ICU,1,1,5,SYNTHETIC
+750,88,"vomiting, palpitations, sore throat, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,14,SYNTHETIC
+751,48,"abdominal pain, dizziness, moderate breathing difficulty, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,19,SYNTHETIC
+752,54,"dizziness, body pain, palpitations",3,0,7,Medium,Cardiology,General,0,0,2,SYNTHETIC
+753,15,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+754,30,"unconscious, cough, dizziness, mild fever",4,1,15,Critical,General Medicine,ICU,1,0,19,SYNTHETIC
+755,9,"mild fever, sore throat, dizziness",3,0,5,Medium,General Medicine,General,0,0,3,SYNTHETIC
+756,38,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+757,90,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+758,33,"mild headache, unconscious, abdominal pain, cold",4,1,15,Critical,Gastroenterology,ICU,1,0,13,SYNTHETIC
+759,55,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+760,61,"dizziness, body pain",2,0,6,Medium,General Medicine,General,0,0,5,SYNTHETIC
+761,41,"fatigue, vomiting, high fever",3,0,7,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+762,55,"shortness of breath, high fever",2,1,11,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+763,27,"moderate breathing difficulty, sore throat",2,0,4,Medium,Pulmonology,General,0,1,3,SYNTHETIC
+764,33,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+765,16,"cough, body pain, unconscious, stroke symptoms",4,1,17,Critical,Neurology,ICU,1,0,13,SYNTHETIC
+766,84,"unconscious, palpitations, chest pain",3,1,18,Critical,Cardiology,ICU,1,0,12,SYNTHETIC
+767,79,"severe headache, body pain",2,0,6,Medium,Neurology,General,0,0,2,SYNTHETIC
+768,29,"moderate breathing difficulty, palpitations, shortness of breath",3,1,14,Critical,Cardiology,ICU,1,1,11,SYNTHETIC
+769,90,palpitations,1,0,5,Medium,Cardiology,General,0,0,2,SYNTHETIC
+770,64,"seizures, dizziness, chest pain",3,1,18,Critical,Cardiology,ICU,0,0,12,SYNTHETIC
+771,2,"severe headache, cold, seizures, sore throat",4,1,15,Critical,Neurology,ICU,0,0,12,SYNTHETIC
+772,63,"dizziness, unconscious, sore throat",3,1,14,Critical,General Medicine,ICU,1,0,15,SYNTHETIC
+773,3,"severe headache, high fever, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,17,SYNTHETIC
+774,12,"cough, chest pain",2,1,9,High,Cardiology,ICU,0,0,7,SYNTHETIC
+775,75,"cough, mild headache, seizures, mild fever",4,1,15,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+776,5,seizures,1,1,8,High,Neurology,ICU,0,0,9,SYNTHETIC
+777,78,"stroke symptoms, cough, moderate breathing difficulty",3,1,14,Critical,Pulmonology,ICU,0,1,17,SYNTHETIC
+778,90,"severe bleeding, body pain",2,1,11,High,General Medicine,ICU,0,0,6,SYNTHETIC
+779,79,fatigue,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+780,1,"abdominal pain, high fever, severe headache",3,0,9,High,Neurology,Emergency,0,0,5,SYNTHETIC
+781,33,"palpitations, moderate breathing difficulty",2,0,6,Medium,Cardiology,General,0,1,2,SYNTHETIC
+782,1,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1,SYNTHETIC
+783,79,cold,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+784,78,"abdominal pain, moderate breathing difficulty, severe headache",3,0,11,High,Pulmonology,Emergency,0,1,6,SYNTHETIC
+785,55,"stroke symptoms, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+786,75,"unconscious, mild fever, severe headache, body pain",4,1,17,Critical,Neurology,ICU,1,0,11,SYNTHETIC
+787,43,mild fever,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+788,20,"dizziness, body pain, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5,SYNTHETIC
+789,30,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+790,29,"cold, moderate breathing difficulty, dizziness",3,0,7,Medium,Pulmonology,General,0,1,3,SYNTHETIC
+791,53,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+792,46,"chest pain, mild headache, mild fever, severe headache",4,1,15,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+793,56,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+794,24,cold,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+795,70,"palpitations, stroke symptoms, moderate breathing difficulty",3,1,16,Critical,Cardiology,ICU,0,1,11,SYNTHETIC
+796,50,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+797,32,"high fever, unconscious",2,1,11,High,General Medicine,ICU,0,0,9,SYNTHETIC
+798,78,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+799,87,"severe bleeding, unconscious, high fever",3,1,18,Critical,General Medicine,ICU,1,0,14,SYNTHETIC
+800,11,"high fever, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,7,SYNTHETIC
+801,37,"body pain, dizziness, severe bleeding, mild fever",4,1,15,Critical,General Medicine,ICU,0,0,12,SYNTHETIC
+802,25,cold,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+803,55,"body pain, shortness of breath, fatigue",3,1,10,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+804,37,"vomiting, moderate breathing difficulty",2,0,6,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+805,55,"mild headache, severe headache, abdominal pain, cold",4,0,10,High,Neurology,Emergency,0,0,6,SYNTHETIC
+806,35,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+807,40,"severe headache, body pain, palpitations",3,0,7,Medium,Cardiology,General,0,0,2,SYNTHETIC
+808,82,"mild fever, vomiting, unconscious, shortness of breath",4,1,21,Critical,Pulmonology,ICU,1,1,13,SYNTHETIC
+809,17,"fatigue, abdominal pain, dizziness",3,0,7,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+810,15,"sore throat, mild fever",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+811,2,"chest pain, vomiting, body pain, cold",4,1,15,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+812,74,"unconscious, high fever, shortness of breath",3,1,18,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+813,32,"body pain, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+814,29,"high fever, cough, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,4,SYNTHETIC
+815,6,"vomiting, stroke symptoms, mild headache, severe headache",4,1,17,Critical,Neurology,ICU,0,0,13,SYNTHETIC
+816,60,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+817,39,high fever,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+818,73,"cold, stroke symptoms, fatigue",3,1,12,High,Neurology,ICU,0,0,7,SYNTHETIC
+819,51,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+820,62,body pain,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+821,11,"vomiting, mild headache",2,0,4,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+822,69,"unconscious, abdominal pain, dizziness",3,1,16,Critical,Gastroenterology,ICU,1,0,13,SYNTHETIC
+823,26,"cough, moderate breathing difficulty, seizures, body pain",4,1,15,Critical,Pulmonology,ICU,0,1,13,SYNTHETIC
+824,76,"chest pain, severe headache",2,1,13,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+825,57,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,6,SYNTHETIC
+826,83,palpitations,1,0,5,Medium,Cardiology,General,0,0,4,SYNTHETIC
+827,39,"severe headache, high fever, sore throat, mild fever",4,0,10,High,Neurology,Emergency,0,0,6,SYNTHETIC
+828,16,seizures,1,1,8,High,Neurology,ICU,0,0,9,SYNTHETIC
+829,84,unconscious,1,1,10,High,General Medicine,ICU,0,0,5,SYNTHETIC
+830,9,"severe headache, body pain, mild headache, seizures",4,1,15,Critical,Neurology,ICU,0,0,19,SYNTHETIC
+831,77,dizziness,1,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+832,52,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+833,51,"mild headache, seizures",2,1,9,High,Neurology,ICU,0,0,10,SYNTHETIC
+834,26,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+835,53,"palpitations, severe headache",2,0,6,Medium,Cardiology,General,0,0,4,SYNTHETIC
+836,67,"vomiting, cough, mild headache, severe bleeding",4,1,17,Critical,Gastroenterology,ICU,0,0,12,SYNTHETIC
+837,83,"mild fever, sore throat",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+838,83,"dizziness, mild fever, abdominal pain",3,0,9,High,Gastroenterology,Emergency,0,0,8,SYNTHETIC
+839,89,"high fever, mild headache, shortness of breath, sore throat",4,1,17,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+840,36,unconscious,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+841,32,"severe bleeding, mild headache, body pain, palpitations",4,1,15,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+842,59,"sore throat, shortness of breath, stroke symptoms",3,1,14,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+843,43,high fever,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+844,5,"abdominal pain, mild fever, fatigue, body pain",4,0,8,High,Gastroenterology,Emergency,0,0,5,SYNTHETIC
+845,70,"sore throat, abdominal pain, high fever",3,0,9,High,Gastroenterology,Emergency,0,0,5,SYNTHETIC
+846,57,"chest pain, stroke symptoms",2,1,13,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+847,88,"chest pain, severe bleeding, fatigue, shortness of breath",4,1,23,Critical,Cardiology,ICU,1,1,11,SYNTHETIC
+848,13,"high fever, severe headache, dizziness",3,0,9,High,Neurology,Emergency,0,0,8,SYNTHETIC
+849,79,"abdominal pain, body pain, severe bleeding, mild fever",4,1,17,Critical,Gastroenterology,ICU,0,0,12,SYNTHETIC
+850,12,"fatigue, high fever, dizziness, cold",4,0,10,High,General Medicine,Emergency,0,0,7,SYNTHETIC
+851,89,"cold, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+852,14,body pain,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+853,15,"dizziness, palpitations, severe bleeding, sore throat",4,1,17,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+854,46,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+855,41,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+856,5,"unconscious, high fever",2,1,11,High,General Medicine,ICU,0,0,6,SYNTHETIC
+857,12,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+858,27,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+859,61,chest pain,1,1,10,High,Cardiology,ICU,0,0,9,SYNTHETIC
+860,15,"vomiting, seizures",2,1,11,High,Neurology,ICU,0,0,7,SYNTHETIC
+861,69,"vomiting, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,17,SYNTHETIC
+862,69,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+863,83,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+864,54,"stroke symptoms, high fever",2,1,11,High,Neurology,ICU,0,0,7,SYNTHETIC
+865,64,"cold, cough",2,0,4,Medium,General Medicine,General,0,0,5,SYNTHETIC
+866,39,"seizures, severe headache, cold, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,0,1,15,SYNTHETIC
+867,16,"abdominal pain, fatigue, cough, mild headache",4,0,8,High,Gastroenterology,Emergency,0,0,5,SYNTHETIC
+868,10,"dizziness, moderate breathing difficulty, body pain",3,0,7,Medium,Pulmonology,General,0,1,3,SYNTHETIC
+869,41,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,6,SYNTHETIC
+870,7,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+871,82,"severe headache, mild headache",2,0,6,Medium,Neurology,General,0,0,3,SYNTHETIC
+872,61,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,9,SYNTHETIC
+873,55,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+874,54,"stroke symptoms, cold, abdominal pain",3,1,12,High,Neurology,ICU,0,0,6,SYNTHETIC
+875,11,"vomiting, mild headache, unconscious, sore throat",4,1,15,Critical,Gastroenterology,ICU,1,0,18,SYNTHETIC
+876,43,"severe headache, mild headache",2,0,4,Medium,Neurology,General,0,0,5,SYNTHETIC
+877,51,"dizziness, cold",2,0,4,Medium,General Medicine,General,0,0,2,SYNTHETIC
+878,11,"mild headache, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,10,SYNTHETIC
+879,3,"fatigue, mild headache, abdominal pain",3,0,5,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+880,5,"vomiting, cold, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+881,46,"mild fever, shortness of breath, seizures",3,1,14,Critical,Pulmonology,ICU,1,1,12,SYNTHETIC
+882,10,"fatigue, vomiting, palpitations",3,0,7,Medium,Cardiology,General,0,0,2,SYNTHETIC
+883,2,mild headache,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+884,87,cold,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+885,76,"shortness of breath, moderate breathing difficulty",2,1,13,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+886,58,"sore throat, high fever, severe headache",3,0,7,Medium,Neurology,General,0,0,5,SYNTHETIC
+887,34,"dizziness, seizures, moderate breathing difficulty, palpitations",4,1,19,Critical,Cardiology,ICU,0,1,20,SYNTHETIC
+888,41,"mild headache, unconscious, cough",3,1,10,High,General Medicine,ICU,0,0,10,SYNTHETIC
+889,85,"chest pain, high fever",2,1,13,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+890,89,"seizures, severe bleeding, shortness of breath, cough",4,1,23,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+891,22,"unconscious, moderate breathing difficulty, fatigue",3,1,12,High,Pulmonology,ICU,1,1,6,SYNTHETIC
+892,82,"seizures, moderate breathing difficulty, chest pain",3,1,18,Critical,Cardiology,ICU,0,1,10,SYNTHETIC
+893,84,"mild headache, seizures, palpitations, abdominal pain",4,1,19,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+894,9,"mild headache, cough",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+895,40,fatigue,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+896,27,"mild fever, seizures, cough",3,1,10,High,Neurology,ICU,0,0,5,SYNTHETIC
+897,61,"cold, stroke symptoms, chest pain, fatigue",4,1,19,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+898,31,"fatigue, unconscious",2,1,9,High,General Medicine,ICU,0,0,8,SYNTHETIC
+899,76,"dizziness, severe bleeding",2,1,13,Critical,General Medicine,ICU,0,0,20,SYNTHETIC
+900,37,unconscious,1,1,8,High,General Medicine,ICU,0,0,7,SYNTHETIC
+901,57,"palpitations, stroke symptoms",2,1,11,High,Cardiology,ICU,0,0,8,SYNTHETIC
+902,39,"mild fever, sore throat, palpitations, cold",4,0,8,High,Cardiology,Emergency,0,0,6,SYNTHETIC
+903,50,"sore throat, mild headache, cold",3,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+904,90,"severe headache, cold",2,0,6,Medium,Neurology,General,0,0,3,SYNTHETIC
+905,30,"shortness of breath, unconscious",2,1,13,Critical,Pulmonology,ICU,1,1,13,SYNTHETIC
+906,2,"vomiting, dizziness",2,0,6,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+907,41,"dizziness, mild fever",2,0,4,Medium,General Medicine,General,0,0,3,SYNTHETIC
+908,83,"cold, chest pain, abdominal pain, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+909,77,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,6,SYNTHETIC
+910,70,"mild headache, high fever, abdominal pain",3,0,9,High,Gastroenterology,Emergency,0,0,7,SYNTHETIC
+911,22,"severe headache, chest pain, vomiting, moderate breathing difficulty",4,1,19,Critical,Cardiology,ICU,0,1,15,SYNTHETIC
+912,20,"mild headache, mild fever",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+913,82,"dizziness, cough, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+914,76,"stroke symptoms, cold",2,1,11,High,Neurology,ICU,0,0,8,SYNTHETIC
+915,81,"severe headache, body pain, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18,SYNTHETIC
+916,28,"severe bleeding, dizziness, shortness of breath",3,1,16,Critical,Pulmonology,ICU,1,1,11,SYNTHETIC
+917,41,"body pain, mild headache, unconscious, stroke symptoms",4,1,17,Critical,Neurology,ICU,1,0,19,SYNTHETIC
+918,75,"abdominal pain, cold, palpitations",3,0,9,High,Cardiology,Emergency,0,0,5,SYNTHETIC
+919,10,"mild fever, cold, severe headache",3,0,5,Medium,Neurology,General,0,0,5,SYNTHETIC
+920,29,chest pain,1,1,8,High,Cardiology,ICU,0,0,10,SYNTHETIC
+921,31,"severe headache, high fever, chest pain, stroke symptoms",4,1,21,Critical,Cardiology,ICU,0,0,11,SYNTHETIC
+922,24,"high fever, abdominal pain, severe bleeding",3,1,14,Critical,Gastroenterology,ICU,0,0,11,SYNTHETIC
+923,66,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+924,18,"sore throat, mild headache",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+925,29,"mild fever, severe bleeding, severe headache, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,0,1,12,SYNTHETIC
+926,61,"severe headache, palpitations",2,0,8,High,Cardiology,Emergency,0,0,9,SYNTHETIC
+927,42,"severe headache, fatigue, sore throat, high fever",4,0,10,High,Neurology,Emergency,0,0,7,SYNTHETIC
+928,27,"stroke symptoms, vomiting, sore throat",3,1,12,High,Neurology,ICU,0,0,7,SYNTHETIC
+929,23,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1,SYNTHETIC
+930,53,"mild headache, cold",2,0,2,Low,General Medicine,General,0,0,2,SYNTHETIC
+931,77,chest pain,1,1,10,High,Cardiology,ICU,0,0,6,SYNTHETIC
+932,39,"chest pain, stroke symptoms, fatigue, high fever",4,1,19,Critical,Cardiology,ICU,0,0,13,SYNTHETIC
+933,1,"fatigue, severe bleeding, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+934,68,"unconscious, stroke symptoms, sore throat",3,1,16,Critical,Neurology,ICU,1,0,17,SYNTHETIC
+935,51,"severe bleeding, mild headache, palpitations, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+936,38,"high fever, shortness of breath, mild headache, fatigue",4,1,15,Critical,Pulmonology,ICU,1,1,20,SYNTHETIC
+937,31,"shortness of breath, cough, moderate breathing difficulty, vomiting",4,1,17,Critical,Pulmonology,ICU,1,1,10,SYNTHETIC
+938,71,"severe bleeding, vomiting, severe headache, mild headache",4,1,19,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+939,73,"fatigue, body pain",2,0,4,Medium,General Medicine,General,0,0,3,SYNTHETIC
+940,64,seizures,1,1,10,High,Neurology,ICU,0,0,7,SYNTHETIC
+941,40,"vomiting, cough",2,0,4,Medium,Gastroenterology,General,0,0,3,SYNTHETIC
+942,64,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9,SYNTHETIC
+943,1,"stroke symptoms, severe headache, sore throat, mild headache",4,1,15,Critical,Neurology,ICU,0,0,11,SYNTHETIC
+944,51,"cough, chest pain",2,1,9,High,Cardiology,ICU,0,0,6,SYNTHETIC
+945,37,"unconscious, body pain, stroke symptoms, cold",4,1,17,Critical,Neurology,ICU,1,0,18,SYNTHETIC
+946,40,"sore throat, abdominal pain, cough",3,0,5,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+947,30,"fatigue, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,9,SYNTHETIC
+948,37,"abdominal pain, severe bleeding",2,1,11,High,Gastroenterology,ICU,0,0,8,SYNTHETIC
+949,76,cough,1,0,3,Low,General Medicine,General,0,0,2,SYNTHETIC
+950,29,chest pain,1,1,8,High,Cardiology,ICU,0,0,9,SYNTHETIC
+951,10,"severe bleeding, moderate breathing difficulty, dizziness, mild fever",4,1,17,Critical,Pulmonology,ICU,0,1,12,SYNTHETIC
+952,12,"palpitations, high fever, mild fever",3,0,7,Medium,Cardiology,General,0,0,5,SYNTHETIC
+953,60,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+954,1,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1,SYNTHETIC
+955,14,"body pain, dizziness, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5,SYNTHETIC
+956,1,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,10,SYNTHETIC
+957,59,"dizziness, fatigue, mild headache",3,0,5,Medium,General Medicine,General,0,0,4,SYNTHETIC
+958,42,"sore throat, abdominal pain, body pain, vomiting",4,0,10,High,Gastroenterology,Emergency,0,0,9,SYNTHETIC
+959,57,"severe bleeding, high fever, unconscious, fatigue",4,1,19,Critical,General Medicine,ICU,1,0,11,SYNTHETIC
+960,69,"vomiting, severe bleeding, cold, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,18,SYNTHETIC
+961,35,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2,SYNTHETIC
+962,80,"sore throat, severe headache, vomiting",3,0,9,High,Neurology,Emergency,0,0,9,SYNTHETIC
+963,49,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10,SYNTHETIC
+964,68,"seizures, chest pain",2,1,15,Critical,Cardiology,ICU,0,0,10,SYNTHETIC
+965,90,sore throat,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+966,80,"abdominal pain, mild headache, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,17,SYNTHETIC
+967,8,"shortness of breath, sore throat",2,1,9,High,Pulmonology,ICU,0,1,5,SYNTHETIC
+968,45,"shortness of breath, moderate breathing difficulty, dizziness",3,1,14,Critical,Pulmonology,ICU,1,1,14,SYNTHETIC
+969,31,"abdominal pain, cough, palpitations",3,0,7,Medium,Cardiology,General,0,0,4,SYNTHETIC
+970,13,"dizziness, chest pain",2,1,11,High,Cardiology,ICU,0,0,9,SYNTHETIC
+971,34,"sore throat, mild fever",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+972,10,"abdominal pain, severe headache, cough, mild headache",4,0,10,High,Neurology,Emergency,0,0,5,SYNTHETIC
+973,65,"vomiting, palpitations, shortness of breath",3,1,16,Critical,Cardiology,ICU,1,1,14,SYNTHETIC
+974,38,"high fever, severe headache",2,0,6,Medium,Neurology,General,0,0,3,SYNTHETIC
+975,33,"mild fever, moderate breathing difficulty, vomiting",3,0,7,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+976,45,"chest pain, severe bleeding",2,1,13,Critical,Cardiology,ICU,0,0,16,SYNTHETIC
+977,16,"cold, unconscious",2,1,9,High,General Medicine,ICU,0,0,6,SYNTHETIC
+978,50,"mild fever, moderate breathing difficulty, abdominal pain, unconscious",4,1,17,Critical,Pulmonology,ICU,1,1,15,SYNTHETIC
+979,48,"body pain, palpitations",2,0,4,Medium,Cardiology,General,0,0,4,SYNTHETIC
+980,69,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9,SYNTHETIC
+981,43,"chest pain, unconscious, dizziness, high fever",4,1,21,Critical,Cardiology,ICU,1,0,11,SYNTHETIC
+982,51,cough,1,0,1,Low,General Medicine,General,0,0,2,SYNTHETIC
+983,87,"shortness of breath, palpitations",2,1,13,Critical,Cardiology,ICU,1,1,15,SYNTHETIC
+984,46,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1,SYNTHETIC
+985,59,"moderate breathing difficulty, mild headache, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5,SYNTHETIC
+986,70,"moderate breathing difficulty, mild headache",2,0,6,Medium,Pulmonology,General,0,1,4,SYNTHETIC
+987,2,"seizures, body pain, moderate breathing difficulty, cold",4,1,15,Critical,Pulmonology,ICU,0,1,10,SYNTHETIC
+988,63,"abdominal pain, sore throat",2,0,6,Medium,Gastroenterology,General,0,0,5,SYNTHETIC
+989,85,cold,1,0,3,Low,General Medicine,General,0,0,1,SYNTHETIC
+990,36,"vomiting, cough",2,0,4,Medium,Gastroenterology,General,0,0,2,SYNTHETIC
+991,10,"fatigue, mild fever",2,0,2,Low,General Medicine,General,0,0,1,SYNTHETIC
+992,7,"severe headache, palpitations, seizures",3,1,14,Critical,Cardiology,ICU,0,0,20,SYNTHETIC
+993,29,"cold, moderate breathing difficulty, mild fever",3,0,5,Medium,Pulmonology,General,0,1,2,SYNTHETIC
+994,26,"unconscious, vomiting, cold, mild headache",4,1,15,Critical,Gastroenterology,ICU,1,0,17,SYNTHETIC
+995,90,"body pain, mild headache, chest pain, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,12,SYNTHETIC
+996,70,palpitations,1,0,5,Medium,Cardiology,General,0,0,4,SYNTHETIC
+997,7,"severe headache, body pain, chest pain, cold",4,1,15,Critical,Cardiology,ICU,0,0,19,SYNTHETIC
+998,78,high fever,1,0,5,Medium,General Medicine,General,0,0,5,SYNTHETIC
+999,30,cough,1,0,1,Low,General Medicine,General,0,0,1,SYNTHETIC
+1000,42,"palpitations, body pain, cold",3,0,5,Medium,Cardiology,General,0,0,2,SYNTHETIC

@@ -1,0 +1,22 @@
+{
+  "reward_version": "rl1_reward_v1",
+  "status": "PROVISIONAL_PILOT",
+  "weights": {
+    "waiting_time": 0.25,
+    "travel_distance": 0.20,
+    "load_imbalance_change": 0.20,
+    "bottleneck_pressure": 0.15,
+    "unmet_allocation": 1.00,
+    "utilization": 0.05,
+    "invalid_action": 1.00
+  },
+  "reference_scales": {
+    "waiting_minutes": 60.0,
+    "distance_km": 50.0,
+    "load_imbalance": 1.0,
+    "bottleneck_pressure": 1.0,
+    "utilization": 1.0
+  },
+  "terminal_reward": 0.0,
+  "notes": "Weights are a reproducibility placeholder for a CPU pilot, not clinically approved or experimentally optimized. Hard eligibility and capacity constraints are never traded for reward."
+}

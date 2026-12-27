@@ -1,0 +1,78 @@
+{
+  "experiment_version": "unified_four_strategy_confirmed8_v1",
+  "status": "coordinate_sensitivity_only",
+  "allowed_hospital_ids": [
+    "REAL-01",
+    "REAL-04",
+    "REAL-05",
+    "REAL-07",
+    "REAL-08",
+    "REAL-09",
+    "REAL-10",
+    "REAL-11"
+  ],
+  "excluded_hospital_ids": [
+    "REAL-02",
+    "REAL-03",
+    "REAL-06"
+  ],
+  "scenarios": [
+    "normal",
+    "surge",
+    "icu_reduction",
+    "uneven"
+  ],
+  "held_out_seeds": [
+    4200,
+    4201,
+    4202,
+    4203,
+    4204,
+    4205,
+    4206,
+    4207,
+    4208,
+    4209,
+    4210,
+    4211,
+    4212,
+    4213,
+    4214,
+    4215,
+    4216,
+    4217,
+    4218,
+    4219
+  ],
+  "held_out_episode_days": 3,
+  "matched_stream_count": 80,
+  "evaluation_row_count": 320,
+  "strategies": [
+    "Current Score",
+    "Nearest Eligible",
+    "Predictive Demand-Aware",
+    "Reinforcement Learning"
+  ],
+  "metrics": [
+    "avg_distance_km",
+    "avg_estimated_wait_minutes",
+    "p90_estimated_wait_minutes",
+    "p95_estimated_wait_minutes",
+    "load_imbalance",
+    "unmet_allocation_rate",
+    "resource_utilization",
+    "eligibility_violations",
+    "priority_wait_critical",
+    "priority_wait_high",
+    "priority_wait_moderate",
+    "priority_wait_low"
+  ],
+  "coordinate_policy": "confirmed-coordinate sensitivity subset; deterministic streams regenerated from frozen V2 inputs",
+  "training_config": "research_rl/configs/unified_v1_confirmed8_training.json",
+  "selected_policy": "research_rl/results/unified_v1_confirmed8/selected/confirmed8_selected_policy.pt",
+  "selected_policy_sha256": "955c30b1e5692c738c88cadf48438ae66556b3f757f0a6787fca7f142745bcfd",
+  "statistical_test": "two-sided paired Wilcoxon signed-rank",
+  "multiple_comparison_correction": "Holm within each scenario/metric family",
+  "historical_artifacts_untouched": true,
+  "operational_claim": false
+}

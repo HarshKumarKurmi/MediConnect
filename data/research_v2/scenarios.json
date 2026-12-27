@@ -1,0 +1,62 @@
+{
+  "dataset_version": "research_v2",
+  "strategies": [
+    "Nearest Eligible",
+    "Current Score",
+    "Predictive Demand-Aware"
+  ],
+  "alpha_candidates": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "lower_bound_capacity_sensitivity": {
+    "primary_multiplier": 1.0,
+    "sensitivity_multipliers": [
+      1.0,
+      1.2
+    ],
+    "applies_to": [
+      "REAL-07",
+      "REAL-08",
+      "REAL-10"
+    ],
+    "note": "Multipliers are synthetic sensitivity scenarios only; they are not claims of real capacity."
+  },
+  "coordinate_policy": {
+    "distance_comparable_ids": [
+      "REAL-01",
+      "REAL-02",
+      "REAL-03",
+      "REAL-04",
+      "REAL-05",
+      "REAL-06",
+      "REAL-07",
+      "REAL-08",
+      "REAL-09",
+      "REAL-10",
+      "REAL-11"
+    ],
+    "REAL-03": "approved V2 secondary coordinate; not an official Apollo-published coordinate"
+  },
+  "fallback_category_proportions": {
+    "general": 622,
+    "icu": 144,
+    "emergency": 74,
+    "note": "Synthetic convention for missing categories only; explicit source-backed categories take priority."
+  },
+  "scenario_parameters": {
+    "normal": {
+      "demand_multiplier": 1.0
+    },
+    "surge": {
+      "demand_multiplier": 1.25
+    },
+    "icu_pressure": {
+      "icu_multiplier": 1.25
+    },
+    "uneven_demand": {
+      "selected_hospital_multiplier": 1.35
+    }
+  }
+}

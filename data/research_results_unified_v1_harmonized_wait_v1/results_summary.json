@@ -1,0 +1,57 @@
+{
+  "experiment_version": "primary_harmonized_active_patient_time_proxy_v1",
+  "row_count": 320,
+  "summary_row_count": 240,
+  "paired_row_count": 360,
+  "overall_active_patient_time_proxy": [
+    {
+      "strategy": "Current Score",
+      "mean": 2.5939698269225855,
+      "std": 0.055258500361070814,
+      "ci95_low": 2.5818607741346646,
+      "ci95_high": 2.6060788797105063
+    },
+    {
+      "strategy": "Nearest Eligible",
+      "mean": 2.610709308446396,
+      "std": 0.059976229354141826,
+      "ci95_low": 2.597566437711138,
+      "ci95_high": 2.623852179181654
+    },
+    {
+      "strategy": "Predictive Demand-Aware",
+      "mean": 2.4911076315786245,
+      "std": 0.049608839432617124,
+      "ci95_low": 2.4802366153275166,
+      "ci95_high": 2.5019786478297323
+    },
+    {
+      "strategy": "Reinforcement Learning",
+      "mean": 2.2384156631043397,
+      "std": 0.1063702779472805,
+      "ci95_low": 2.2151062482213244,
+      "ci95_high": 2.261725077987355
+    }
+  ],
+  "non_waiting_comparison": {
+    "rows_equal": true,
+    "shared_non_waiting_columns": [
+      "strategy",
+      "scenario",
+      "seed",
+      "total_requests",
+      "allocated_requests",
+      "unmet_requests",
+      "avg_distance_km",
+      "load_imbalance",
+      "unmet_allocation_rate",
+      "resource_utilization",
+      "eligibility_violations",
+      "invalid_action_count"
+    ],
+    "mismatches": {},
+    "assigned_hospital_per_request": "NOT AVAILABLE: original event-level selections were not persisted"
+  },
+  "replay_training": false,
+  "original_results_untouched": true
+}

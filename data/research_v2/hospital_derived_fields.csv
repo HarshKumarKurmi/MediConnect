@@ -1,0 +1,2 @@
+real_hospital_id,field_name,value,value_origin,derivation_rule,source_dependencies,notes
+REAL-03,derived_general_beds,150,DERIVED_FROM_SOURCE,200 total beds - 40 official ICU beds - 10 official emergency beds,total_beds=200; published_icu_beds=40; published_emergency_beds=10,Derived remainder only; not independently source-reported as General beds.
