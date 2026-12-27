@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Services | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="content-page services-page">
+    <section class="feature-section services-hero">
+        <div class="section-title">
+            <p class="eyebrow">Services</p>
+            <h1>Clinical decision support services</h1>
+            <p>
+                Designed to support triage teams with clear, explainable recommendations for
+                hospital placement and safer patient flow.
+            </p>
+        </div>
+    </section>
+
+    <section class="services-section surface-soft">
+        <div class="section-title">
+            <p class="eyebrow">Core Services</p>
+            <h2>Core Capabilities</h2>
+            <p>Each component supports a critical part of the patient routing process.</p>
+        </div>
+        <div class="capability-grid">
+            <article class="capability-card">
+                <span class="feature-icon">CT</span>
+                <h3>Clinical Triage Support</h3>
+                <p>
+                    Evaluates patient condition based on symptoms, age, and emergency indicators
+                    to determine urgency and care level.
+                </p>
+                <ul>
+                    <li>Symptom-based severity scoring</li>
+                    <li>Emergency flag detection</li>
+                    <li>Care level classification (General / ICU / Emergency)</li>
+                </ul>
+            </article>
+
+            <article class="capability-card">
+                <span class="feature-icon teal">AE</span>
+                <h3>Hospital Allocation Engine</h3>
+                <p>
+                    Matches patient requirements with hospital capabilities using availability,
+                    department fit, and resource constraints.
+                </p>
+                <ul>
+                    <li>Department matching (Cardiology, Pulmonology, etc.)</li>
+                    <li>Bed availability filtering</li>
+                    <li>Equipment compatibility (oxygen, ventilator)</li>
+                </ul>
+            </article>
+
+            <article class="capability-card">
+                <span class="feature-icon green">CM</span>
+                <h3>Capacity Monitoring</h3>
+                <p>
+                    Continuously evaluates hospital load to ensure recommendations reflect
+                    real operational conditions.
+                </p>
+                <ul>
+                    <li>Real-time bed tracking</li>
+                    <li>Queue length consideration</li>
+                    <li>Load balancing across hospitals</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="services-section surface-white">
+        <div class="section-title">
+            <p class="eyebrow">Process Flow</p>
+            <h2>How MediConnect Works</h2>
+        </div>
+        <div class="workflow-grid">
+            <article class="workflow-step">
+                <span class="step-icon">01</span>
+                <h3>Patient Input</h3>
+                <p>User enters symptoms and basic details</p>
+            </article>
+            <article class="workflow-step">
+                <span class="step-icon">02</span>
+                <h3>Triage Analysis</h3>
+                <p>System evaluates severity and required care level</p>
+            </article>
+            <article class="workflow-step">
+                <span class="step-icon">03</span>
+                <h3>Matching Engine</h3>
+                <p>Hospitals are filtered based on capability and availability</p>
+            </article>
+            <article class="workflow-step">
+                <span class="step-icon">04</span>
+                <h3>Smart Allocation</h3>
+                <p>Best-fit hospital is recommended instantly</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="services-section surface-soft">
+        <div class="section-title">
+            <p class="eyebrow">Benefits</p>
+            <h2>Why This Approach Works</h2>
+        </div>
+        <div class="benefit-grid">
+            <article class="benefit-card">
+                <h3>Faster Decisions</h3>
+                <p>Reduces time spent deciding where to go during critical situations</p>
+            </article>
+            <article class="benefit-card">
+                <h3>Better Resource Use</h3>
+                <p>Ensures hospitals are utilized efficiently instead of overloading a few</p>
+            </article>
+            <article class="benefit-card">
+                <h3>Clear and Explainable</h3>
+                <p>Recommendations are based on transparent logic, not black-box outputs</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="services-section surface-white">
+        <div class="section-title">
+            <p class="eyebrow">Use Cases</p>
+            <h2>Where It Can Be Used</h2>
+        </div>
+        <div class="use-case-grid">
+            <article class="use-case-card">
+                <h3>Emergency Departments</h3>
+                <p>Helps route patients quickly during high-pressure situations</p>
+            </article>
+            <article class="use-case-card">
+                <h3>Urban Hospitals</h3>
+                <p>Balances patient load across multiple nearby facilities</p>
+            </article>
+            <article class="use-case-card">
+                <h3>Telemedicine Systems</h3>
+                <p>Supports remote triage and referral decisions</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="services-section service-final-cta">
+        <div class="service-cta-card">
+            <p class="eyebrow">Get Started</p>
+            <h2>Start your hospital allocation</h2>
+            <p>Enter patient details and let the system guide you to the right facility.</p>
+            <a class="primary-button" href="/input">Start Patient Intake</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

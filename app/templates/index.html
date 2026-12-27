@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Intake | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="">
+<main class="intake-layout">
+    <section class="form-card">
+        <div class="page-heading">
+            <p class="eyebrow">Patient Intake</p>
+            <h1>Tell us about the patient</h1>
+            <p>We will estimate care needs and find the most suitable hospital.</p>
+        </div>
+
+        {% if patient_account %}
+        <section class="profile-confirmation" aria-label="Patient profile">
+            <div>
+                <span>Patient</span>
+                <strong>{{ patient_account.full_name or 'Profile name not provided' }}</strong>
+            </div>
+            <div>
+                <span>Address</span>
+                <strong>{{ patient_account.address or 'Address not provided' }}</strong>
+            </div>
+        </section>
+        {% endif %}
+
+        <form id="patient-intake-form" action="/predict" method="post" class="intake-form">
+            {% if location_error %}<p class="location-status location-error" role="alert">{{ location_error }}</p>{% endif %}
+
+            <section class="patient-information" aria-labelledby="patient-information-heading">
+                <div class="group-title">
+                    <h2 id="patient-information-heading">Patient Information</h2>
+                    <span>Enter the details for this assessment.</span>
+                </div>
+                <div class="patient-information-fields">
+                    <label class="field-label" for="full-name">Full name</label>
+                    <input id="full-name" class="text-input" type="text" name="name" value="{{ name if name is defined else (patient_account.full_name if patient_account else '') }}" maxlength="200" autocomplete="name" placeholder="Enter your full name" required>
+
+                    <label class="field-label" for="age">Patient Age</label>
+                    <input id="age" class="age-input" type="number" name="age" value="{{ age if age is defined else '' }}" min="1" max="120" placeholder="Enter age" required>
+                </div>
+            </section>
+
+            <section class="symptom-browser" aria-labelledby="symptom-heading">
+                <div class="group-title">
+                    <h2 id="symptom-heading">Symptoms</h2>
+                    <span>{% if v3_enabled %}Choose a catalogue presentation that best matches the patient. Automated routing remains limited to legacy-compatible presentations while this feature is under controlled evaluation.{% else %}Choose the words that best match what the patient is feeling. Critical symptoms are assessed conservatively by the prototype triage rules.{% endif %}</span>
+                </div>
+                <p class="intake-review-note">Unsupported or unapproved presentations are saved for review rather than automatically routed or allocated.</p>
+
+                <label class="symptom-search-label" for="symptom-search">Search symptoms</label>
+                <div class="symptom-search-wrap">
+                    <input id="symptom-search" class="text-input symptom-search" type="search" placeholder="Search symptoms, e.g. belly pain or breathlessness" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="symptom-search-results" aria-expanded="false">
+                    <div id="symptom-search-results" class="symptom-search-results" role="listbox" aria-label="Matching symptoms" hidden></div>
+                </div>
+                <p id="symptom-search-status" class="symptom-search-status" role="status" aria-live="polite"></p>
+
+                {% if v3_enabled %}
+                <div class="common-symptoms" aria-labelledby="common-symptoms-heading">
+                    <h3 id="common-symptoms-heading">Common symptoms</h3>
+                    <div class="common-symptom-list">
+                        {% for presentation in v3_common_presentations %}
+                        <button type="button" class="common-symptom-button" data-symptom-id="{{ presentation.presentation_id }}">{{ presentation.display_name|title }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="selected-symptoms" aria-labelledby="selected-symptoms-heading">
+                    <h3 id="selected-symptoms-heading">Selected symptoms</h3>
+                    <div id="selected-symptom-list" class="selected-symptom-list"><span id="no-selected-symptoms" class="selected-empty">No symptoms selected yet.</span></div>
+                </div>
+
+                <details class="symptom-browser-disclosure">
+                    <summary><span>Browse all symptoms by category</span><small>{{ v3_presentation_count }} presentations</small></summary>
+                <div id="symptom-categories" class="symptom-categories" aria-label="Browse symptoms by category">
+                {% for group_name, group_symptoms in v3_symptom_groups %}
+                    <details class="symptom-category" data-category>
+                        <summary><span>{{ group_name }}</span><small>{{ group_symptoms|length }} symptoms</small></summary>
+                        <div class="symptom-grid">
+                        {% for presentation in group_symptoms %}
+                            <label class="symptom-pill" data-symptom-item data-symptom-id="{{ presentation.presentation_id }}" data-symptom-name="{{ presentation.display_name }}" data-symptom-category="{{ group_name }}" data-symptom-aliases="{{ presentation.searchable_aliases|join('|') }}">
+                                <input type="checkbox" name="presentation_ids" value="{{ presentation.presentation_id }}" data-symptom-checkbox data-symptom-id="{{ presentation.presentation_id }}" {% if selected_presentation_ids is defined and presentation.presentation_id in selected_presentation_ids %}checked{% endif %}>
+                                <span>{{ presentation.display_name|title }}</span>
+                            </label>
+                        {% endfor %}
+                        </div>
+                    </details>
+                {% endfor %}
+                </div>
+                </details>
+                {% else %}
+                <div class="common-symptoms" aria-labelledby="common-symptoms-heading">
+                    <h3 id="common-symptoms-heading">Common symptoms</h3>
+                    <div class="common-symptom-list">
+                        {% for symptom in common_symptoms %}
+                        <button type="button" class="common-symptom-button" data-symptom-id="{{ symptom.id }}">{{ symptom.name|title }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="selected-symptoms" aria-labelledby="selected-symptoms-heading">
+                    <h3 id="selected-symptoms-heading">Selected symptoms</h3>
+                    <div id="selected-symptom-list" class="selected-symptom-list"><span id="no-selected-symptoms" class="selected-empty">No symptoms selected yet.</span></div>
+                </div>
+
+                <details class="symptom-browser-disclosure">
+                    <summary><span>Browse all symptoms by category</span><small>Browse the complete catalogue</small></summary>
+                <div id="symptom-categories" class="symptom-categories" aria-label="Browse symptoms by category">
+                {% for group_name, group_symptoms in symptom_groups %}
+                    <details class="symptom-category" data-category>
+                        <summary><span>{{ group_name }}</span><small>{{ group_symptoms|length }} symptoms</small></summary>
+                        <div class="symptom-grid">
+                        {% for symptom in group_symptoms %}
+                            <label class="symptom-pill" data-symptom-item data-symptom-id="{{ symptom.id }}" data-symptom-name="{{ symptom.name }}" data-symptom-category="{{ group_name }}" data-symptom-aliases="{{ symptom.aliases|join('|') }}">
+                                <input type="checkbox" name="symptoms" value="{{ symptom.name }}" data-symptom-checkbox data-symptom-id="{{ symptom.id }}" {% if selected_symptoms is defined and symptom.name in selected_symptoms %}checked{% endif %}>
+                                <span>{{ symptom.name|title }}</span>
+                            </label>
+                        {% endfor %}
+                        </div>
+                    </details>
+                {% endfor %}
+                </div>
+                </details>
+                {% endif %}
+
+                <div class="other-symptom-option">
+                    <label class="other-symptom-toggle"><input id="other-symptom-toggle" type="checkbox"> <span>Other / Can't find my symptom</span></label>
+                    <div id="other-symptom-fields" hidden>
+                        <label class="field-label" for="other-symptom">Additional patient-reported note (optional)</label>
+                        <textarea id="other-symptom" name="other_symptom" class="address-input" rows="3" maxlength="500" placeholder="Describe the symptom in your own words">{{ other_symptom if other_symptom is defined else '' }}</textarea>
+                        <small class="form-help">This note is retained only on this result page and does not affect triage or hospital allocation.</small>
+                    </div>
+                </div>
+            </section>
+
+        </form>
+    </section>
+
+    <aside class="location-panel" aria-label="Patient location and hospital allocation">
+        <section class="location-card" aria-labelledby="location-heading">
+            <div class="group-title">
+                <p class="eyebrow">Next step</p>
+                <h2 id="location-heading">Patient Location <span>(optional)</span></h2>
+                <span>Address and map location help us assess nearby options.</span>
+            </div>
+            <label class="field-label" for="address">Address</label>
+            <textarea id="address" class="address-input location-address-input" name="address" form="patient-intake-form" rows="3" maxlength="500" autocomplete="street-address" placeholder="Enter the patient's current or contact address" required>{{ address if address is defined else (patient_account.address if patient_account else '') }}</textarea>
+            <input type="hidden" id="latitude" name="latitude" form="patient-intake-form" value="">
+            <input type="hidden" id="longitude" name="longitude" form="patient-intake-form" value="">
+            <div class="location-actions">
+                <button type="button" class="secondary-button" id="use-location">Use my current location</button>
+                <span id="location-status" class="location-status" role="status" aria-live="polite">No location selected (optional)</span>
+            </div>
+            <p class="location-map-caption"><strong>Map starting location:</strong> Bengaluru area. This is only the map's starting view, not your selected location.</p>
+            <div id="location-map" class="location-map" role="application" aria-label="Choose an optional assessment location"></div>
+            <p class="location-help">Click or tap the map to place a marker. You can move it or use your current location. Your location is optional and is used only for this assessment.</p>
+            <div class="location-submit" aria-label="Assessment submission">
+                <button class="primary-button full-width" type="submit" form="patient-intake-form">Find Best Hospital</button>
+            </div>
+        </section>
+    </aside>
+</main>
+<script>
+    (() => {
+        const search = document.getElementById("symptom-search");
+        const searchWrap = document.querySelector(".symptom-search-wrap");
+        const results = document.getElementById("symptom-search-results");
+        const status = document.getElementById("symptom-search-status");
+        const items = Array.from(document.querySelectorAll("[data-symptom-item]"));
+        const checkboxes = Array.from(document.querySelectorAll("[data-symptom-checkbox]"));
+        const selectedList = document.getElementById("selected-symptom-list");
+        const empty = document.getElementById("no-selected-symptoms");
+        const otherToggle = document.getElementById("other-symptom-toggle");
+        const otherFields = document.getElementById("other-symptom-fields");
+        let activeIndex = -1;
+        let currentMatches = [];
+
+        const normalize = (value) => (value || "").trim().toLowerCase().replace(/\s+/g, " ");
+        const checkboxFor = (id) => checkboxes.find((checkbox) => checkbox.dataset.symptomId === id);
+        const catalogue = items.map((item) => ({
+            id: item.dataset.symptomId,
+            name: item.dataset.symptomName,
+            category: item.dataset.symptomCategory,
+            aliases: (item.dataset.symptomAliases || "").split("|").filter(Boolean),
+        }));
+
+        const renderSelected = () => {
+            selectedList.querySelectorAll("[data-selected-chip]").forEach((chip) => chip.remove());
+            const selected = checkboxes.filter((checkbox) => checkbox.checked);
+            empty.hidden = selected.length > 0;
+            selected.forEach((checkbox) => {
+                const chip = document.createElement("span");
+                chip.className = "selected-symptom-chip";
+                chip.dataset.selectedChip = "true";
+                chip.textContent = checkbox.parentElement.querySelector("span").textContent;
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "remove-symptom";
+                remove.setAttribute("aria-label", `Remove ${chip.textContent}`);
+                remove.textContent = "×";
+                remove.addEventListener("click", () => { checkbox.checked = false; renderSelected(); });
+                chip.appendChild(remove);
+                selectedList.appendChild(chip);
+            });
+        };
+
+        const closeResults = () => {
+            results.hidden = true;
+            results.innerHTML = "";
+            search.setAttribute("aria-expanded", "false");
+            activeIndex = -1;
+            currentMatches = [];
+        };
+
+        const selectSymptom = (id) => {
+            const checkbox = checkboxFor(id);
+            if (!checkbox) return;
+            if (!checkbox.checked) {
+                checkbox.checked = true;
+                checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+            } else {
+                renderSelected();
+            }
+            search.value = "";
+            status.textContent = "Search cleared. Selected symptoms remain visible below.";
+            closeResults();
+        };
+
+        const scoreMatch = (item, query) => {
+            const name = normalize(item.name);
+            const aliases = item.aliases.map(normalize);
+            if (name === query) return 0;
+            if (name.startsWith(query)) return 1;
+            if (name.includes(query)) return 2;
+            if (aliases.some((alias) => alias.startsWith(query))) return 3;
+            if (aliases.some((alias) => alias.includes(query))) return 4;
+            return null;
+        };
+
+        const renderResults = () => {
+            const query = normalize(search.value);
+            closeResults();
+            if (!query) {
+                status.textContent = "Search by symptom name or an approved synonym.";
+                return;
+            }
+            currentMatches = catalogue
+                .map((item, index) => ({ item, index, rank: scoreMatch(item, query) }))
+                .filter((match) => match.rank !== null)
+                .sort((a, b) => a.rank - b.rank || a.index - b.index)
+                .map((match) => match.item);
+            if (!currentMatches.length) {
+                status.textContent = "No matching symptoms found.";
+                return;
+            }
+            const visibleMatches = currentMatches.slice(0, 12);
+            visibleMatches.forEach((item, index) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "symptom-search-result";
+                option.setAttribute("role", "option");
+                option.setAttribute("aria-label", `${item.name} (${item.category})`);
+                option.dataset.searchResult = "true";
+                option.dataset.symptomId = item.id;
+                option.dataset.symptomName = item.name;
+                option.innerHTML = `<strong>${item.name}</strong><small>${item.category}</small>`;
+                option.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    selectSymptom(option.dataset.symptomId);
+                });
+                results.appendChild(option);
+            });
+            results.hidden = false;
+            search.setAttribute("aria-expanded", "true");
+            status.textContent = `${currentMatches.length} matching symptom${currentMatches.length === 1 ? "" : "s"}.`;
+        };
+
+        const setActiveResult = (index) => {
+            const options = Array.from(results.querySelectorAll("[role=option]"));
+            if (!options.length) return;
+            activeIndex = (index + options.length) % options.length;
+            options.forEach((option, optionIndex) => {
+                const active = optionIndex === activeIndex;
+                option.classList.toggle("is-active", active);
+                option.setAttribute("aria-selected", active ? "true" : "false");
+            });
+        };
+
+        checkboxes.forEach((checkbox) => checkbox.addEventListener("change", renderSelected));
+        document.querySelectorAll("[data-symptom-id].common-symptom-button").forEach((button) => {
+            button.addEventListener("click", (event) => { event.preventDefault(); selectSymptom(button.dataset.symptomId); });
+        });
+        const handleSearchResultClick = (event) => {
+            const option = event.target.closest("[data-search-result]");
+            if (!option || !results.contains(option)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            selectSymptom(option.dataset.symptomId);
+        };
+        results.addEventListener("click", handleSearchResultClick);
+        search.addEventListener("input", renderResults);
+        search.addEventListener("keydown", (event) => {
+            const options = results.querySelectorAll("[role=option]");
+            if (event.key === "ArrowDown" && options.length) { event.preventDefault(); setActiveResult(activeIndex + 1); }
+            if (event.key === "ArrowUp" && options.length) { event.preventDefault(); setActiveResult(activeIndex - 1); }
+            if (event.key === "Enter" && activeIndex >= 0 && currentMatches[activeIndex]) { event.preventDefault(); selectSymptom(currentMatches[activeIndex].id); }
+            if (event.key === "Escape") { closeResults(); }
+        });
+        document.addEventListener("click", (event) => {
+            if (!searchWrap.contains(event.target)) closeResults();
+        });
+        otherToggle.addEventListener("change", () => { otherFields.hidden = !otherToggle.checked; });
+        renderSelected();
+        status.textContent = "Search by symptom name or an approved synonym.";
+        if (otherToggle && document.getElementById("other-symptom").value.trim()) {
+            otherToggle.checked = true;
+            otherFields.hidden = false;
+        }
+    })();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script>
+    (() => {
+        const useLocation = document.getElementById("use-location");
+        const latitude = document.getElementById("latitude");
+        const longitude = document.getElementById("longitude");
+        const status = document.getElementById("location-status");
+        const mapElement = document.getElementById("location-map");
+        const defaultCenter = [12.9716, 77.5946];
+        let marker = null;
+
+        const setLocation = (lat, lon, message, map) => {
+            latitude.value = lat;
+            longitude.value = lon;
+            status.textContent = message;
+            status.classList.remove("location-error");
+            if (map) {
+                map.setView([lat, lon], Math.max(map.getZoom(), 13));
+            }
+        };
+
+        const clearLocation = (message) => {
+            latitude.value = "";
+            longitude.value = "";
+            status.textContent = message;
+            status.classList.add("location-error");
+        };
+
+        if (!mapElement || typeof L === "undefined") {
+            clearLocation("The map is unavailable. You can continue without a location.");
+            return;
+        }
+
+        const map = L.map(mapElement, { scrollWheelZoom: false }).setView(defaultCenter, 11);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+        const invalidateMapSize = () => map.invalidateSize({ pan: false });
+        window.addEventListener("resize", invalidateMapSize);
+        if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(invalidateMapSize).observe(mapElement);
+        }
+        requestAnimationFrame(invalidateMapSize);
+        setTimeout(invalidateMapSize, 150);
+
+        const updateMarker = (lat, lon, message) => {
+            if (marker) {
+                marker.setLatLng([lat, lon]);
+            } else {
+                marker = L.marker([lat, lon], { draggable: true }).addTo(map);
+                marker.on("dragend", () => {
+                    const position = marker.getLatLng();
+                    setLocation(position.lat, position.lng, "Location selected for this assessment.", map);
+                });
+            }
+            setLocation(lat, lon, message, map);
+        };
+
+        map.on("click", (event) => {
+            updateMarker(event.latlng.lat, event.latlng.lng, "Location selected for this assessment.");
+        });
+
+        useLocation.addEventListener("click", () => {
+            if (!navigator.geolocation) {
+                clearLocation("Location is unavailable in this browser. You can continue without it.");
+                return;
+            }
+            status.textContent = "Requesting your location...";
+            navigator.geolocation.getCurrentPosition(
+                (position) => updateMarker(
+                    position.coords.latitude,
+                    position.coords.longitude,
+                    "Current location selected for this assessment."
+                ),
+                () => clearLocation("Location could not be obtained. You can continue without it."),
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+            );
+        });
+    })();
+</script>
+{% endblock %}

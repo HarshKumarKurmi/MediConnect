@@ -1,0 +1,17 @@
+{
+  "schema_name": "mediconnect_triage_rules",
+  "schema_version": "phase5d-triage-v1",
+  "rule_set_status": "DISABLED_DRAFT",
+  "activation": {
+    "enabled": false,
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "rules": [],
+  "notes": [
+    "No qualified clinical approvals are present in the Phase 5 clinical review matrix.",
+    "No emergency, urgency, severity, priority, care-level, equipment or department rules are active.",
+    "The legacy prototype is not copied into this configuration."
+  ]
+}

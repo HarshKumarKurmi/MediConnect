@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital.hospital_name }} — Departments | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Clinical coverage</p><h1>Departments</h1><p class="dashboard-subtitle">Departments and currently listed doctor coverage for {{ hospital.hospital_name }}.</p></div><div class="dashboard-status"><i aria-hidden="true"></i> Hospital scoped</div></header>
+        <section class="dashboard-section"><div class="section-heading-row"><div><p class="section-kicker">Clinical coverage</p><h2>Available departments</h2></div><span class="patient-count">{{ departments|length }} listed</span></div>
+            {% if departments %}<div class="department-grid">{% for department in departments %}<article class="department-card"><span class="summary-icon purple">⊞</span><h3>{{ department.name }}</h3><p>{{ department.doctor_count }} listed doctor{{ '' if department.doctor_count == 1 else 's' }}</p></article>{% endfor %}</div>{% else %}<p class="patient-empty-state">No departments are recorded for this hospital.</p>{% endif %}
+        </section>
+    </section>
+</main>
+{% endblock %}

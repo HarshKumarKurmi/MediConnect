@@ -1,0 +1,32 @@
+{
+  "schema_name": "mediconnect_department_catalog",
+  "schema_version": "v1",
+  "catalogue_status": "REFERENCE_ONLY",
+  "departments": [
+    {"department_id": "department-cardiology", "canonical_name": "Cardiology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-pulmonology", "canonical_name": "Pulmonology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-neurology", "canonical_name": "Neurology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-gastroenterology", "canonical_name": "Gastroenterology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-general-medicine", "canonical_name": "General Medicine", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-ophthalmology", "canonical_name": "Ophthalmology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-ent", "canonical_name": "ENT", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-orthopedics", "canonical_name": "Orthopedics", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-dermatology", "canonical_name": "Dermatology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-urology", "canonical_name": "Urology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-endocrinology", "canonical_name": "Endocrinology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-mental-health", "canonical_name": "Mental Health", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-emergency-medicine", "canonical_name": "Emergency Medicine", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-gynecology", "canonical_name": "Gynecology", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-pediatrics", "canonical_name": "Pediatrics", "vocabulary_status": "LEGACY_RUNTIME_SUPPORTED", "runtime_status": "SUPPORTED"},
+    {"department_id": "department-nephrology", "canonical_name": "Nephrology", "vocabulary_status": "REFERENCE_ONLY", "runtime_status": "NOT_OPERATIONAL"},
+    {"department_id": "department-rheumatology", "canonical_name": "Rheumatology", "vocabulary_status": "REFERENCE_ONLY", "runtime_status": "NOT_OPERATIONAL"},
+    {"department_id": "department-oncology", "canonical_name": "Oncology", "vocabulary_status": "REFERENCE_ONLY", "runtime_status": "NOT_OPERATIONAL"},
+    {"department_id": "department-dentistry", "canonical_name": "Dentistry", "vocabulary_status": "REFERENCE_ONLY", "runtime_status": "NOT_OPERATIONAL"},
+    {"department_id": "department-obstetrics", "canonical_name": "Obstetrics", "vocabulary_status": "REFERENCE_ONLY", "runtime_status": "NOT_OPERATIONAL"}
+  ],
+  "notes": [
+    "Vocabulary/reference layer only; this file does not assert hospital capability or live availability.",
+    "The 15 legacy-runtime departments reflect the current application vocabulary; the five additional names are reference-only.",
+    "No routing, severity, LOS, eligibility, or provisioning behavior is defined here."
+  ]
+}

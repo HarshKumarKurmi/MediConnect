@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}About | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="about-page">
+    <section class="about-hero">
+        <div class="about-hero-copy">
+            <p class="eyebrow">About MediConnect</p>
+            <h1>Helping patients find the right hospital a little faster</h1>
+            <p>
+                MediConnect is a project we built to make hospital allocation easier to understand.
+                It connects patient symptoms, predicted care needs, and hospital capacity in one simple flow.
+            </p>
+        </div>
+        <div class="about-hero-image">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80" alt="Healthcare team reviewing patient care information">
+        </div>
+    </section>
+
+    <section class="about-mission">
+        <p class="eyebrow">Our Mission</p>
+        <h2>Our Mission</h2>
+        <p>
+            We wanted to solve a simple problem: patients often do not know where to go,
+            and hospitals do not always have visibility of each other's capacity. MediConnect
+            tries to bring those pieces together so the allocation decision feels clearer,
+            faster, and easier to explain.
+        </p>
+    </section>
+
+    <section class="story-section built-section">
+        <div>
+            <p class="eyebrow">Project Background</p>
+            <h2>Who Built This</h2>
+        </div>
+        <p>
+            MediConnect was developed as part of an academic project in Computer Science, with
+            a focus on applying data-driven decision making to real-world healthcare challenges.
+            The goal was not just to build a model, but to create a usable system that actually
+            helps in decision-making.
+        </p>
+    </section>
+
+    <section class="about-block">
+        <div class="section-title">
+            <p class="eyebrow">Our Approach</p>
+            <h2>Built around patient need, data clarity, and hospital readiness</h2>
+        </div>
+        <div class="approach-grid">
+            <article class="approach-card">
+                <span class="feature-icon">PC</span>
+                <h3>Patient-Centric Care</h3>
+                <p>The patient comes first. The system checks urgency and care level before anything else.</p>
+            </article>
+            <article class="approach-card">
+                <span class="feature-icon teal">DD</span>
+                <h3>Data-Driven Decisions</h3>
+                <p>We use a model for length-of-stay prediction and simple rules for things that should stay explainable, like beds and equipment.</p>
+            </article>
+            <article class="approach-card">
+                <span class="feature-icon green">SE</span>
+                <h3>System Efficiency</h3>
+                <p>The aim is to avoid sending patients to a hospital that does not have the right department or capacity.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-block">
+        <div class="section-title centered">
+            <p class="eyebrow">How It Works</p>
+            <h2>From symptoms to hospital assignment in four clear steps</h2>
+        </div>
+        <div class="work-steps">
+            <div>
+                <span>01</span>
+                <h3>Input Symptoms</h3>
+                <p>The user enters age and selects symptoms that match the patient's condition.</p>
+            </div>
+            <div>
+                <span>02</span>
+                <h3>Severity & Priority Analysis</h3>
+                <p>The system calculates a severity score and maps it to a priority level.</p>
+            </div>
+            <div>
+                <span>03</span>
+                <h3>Resource Matching</h3>
+                <p>It checks department availability, beds, oxygen, ventilators, and current load.</p>
+            </div>
+            <div>
+                <span>04</span>
+                <h3>Hospital Allocation</h3>
+                <p>The result page shows the recommended hospital and the reason behind the match.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div>
+            <p class="eyebrow">Our Story</p>
+            <h2>Why We Built MediConnect</h2>
+        </div>
+        <p>
+            While working on this idea, we noticed that prediction alone is not very useful
+            unless it leads to a decision. A model can predict length of stay, but the next
+            question is still: where should the patient go? MediConnect connects that prediction
+            with practical allocation checks, so the output feels more usable.
+        </p>
+    </section>
+
+    <section class="about-footer-panel">
+        <strong>MediConnect</strong>
+        <span>Intelligent Hospital Allocation System</span>
+    </section>
+</main>
+{% endblock %}

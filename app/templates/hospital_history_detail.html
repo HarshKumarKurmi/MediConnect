@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Patient #{{ patient.patient_id }} — History | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Completed admission</p><h1>Patient #{{ patient.patient_id }}</h1><p class="dashboard-subtitle">A hospital-scoped clinical and lifecycle record.</p></div><a class="secondary-button" href="{{ url_for('hospital_history') }}">Back to History</a></header>
+        <section class="history-detail-grid">
+            <article class="dashboard-section"><p class="section-kicker">Patient information</p><h2>{{ patient.patient_account.full_name if patient.patient_account and patient.patient_account.full_name else 'Not recorded' }}</h2><div class="detail-list"><div><span>Patient ID</span><strong>{{ patient.patient_id }}</strong></div><div><span>Age</span><strong>{{ patient.age }}</strong></div><div><span>Address</span><strong>{{ patient.patient_account.address if patient.patient_account and patient.patient_account.address else 'Not recorded' }}</strong></div></div></article>
+            <article class="dashboard-section"><p class="section-kicker">Assessment</p><h2>Clinical assessment</h2><div class="detail-list"><div><span>Symptoms</span><strong>{{ patient.symptoms }}</strong></div><div><span>Severity score</span><strong>{{ patient.severity_score }}</strong></div><div><span>Priority</span><strong>{{ patient.priority }}</strong></div><div><span>Required department</span><strong>{{ patient.department }}</strong></div><div><span>Care level</span><strong>{{ patient.care_level }}</strong></div><div><span>Predicted LOS</span><strong>{{ "%.2f"|format(patient.predicted_los) }} days</strong></div><div><span>Ventilator requirement</span><strong>{{ "Yes" if patient.requires_ventilator else "No" }}</strong></div><div><span>Oxygen requirement</span><strong>{{ "Yes" if patient.requires_oxygen else "No" }}</strong></div></div></article>
+            <article class="dashboard-section"><p class="section-kicker">Admission and discharge</p><h2>Lifecycle</h2><div class="detail-list"><div><span>Hospital</span><strong>{{ hospital.hospital_name }}</strong></div><div><span>Allocated</span><strong>{{ patient.allocated_at.strftime('%d %b %Y, %H:%M') if patient.allocated_at else 'Not recorded' }}</strong></div><div><span>Admitted</span><strong>{{ patient.admitted_at.strftime('%d %b %Y, %H:%M') if patient.admitted_at else 'Not recorded' }}</strong></div><div><span>Discharged</span><strong>{{ patient.discharged_at.strftime('%d %b %Y, %H:%M') if patient.discharged_at else 'Not recorded' }}</strong></div><div><span>Actual admission duration</span><strong>{{ duration }}</strong></div><div><span>Final lifecycle status</span><strong><span class="status-badge status-discharged">{{ patient.status }}</span></strong></div></div></article>
+            <article class="dashboard-section"><p class="section-kicker">Clinical record</p><h2>Tests and notes</h2><div class="record-display"><div><span>Tests / investigations</span><p>{{ patient.clinical_tests or 'Not recorded' }}</p></div><div><span>Clinical notes</span><p>{{ patient.clinical_notes or 'Not recorded' }}</p></div></div><p class="muted-note">Only information entered by hospital staff is shown. No historical clinical results are inferred.</p></article>
+        </section>
+    </section>
+</main>
+{% endblock %}

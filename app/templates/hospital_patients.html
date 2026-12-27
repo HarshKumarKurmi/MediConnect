@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital.hospital_name }} — Patients | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% macro patient_name(patient) -%}
+    {{ patient.patient_account.full_name if patient.patient_account and patient.patient_account.full_name else 'Not recorded' }}
+{%- endmacro %}
+
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Patient coordination</p><h1>Patients</h1><p class="dashboard-subtitle">Manage the admission queue and currently admitted patients for {{ hospital.hospital_name }}.</p></div><div class="dashboard-status"><i aria-hidden="true"></i> Hospital scoped</div></header>
+        {% if success %}<div class="alert alert-success" role="status">{{ success }}</div>{% endif %}
+        {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+
+        <section class="dashboard-section" aria-labelledby="queue-heading">
+            <div class="section-heading-row"><div><p class="section-kicker">Section A · priority-based deterministic scheduling</p><h2 id="queue-heading">Admission Queue</h2></div><span class="updated-label">ALLOCATED patients only</span></div>
+            <p class="muted-note">Recommended admission order is based on the existing scheduling rules. Allocated patients are waiting for admission; admission keeps their reserved resources in place.</p>
+            {% if admission_queue %}
+            <div class="patient-table-wrapper"><table class="patient-table patient-workflow-table"><thead><tr><th>Patient</th><th>Assessment</th><th>Care plan</th><th>Requirements</th><th>Waiting</th><th>Actions</th></tr></thead><tbody>
+            {% for entry in admission_queue %}{% set patient = entry.patient %}<tr>
+                <td><strong class="patient-id">{{ patient_name(patient) }}</strong><span class="patient-meta">#{{ patient.patient_id }} · Age {{ patient.age }}</span><span class="patient-meta patient-address">{{ patient.patient_account.address if patient.patient_account and patient.patient_account.address else 'Address not recorded' }}</span><span class="patient-meta">Allocated {% if patient.allocated_at %}{{ patient.allocated_at.strftime('%d %b %Y, %H:%M') }}{% else %}Not recorded{% endif %}</span></td>
+                <td><span class="table-primary">{{ patient.symptoms }}</span><span class="patient-meta">Severity {{ patient.severity_score }} · {{ patient.priority }}</span></td>
+                <td><span class="table-primary">{{ patient.department }}</span><span class="patient-meta">{{ patient.care_level }} · {{ "%.2f"|format(patient.predicted_los) }} days</span></td>
+                <td><span class="requirement-chip">Ventilator: {{ "Yes" if patient.requires_ventilator else "No" }}</span><span class="requirement-chip">Oxygen: {{ "Yes" if patient.requires_oxygen else "No" }}</span></td>
+                <td>{% if entry.waiting_minutes is not none %}{{ entry.waiting_minutes|round(0)|int }} min{% else %}Not available{% endif %}</td>
+                <td><div class="action-group"><form action="{{ url_for('update_patient_lifecycle', patient_id=patient.patient_id, action='admit') }}" method="POST"><button type="submit" class="action-button action-admit">Admit</button></form><form action="{{ url_for('update_patient_lifecycle', patient_id=patient.patient_id, action='cancel') }}" method="POST" onsubmit="return confirm('Cancel this patient allocation?');"><button type="submit" class="action-button action-cancel">Cancel</button></form></div></td>
+            </tr>{% endfor %}
+            </tbody></table></div>
+            {% else %}<p class="patient-empty-state">No patients are currently waiting for admission.</p>{% endif %}
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="admitted-heading">
+            <div class="section-heading-row"><div><p class="section-kicker">Section B</p><h2 id="admitted-heading">Currently Admitted</h2></div><span class="patient-count">{{ admitted_patients|length }} admitted</span></div>
+            <p class="muted-note">Admitted patients retain their reservation until discharge. Only an admitted patient can be discharged.</p>
+            {% if admitted_patients %}
+            <div class="patient-admission-list">
+            {% for patient in admitted_patients %}
+                <article class="admitted-patient-card">
+                    <div class="admitted-patient-heading"><div><p class="section-kicker">Patient #{{ patient.patient_id }}</p><h3>{{ patient_name(patient) }}</h3><p class="patient-meta">Age {{ patient.age }} · {{ patient.department }} · {{ patient.care_level }}</p></div><span class="status-badge status-admitted">ADMITTED</span></div>
+                    <div class="admitted-patient-grid"><div><span>Address</span><strong>{{ patient.patient_account.address if patient.patient_account and patient.patient_account.address else 'Not recorded' }}</strong></div><div><span>Symptoms</span><strong>{{ patient.symptoms }}</strong></div><div><span>Assessment</span><strong>Severity {{ patient.severity_score }} · {{ patient.priority }}</strong></div><div><span>Predicted LOS</span><strong>{{ "%.2f"|format(patient.predicted_los) }} days</strong></div><div><span>Admitted at</span><strong>{{ patient.admitted_at.strftime('%d %b %Y, %H:%M') if patient.admitted_at else 'Not recorded' }}</strong></div><div><span>Requirements</span><strong>Ventilator {{ "Yes" if patient.requires_ventilator else "No" }} · Oxygen {{ "Yes" if patient.requires_oxygen else "No" }}</strong></div></div>
+                    <div class="admitted-actions"><form action="{{ url_for('update_patient_clinical_record', patient_id=patient.patient_id) }}" method="POST" class="record-form"><h4>Optional clinical record</h4><label>Tests / investigations<textarea name="clinical_tests" maxlength="5000" placeholder="Record tests or investigations performed">{{ patient.clinical_tests or '' }}</textarea></label><label>Clinical notes<textarea name="clinical_notes" maxlength="5000" placeholder="Add clinical notes">{{ patient.clinical_notes or '' }}</textarea></label><button type="submit" class="secondary-button">Save Record</button></form><form action="{{ url_for('update_patient_lifecycle', patient_id=patient.patient_id, action='discharge') }}" method="POST" onsubmit="return confirm('Discharge this patient?');"><button type="submit" class="action-button action-discharge">Discharge</button></form></div>
+                </article>
+            {% endfor %}
+            </div>
+            {% else %}<p class="patient-empty-state">No patients are currently admitted.</p>{% endif %}
+        </section>
+    </section>
+</main>
+{% endblock %}

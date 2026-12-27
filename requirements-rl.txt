@@ -1,0 +1,9 @@
+# Install from the project-local .venv-rl after the base requirements.
+-r requirements.txt
+
+# CPU-only PyTorch wheel; do not install CUDA, torchvision, or torchaudio.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+gymnasium==1.4.0
+# Explicit for the paired Wilcoxon statistics emitted by RL-2.
+scipy==1.18.1

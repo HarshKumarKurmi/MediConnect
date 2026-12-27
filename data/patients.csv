@@ -1,0 +1,1001 @@
+patient_id,age,symptoms,num_symptoms,emergency_flag,severity_score,priority_level,required_department,required_care_level,requires_ventilator,requires_oxygen,expected_los_days
+1,49,"cold, severe bleeding, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18
+2,90,"seizures, severe bleeding",2,1,15,Critical,Neurology,ICU,0,0,17
+3,15,dizziness,1,0,3,Low,General Medicine,General,0,0,1
+4,56,"shortness of breath, dizziness, mild headache",3,1,12,High,Pulmonology,ICU,1,1,8
+5,53,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7
+6,73,"mild headache, fatigue, vomiting",3,0,7,Medium,Gastroenterology,General,0,0,5
+7,10,"mild headache, sore throat, dizziness, chest pain",4,1,15,Critical,Cardiology,ICU,0,0,20
+8,10,"moderate breathing difficulty, cough, high fever",3,0,7,Medium,Pulmonology,General,0,1,5
+9,1,"high fever, cold",2,0,4,Medium,General Medicine,General,0,0,5
+10,67,"seizures, vomiting, cold, abdominal pain",4,1,19,Critical,Neurology,ICU,0,0,16
+11,69,dizziness,1,0,5,Medium,General Medicine,General,0,0,2
+12,37,"mild headache, stroke symptoms, body pain, seizures",4,1,17,Critical,Neurology,ICU,0,0,12
+13,22,"abdominal pain, cold, sore throat, cough",4,0,8,High,Gastroenterology,Emergency,0,0,6
+14,13,"shortness of breath, severe headache, severe bleeding",3,1,16,Critical,Pulmonology,ICU,1,1,14
+15,77,"mild headache, cough, cold, body pain",4,0,8,High,General Medicine,Emergency,0,0,6
+16,15,"mild headache, palpitations, fatigue",3,0,5,Medium,Cardiology,General,0,0,5
+17,46,"stroke symptoms, unconscious",2,1,13,Critical,Neurology,ICU,1,0,20
+18,41,"chest pain, body pain, stroke symptoms",3,1,14,Critical,Cardiology,ICU,0,0,19
+19,84,"sore throat, mild fever, body pain",3,0,5,Medium,General Medicine,General,0,0,3
+20,56,"moderate breathing difficulty, dizziness",2,0,6,Medium,Pulmonology,General,0,1,2
+21,59,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+22,35,"unconscious, cold",2,1,9,High,General Medicine,ICU,0,0,8
+23,13,cold,1,0,1,Low,General Medicine,General,0,0,2
+24,60,"shortness of breath, abdominal pain",2,1,11,High,Pulmonology,ICU,0,1,8
+25,86,body pain,1,0,3,Low,General Medicine,General,0,0,1
+26,76,"seizures, cough, mild headache",3,1,12,High,Neurology,ICU,0,0,7
+27,26,"seizures, stroke symptoms",2,1,13,Critical,Neurology,ICU,0,0,17
+28,14,"vomiting, dizziness, fatigue, body pain",4,0,10,High,Gastroenterology,Emergency,0,0,9
+29,52,"high fever, severe bleeding, unconscious",3,1,16,Critical,General Medicine,ICU,1,0,20
+30,30,"severe bleeding, abdominal pain, body pain",3,1,12,High,Gastroenterology,ICU,0,0,8
+31,15,"sore throat, mild headache, cough",3,0,3,Low,General Medicine,General,0,0,2
+32,5,"chest pain, mild headache, mild fever",3,1,10,High,Cardiology,ICU,0,0,8
+33,34,cold,1,0,1,Low,General Medicine,General,0,0,1
+34,66,sore throat,1,0,3,Low,General Medicine,General,0,0,2
+35,65,mild headache,1,0,3,Low,General Medicine,General,0,0,1
+36,38,"palpitations, dizziness, abdominal pain",3,0,9,High,Cardiology,Emergency,0,0,9
+37,35,palpitations,1,0,3,Low,Cardiology,General,0,0,1
+38,26,"unconscious, chest pain",2,1,13,Critical,Cardiology,ICU,1,0,18
+39,53,"dizziness, severe headache, mild fever",3,0,7,Medium,Neurology,General,0,0,2
+40,49,"stroke symptoms, mild fever, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,6
+41,53,"mild headache, abdominal pain",2,0,4,Medium,Gastroenterology,General,0,0,5
+42,4,"body pain, sore throat",2,0,2,Low,General Medicine,General,0,0,2
+43,84,"mild fever, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6
+44,47,"cough, body pain, sore throat, vomiting",4,0,8,High,Gastroenterology,Emergency,0,0,6
+45,52,"dizziness, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6
+46,47,body pain,1,0,1,Low,General Medicine,General,0,0,2
+47,17,"shortness of breath, mild headache, cold",3,1,10,High,Pulmonology,ICU,0,1,8
+48,18,"body pain, dizziness",2,0,4,Medium,General Medicine,General,0,0,2
+49,73,"palpitations, severe headache, cough",3,0,9,High,Cardiology,Emergency,0,0,8
+50,85,"cold, high fever",2,0,6,Medium,General Medicine,General,0,0,5
+51,30,"dizziness, abdominal pain, unconscious, stroke symptoms",4,1,21,Critical,Neurology,ICU,1,0,18
+52,15,palpitations,1,0,3,Low,Cardiology,General,0,0,1
+53,64,"shortness of breath, vomiting",2,1,13,Critical,Pulmonology,ICU,1,1,13
+54,21,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+55,86,high fever,1,0,5,Medium,General Medicine,General,0,0,2
+56,31,"sore throat, mild headache, moderate breathing difficulty, high fever",4,0,10,High,Pulmonology,Emergency,0,1,10
+57,12,"sore throat, dizziness",2,0,4,Medium,General Medicine,General,0,0,5
+58,81,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,5
+59,15,chest pain,1,1,8,High,Cardiology,ICU,0,0,8
+60,68,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,5
+61,16,"seizures, severe headache, fatigue, cold",4,1,15,Critical,Neurology,ICU,0,0,10
+62,57,"severe bleeding, moderate breathing difficulty, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,17
+63,12,"mild fever, high fever",2,0,4,Medium,General Medicine,General,0,0,5
+64,16,"body pain, dizziness, mild fever",3,0,5,Medium,General Medicine,General,0,0,4
+65,30,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+66,30,dizziness,1,0,3,Low,General Medicine,General,0,0,1
+67,20,chest pain,1,1,8,High,Cardiology,ICU,0,0,8
+68,29,"sore throat, abdominal pain, shortness of breath, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,1,1,20
+69,49,"severe headache, cold, mild fever, stroke symptoms",4,1,15,Critical,Neurology,ICU,0,0,11
+70,53,"sore throat, cough",2,0,2,Low,General Medicine,General,0,0,1
+71,36,"unconscious, palpitations",2,1,11,High,Cardiology,ICU,0,0,5
+72,66,"mild headache, seizures, moderate breathing difficulty, vomiting",4,1,19,Critical,Pulmonology,ICU,0,1,15
+73,22,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+74,9,"seizures, severe headache",2,1,11,High,Neurology,ICU,0,0,5
+75,15,cold,1,0,1,Low,General Medicine,General,0,0,1
+76,23,"fatigue, severe headache, body pain, vomiting",4,0,10,High,Neurology,Emergency,0,0,6
+77,2,cold,1,0,1,Low,General Medicine,General,0,0,1
+78,69,"moderate breathing difficulty, cold, mild headache, seizures",4,1,17,Critical,Pulmonology,ICU,0,1,19
+79,43,"severe bleeding, severe headache, fatigue",3,1,12,High,Neurology,ICU,0,0,8
+80,28,"high fever, mild headache, dizziness",3,0,7,Medium,General Medicine,General,0,0,4
+81,78,cold,1,0,3,Low,General Medicine,General,0,0,1
+82,74,"seizures, vomiting, dizziness",3,1,16,Critical,Neurology,ICU,0,0,16
+83,76,"mild fever, dizziness, severe bleeding",3,1,14,Critical,General Medicine,ICU,0,0,12
+84,15,"severe bleeding, unconscious, vomiting, dizziness",4,1,21,Critical,Gastroenterology,ICU,1,0,16
+85,74,"stroke symptoms, unconscious, palpitations",3,1,18,Critical,Cardiology,ICU,1,0,10
+86,82,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,3
+87,78,"mild headache, cough, dizziness, cold",4,0,10,High,General Medicine,Emergency,0,0,6
+88,15,"vomiting, dizziness",2,0,6,Medium,Gastroenterology,General,0,0,4
+89,9,"cold, severe headache, moderate breathing difficulty",3,0,7,Medium,Pulmonology,General,0,1,2
+90,49,"stroke symptoms, seizures, unconscious, severe bleeding",4,1,25,Critical,Neurology,ICU,1,0,18
+91,48,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+92,76,dizziness,1,0,5,Medium,General Medicine,General,0,0,3
+93,86,severe headache,1,0,5,Medium,Neurology,General,0,0,3
+94,79,seizures,1,1,10,High,Neurology,ICU,0,0,10
+95,28,"stroke symptoms, fatigue, sore throat, unconscious",4,1,17,Critical,Neurology,ICU,1,0,14
+96,52,"body pain, fatigue",2,0,2,Low,General Medicine,General,0,0,1
+97,19,sore throat,1,0,1,Low,General Medicine,General,0,0,1
+98,80,"unconscious, cough, dizziness, palpitations",4,1,19,Critical,Cardiology,ICU,1,0,11
+99,29,mild fever,1,0,1,Low,General Medicine,General,0,0,1
+100,75,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,10
+101,90,"chest pain, shortness of breath, mild headache",3,1,16,Critical,Cardiology,ICU,1,1,18
+102,11,"sore throat, severe bleeding, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,9
+103,75,fatigue,1,0,3,Low,General Medicine,General,0,0,2
+104,39,"severe headache, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,6
+105,1,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,9
+106,71,"high fever, moderate breathing difficulty, unconscious, cough",4,1,19,Critical,Pulmonology,ICU,1,1,20
+107,10,"vomiting, mild headache, unconscious, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,1,1,15
+108,45,"mild headache, shortness of breath, cough",3,1,10,High,Pulmonology,ICU,0,1,10
+109,12,"palpitations, vomiting, shortness of breath",3,1,14,Critical,Cardiology,ICU,1,1,10
+110,23,seizures,1,1,8,High,Neurology,ICU,0,0,9
+111,10,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+112,74,dizziness,1,0,5,Medium,General Medicine,General,0,0,3
+113,18,"cold, stroke symptoms, abdominal pain",3,1,12,High,Neurology,ICU,0,0,9
+114,82,"sore throat, body pain, high fever",3,0,7,Medium,General Medicine,General,0,0,4
+115,26,"cold, fatigue",2,0,2,Low,General Medicine,General,0,0,1
+116,41,sore throat,1,0,1,Low,General Medicine,General,0,0,1
+117,56,"palpitations, cough, shortness of breath",3,1,12,High,Cardiology,ICU,1,1,5
+118,58,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,9
+119,10,"unconscious, shortness of breath, abdominal pain, body pain",4,1,19,Critical,Pulmonology,ICU,1,1,16
+120,77,"abdominal pain, palpitations",2,0,8,High,Cardiology,Emergency,0,0,8
+121,20,"palpitations, stroke symptoms",2,1,11,High,Cardiology,ICU,0,0,7
+122,61,"sore throat, dizziness",2,0,6,Medium,General Medicine,General,0,0,4
+123,7,"cold, mild fever, severe headache",3,0,5,Medium,Neurology,General,0,0,2
+124,73,"dizziness, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,19
+125,75,"chest pain, palpitations, shortness of breath",3,1,18,Critical,Cardiology,ICU,1,1,13
+126,5,"mild headache, severe headache, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5
+127,59,"sore throat, vomiting, high fever, cough",4,0,10,High,Gastroenterology,Emergency,0,0,9
+128,77,"severe bleeding, body pain, mild fever, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,20
+129,38,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1
+130,13,"vomiting, severe bleeding, severe headache",3,1,14,Critical,Neurology,ICU,0,0,10
+131,3,"high fever, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,2
+132,75,"severe headache, cold, vomiting",3,0,9,High,Neurology,Emergency,0,0,9
+133,76,"seizures, high fever, shortness of breath, mild headache",4,1,21,Critical,Pulmonology,ICU,1,1,14
+134,19,cough,1,0,1,Low,General Medicine,General,0,0,2
+135,14,"shortness of breath, chest pain, unconscious",3,1,18,Critical,Cardiology,ICU,1,1,11
+136,24,"moderate breathing difficulty, body pain, unconscious, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,20
+137,77,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8
+138,86,"mild headache, body pain",2,0,4,Medium,General Medicine,General,0,0,4
+139,58,high fever,1,0,3,Low,General Medicine,General,0,0,2
+140,9,"cough, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,4
+141,87,"cold, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,7
+142,79,"high fever, fatigue, severe bleeding, abdominal pain",4,1,19,Critical,Gastroenterology,ICU,0,0,10
+143,19,"unconscious, cough, mild fever, high fever",4,1,15,Critical,General Medicine,ICU,1,0,15
+144,34,"chest pain, dizziness",2,1,11,High,Cardiology,ICU,0,0,7
+145,37,"unconscious, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,17
+146,11,"body pain, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,8
+147,5,"mild headache, palpitations",2,0,4,Medium,Cardiology,General,0,0,3
+148,80,"moderate breathing difficulty, abdominal pain, unconscious",3,1,16,Critical,Pulmonology,ICU,1,1,20
+149,83,"high fever, chest pain, mild headache, fatigue",4,1,17,Critical,Cardiology,ICU,0,0,10
+150,5,dizziness,1,0,3,Low,General Medicine,General,0,0,2
+151,27,"severe headache, high fever, mild headache",3,0,7,Medium,Neurology,General,0,0,5
+152,6,"severe headache, stroke symptoms, sore throat",3,1,12,High,Neurology,ICU,0,0,6
+153,74,"mild headache, shortness of breath, vomiting, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,1,1,11
+154,4,"high fever, fatigue",2,0,4,Medium,General Medicine,General,0,0,5
+155,85,cold,1,0,3,Low,General Medicine,General,0,0,1
+156,3,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1
+157,27,"cough, abdominal pain",2,0,4,Medium,Gastroenterology,General,0,0,4
+158,35,"stroke symptoms, unconscious, cough, sore throat",4,1,17,Critical,Neurology,ICU,1,0,19
+159,34,"shortness of breath, unconscious, cough, abdominal pain",4,1,19,Critical,Pulmonology,ICU,1,1,20
+160,6,"severe bleeding, fatigue",2,1,9,High,General Medicine,ICU,0,0,8
+161,18,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+162,32,"chest pain, high fever, dizziness",3,1,14,Critical,Cardiology,ICU,0,0,12
+163,6,"shortness of breath, moderate breathing difficulty, mild headache, vomiting",4,1,17,Critical,Pulmonology,ICU,1,1,14
+164,88,"mild headache, seizures, cough",3,1,12,High,Neurology,ICU,0,0,9
+165,49,"abdominal pain, body pain, mild headache, vomiting",4,0,10,High,Gastroenterology,Emergency,0,0,7
+166,63,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9
+167,81,palpitations,1,0,5,Medium,Cardiology,General,0,0,5
+168,6,"seizures, cold",2,1,9,High,Neurology,ICU,0,0,9
+169,21,"mild headache, body pain, severe bleeding, sore throat",4,1,13,Critical,General Medicine,ICU,0,0,14
+170,65,"stroke symptoms, high fever, vomiting, cough",4,1,19,Critical,Neurology,ICU,0,0,18
+171,14,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+172,19,"shortness of breath, dizziness, unconscious, high fever",4,1,21,Critical,Pulmonology,ICU,1,1,16
+173,36,"cough, fatigue, chest pain",3,1,10,High,Cardiology,ICU,0,0,6
+174,46,"vomiting, chest pain, mild fever, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,20
+175,67,"seizures, palpitations",2,1,13,Critical,Cardiology,ICU,0,0,11
+176,83,"palpitations, cough, abdominal pain, dizziness",4,0,14,Critical,Cardiology,ICU,0,0,16
+177,38,"stroke symptoms, fatigue, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,16
+178,37,"high fever, body pain, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,9
+179,36,"shortness of breath, chest pain, fatigue, high fever",4,1,19,Critical,Cardiology,ICU,1,1,10
+180,18,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1
+181,72,high fever,1,0,5,Medium,General Medicine,General,0,0,4
+182,5,"moderate breathing difficulty, high fever, vomiting, cough",4,0,12,High,Pulmonology,Emergency,0,1,10
+183,61,"abdominal pain, palpitations, stroke symptoms, vomiting",4,1,21,Critical,Cardiology,ICU,0,0,15
+184,84,"high fever, palpitations",2,0,8,High,Cardiology,Emergency,0,0,9
+185,36,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+186,59,sore throat,1,0,1,Low,General Medicine,General,0,0,1
+187,41,"body pain, stroke symptoms, severe headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,18
+188,84,"chest pain, moderate breathing difficulty, cold, sore throat",4,1,17,Critical,Cardiology,ICU,0,1,19
+189,72,"vomiting, high fever",2,0,8,High,Gastroenterology,Emergency,0,0,6
+190,14,"sore throat, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,2
+191,59,"chest pain, abdominal pain",2,1,11,High,Cardiology,ICU,0,0,5
+192,76,"sore throat, mild fever, mild headache",3,0,5,Medium,General Medicine,General,0,0,5
+193,71,mild headache,1,0,3,Low,General Medicine,General,0,0,2
+194,6,mild fever,1,0,1,Low,General Medicine,General,0,0,1
+195,25,seizures,1,1,8,High,Neurology,ICU,0,0,7
+196,19,"sore throat, moderate breathing difficulty, seizures, dizziness",4,1,17,Critical,Pulmonology,ICU,0,1,18
+197,12,"unconscious, sore throat, abdominal pain, chest pain",4,1,19,Critical,Cardiology,ICU,1,0,12
+198,22,"body pain, seizures",2,1,9,High,Neurology,ICU,0,0,9
+199,29,"mild fever, unconscious, stroke symptoms, vomiting",4,1,19,Critical,Neurology,ICU,1,0,20
+200,66,"mild headache, sore throat, vomiting, body pain",4,0,10,High,Gastroenterology,Emergency,0,0,5
+201,21,"abdominal pain, body pain",2,0,4,Medium,Gastroenterology,General,0,0,3
+202,67,"mild headache, unconscious, severe bleeding, mild fever",4,1,19,Critical,General Medicine,ICU,1,0,11
+203,90,"dizziness, vomiting, unconscious, cold",4,1,19,Critical,Gastroenterology,ICU,1,0,18
+204,23,"body pain, chest pain, unconscious, shortness of breath",4,1,21,Critical,Cardiology,ICU,1,1,11
+205,8,"body pain, stroke symptoms",2,1,9,High,Neurology,ICU,0,0,10
+206,63,"dizziness, sore throat",2,0,6,Medium,General Medicine,General,0,0,5
+207,64,fatigue,1,0,3,Low,General Medicine,General,0,0,2
+208,5,"dizziness, unconscious, vomiting, stroke symptoms",4,1,21,Critical,Neurology,ICU,1,0,18
+209,39,"abdominal pain, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,9
+210,40,"cold, abdominal pain, severe bleeding, severe headache",4,1,17,Critical,Neurology,ICU,0,0,14
+211,62,"cough, fatigue, palpitations, shortness of breath",4,1,17,Critical,Cardiology,ICU,1,1,11
+212,67,"moderate breathing difficulty, seizures, palpitations, sore throat",4,1,19,Critical,Cardiology,ICU,0,1,16
+213,37,"mild headache, unconscious, severe bleeding",3,1,14,Critical,General Medicine,ICU,1,0,19
+214,89,seizures,1,1,10,High,Neurology,ICU,0,0,8
+215,28,"severe bleeding, mild fever, dizziness",3,1,12,High,General Medicine,ICU,0,0,5
+216,72,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8
+217,46,"dizziness, mild fever, sore throat",3,0,5,Medium,General Medicine,General,0,0,4
+218,64,"sore throat, cough",2,0,4,Medium,General Medicine,General,0,0,5
+219,83,"moderate breathing difficulty, palpitations, mild headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,15
+220,22,"mild fever, vomiting, unconscious, body pain",4,1,15,Critical,Gastroenterology,ICU,1,0,11
+221,22,"shortness of breath, dizziness, abdominal pain, severe bleeding",4,1,21,Critical,Pulmonology,ICU,1,1,11
+222,44,"shortness of breath, severe bleeding, mild fever",3,1,14,Critical,Pulmonology,ICU,1,1,16
+223,64,severe headache,1,0,5,Medium,Neurology,General,0,0,5
+224,89,"cold, vomiting, sore throat, seizures",4,1,17,Critical,Neurology,ICU,0,0,13
+225,87,"palpitations, stroke symptoms",2,1,13,Critical,Cardiology,ICU,0,0,14
+226,17,"sore throat, body pain",2,0,2,Low,General Medicine,General,0,0,2
+227,77,"cold, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,4
+228,80,"severe bleeding, unconscious",2,1,15,Critical,General Medicine,ICU,1,0,11
+229,35,severe headache,1,0,3,Low,Neurology,General,0,0,1
+230,59,"seizures, sore throat, palpitations, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,12
+231,71,mild fever,1,0,3,Low,General Medicine,General,0,0,1
+232,70,mild fever,1,0,3,Low,General Medicine,General,0,0,2
+233,7,"seizures, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,16
+234,31,"dizziness, mild headache, mild fever, body pain",4,0,8,High,General Medicine,Emergency,0,0,5
+235,56,"stroke symptoms, sore throat, palpitations, severe headache",4,1,17,Critical,Cardiology,ICU,0,0,19
+236,90,"high fever, shortness of breath, vomiting, seizures",4,1,23,Critical,Pulmonology,ICU,1,1,16
+237,26,"vomiting, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,9
+238,10,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+239,75,"vomiting, fatigue, unconscious",3,1,14,Critical,Gastroenterology,ICU,1,0,12
+240,5,high fever,1,0,3,Low,General Medicine,General,0,0,1
+241,72,"sore throat, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,8
+242,56,sore throat,1,0,1,Low,General Medicine,General,0,0,1
+243,57,"cough, severe bleeding, abdominal pain",3,1,12,High,Gastroenterology,ICU,0,0,8
+244,79,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,8
+245,64,"stroke symptoms, mild headache, dizziness",3,1,14,Critical,Neurology,ICU,0,0,10
+246,3,"abdominal pain, high fever",2,0,6,Medium,Gastroenterology,General,0,0,3
+247,40,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+248,65,"severe bleeding, chest pain",2,1,15,Critical,Cardiology,ICU,0,0,13
+249,43,dizziness,1,0,3,Low,General Medicine,General,0,0,1
+250,87,"moderate breathing difficulty, stroke symptoms",2,1,13,Critical,Pulmonology,ICU,0,1,10
+251,20,cold,1,0,1,Low,General Medicine,General,0,0,1
+252,21,"severe headache, abdominal pain",2,0,6,Medium,Neurology,General,0,0,2
+253,49,"vomiting, severe bleeding, unconscious, mild fever",4,1,19,Critical,Gastroenterology,ICU,1,0,18
+254,74,"mild fever, chest pain, fatigue, palpitations",4,1,17,Critical,Cardiology,ICU,0,0,16
+255,30,"dizziness, severe bleeding, chest pain, body pain",4,1,19,Critical,Cardiology,ICU,0,0,18
+256,90,"dizziness, mild headache",2,0,6,Medium,General Medicine,General,0,0,5
+257,89,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,7
+258,21,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+259,44,"stroke symptoms, unconscious",2,1,13,Critical,Neurology,ICU,1,0,17
+260,43,seizures,1,1,8,High,Neurology,ICU,0,0,10
+261,49,cold,1,0,1,Low,General Medicine,General,0,0,2
+262,73,"severe bleeding, vomiting, body pain, fatigue",4,1,17,Critical,Gastroenterology,ICU,0,0,18
+263,57,"chest pain, unconscious, mild headache, severe bleeding",4,1,21,Critical,Cardiology,ICU,1,0,11
+264,55,"moderate breathing difficulty, seizures, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,16
+265,14,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+266,58,"severe headache, severe bleeding",2,1,11,High,Neurology,ICU,0,0,9
+267,73,"dizziness, moderate breathing difficulty, severe headache",3,0,11,High,Pulmonology,Emergency,0,1,8
+268,29,"mild headache, cough, palpitations",3,0,5,Medium,Cardiology,General,0,0,4
+269,89,palpitations,1,0,5,Medium,Cardiology,General,0,0,2
+270,40,"cough, severe headache",2,0,4,Medium,Neurology,General,0,0,2
+271,28,seizures,1,1,8,High,Neurology,ICU,0,0,7
+272,43,"dizziness, seizures, cold, stroke symptoms",4,1,19,Critical,Neurology,ICU,0,0,12
+273,48,"stroke symptoms, shortness of breath, unconscious, severe bleeding",4,1,25,Critical,Pulmonology,ICU,1,1,14
+274,18,severe headache,1,0,3,Low,Neurology,General,0,0,1
+275,20,"cold, seizures, stroke symptoms, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,18
+276,70,body pain,1,0,3,Low,General Medicine,General,0,0,1
+277,83,unconscious,1,1,10,High,General Medicine,ICU,0,0,8
+278,53,"seizures, mild headache",2,1,9,High,Neurology,ICU,0,0,5
+279,38,"high fever, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,2
+280,37,"cough, vomiting, body pain",3,0,5,Medium,Gastroenterology,General,0,0,4
+281,6,"fatigue, moderate breathing difficulty, sore throat, high fever",4,0,10,High,Pulmonology,Emergency,0,1,8
+282,18,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8
+283,50,"body pain, high fever",2,0,4,Medium,General Medicine,General,0,0,3
+284,59,"severe bleeding, cold, shortness of breath, mild fever",4,1,17,Critical,Pulmonology,ICU,1,1,11
+285,29,"cold, stroke symptoms",2,1,9,High,Neurology,ICU,0,0,9
+286,50,seizures,1,1,8,High,Neurology,ICU,0,0,8
+287,61,"shortness of breath, palpitations",2,1,13,Critical,Cardiology,ICU,1,1,20
+288,24,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+289,6,"mild fever, shortness of breath, moderate breathing difficulty, mild headache",4,1,15,Critical,Pulmonology,ICU,1,1,14
+290,90,body pain,1,0,3,Low,General Medicine,General,0,0,2
+291,80,"body pain, abdominal pain, seizures",3,1,14,Critical,Neurology,ICU,0,0,17
+292,29,"cough, stroke symptoms, palpitations, severe bleeding",4,1,19,Critical,Cardiology,ICU,0,0,20
+293,6,"stroke symptoms, mild headache, mild fever, high fever",4,1,15,Critical,Neurology,ICU,0,0,11
+294,75,"sore throat, body pain, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,2
+295,69,"seizures, abdominal pain",2,1,13,Critical,Neurology,ICU,0,0,16
+296,48,"high fever, seizures, fatigue",3,1,12,High,Neurology,ICU,0,0,6
+297,20,"mild fever, moderate breathing difficulty, severe headache, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,10
+298,55,"palpitations, cold",2,0,4,Medium,Cardiology,General,0,0,5
+299,49,"dizziness, chest pain, cough",3,1,12,High,Cardiology,ICU,0,0,8
+300,64,"severe headache, moderate breathing difficulty, palpitations, shortness of breath",4,1,21,Critical,Cardiology,ICU,1,1,18
+301,10,"dizziness, vomiting, stroke symptoms, sore throat",4,1,17,Critical,Neurology,ICU,0,0,14
+302,16,"palpitations, body pain",2,0,4,Medium,Cardiology,General,0,0,4
+303,83,"cold, chest pain",2,1,11,High,Cardiology,ICU,0,0,10
+304,89,"dizziness, mild fever, body pain",3,0,7,Medium,General Medicine,General,0,0,2
+305,88,"severe headache, abdominal pain, seizures",3,1,16,Critical,Neurology,ICU,0,0,14
+306,80,high fever,1,0,5,Medium,General Medicine,General,0,0,5
+307,60,"fatigue, severe headache, stroke symptoms, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,17
+308,74,high fever,1,0,5,Medium,General Medicine,General,0,0,5
+309,51,"seizures, cough, shortness of breath, abdominal pain",4,1,19,Critical,Pulmonology,ICU,1,1,16
+310,36,"high fever, body pain",2,0,4,Medium,General Medicine,General,0,0,4
+311,62,"fatigue, dizziness",2,0,6,Medium,General Medicine,General,0,0,4
+312,68,"mild headache, body pain, seizures, fatigue",4,1,15,Critical,Neurology,ICU,0,0,11
+313,2,"shortness of breath, unconscious, dizziness, fatigue",4,1,19,Critical,Pulmonology,ICU,1,1,12
+314,54,"dizziness, cold, body pain, palpitations",4,0,10,High,Cardiology,Emergency,0,0,8
+315,88,"body pain, palpitations",2,0,6,Medium,Cardiology,General,0,0,5
+316,6,"unconscious, severe headache",2,1,11,High,Neurology,ICU,0,0,10
+317,63,"chest pain, cold, unconscious",3,1,16,Critical,Cardiology,ICU,1,0,17
+318,2,"cold, severe bleeding, vomiting, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,10
+319,53,"sore throat, shortness of breath, palpitations, seizures",4,1,19,Critical,Cardiology,ICU,1,1,17
+320,75,"fatigue, sore throat",2,0,4,Medium,General Medicine,General,0,0,5
+321,24,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,6
+322,78,"body pain, high fever",2,0,6,Medium,General Medicine,General,0,0,2
+323,71,"mild fever, fatigue, moderate breathing difficulty",3,0,7,Medium,Pulmonology,General,0,1,3
+324,84,"body pain, fatigue, chest pain",3,1,12,High,Cardiology,ICU,0,0,6
+325,57,"high fever, palpitations, severe headache, shortness of breath",4,1,19,Critical,Cardiology,ICU,1,1,20
+326,68,"palpitations, mild headache",2,0,6,Medium,Cardiology,General,0,0,2
+327,59,"chest pain, abdominal pain",2,1,11,High,Cardiology,ICU,0,0,6
+328,41,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,3
+329,50,mild fever,1,0,1,Low,General Medicine,General,0,0,2
+330,8,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5
+331,6,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1
+332,90,"chest pain, mild headache, abdominal pain",3,1,14,Critical,Cardiology,ICU,0,0,13
+333,49,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,1
+334,5,"cough, abdominal pain, chest pain",3,1,12,High,Cardiology,ICU,0,0,8
+335,66,"abdominal pain, seizures, severe headache",3,1,16,Critical,Neurology,ICU,0,0,12
+336,33,"sore throat, abdominal pain, seizures, high fever",4,1,17,Critical,Neurology,ICU,0,0,19
+337,40,"body pain, palpitations, seizures",3,1,12,High,Cardiology,ICU,0,0,10
+338,86,"body pain, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,7
+339,54,"shortness of breath, body pain, moderate breathing difficulty, dizziness",4,1,17,Critical,Pulmonology,ICU,1,1,12
+340,25,"seizures, body pain, severe headache, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,15
+341,35,"cough, severe headache",2,0,4,Medium,Neurology,General,0,0,5
+342,45,"unconscious, stroke symptoms",2,1,13,Critical,Neurology,ICU,1,0,19
+343,8,"abdominal pain, unconscious",2,1,11,High,Gastroenterology,ICU,0,0,7
+344,74,"sore throat, unconscious",2,1,11,High,General Medicine,ICU,0,0,9
+345,7,"body pain, seizures",2,1,9,High,Neurology,ICU,0,0,8
+346,27,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5
+347,52,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10
+348,10,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+349,18,"dizziness, mild fever, chest pain",3,1,12,High,Cardiology,ICU,0,0,10
+350,69,"mild fever, body pain, unconscious",3,1,12,High,General Medicine,ICU,1,0,5
+351,88,"mild headache, unconscious, cold, sore throat",4,1,15,Critical,General Medicine,ICU,1,0,17
+352,20,"moderate breathing difficulty, vomiting",2,0,6,Medium,Pulmonology,General,0,1,5
+353,78,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,9
+354,46,"sore throat, vomiting, mild headache",3,0,5,Medium,Gastroenterology,General,0,0,2
+355,54,"mild fever, mild headache, stroke symptoms",3,1,10,High,Neurology,ICU,0,0,10
+356,77,"chest pain, severe headache",2,1,13,Critical,Cardiology,ICU,0,0,15
+357,59,"unconscious, moderate breathing difficulty, mild headache",3,1,12,High,Pulmonology,ICU,1,1,8
+358,14,"high fever, dizziness, vomiting, mild headache",4,0,12,High,Gastroenterology,Emergency,0,0,6
+359,38,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,5
+360,11,"vomiting, mild headache, dizziness, unconscious",4,1,17,Critical,Gastroenterology,ICU,1,0,12
+361,30,chest pain,1,1,8,High,Cardiology,ICU,0,0,6
+362,70,"cough, vomiting, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,10
+363,46,"severe headache, fatigue, high fever, chest pain",4,1,17,Critical,Cardiology,ICU,0,0,16
+364,16,"chest pain, vomiting, body pain, abdominal pain",4,1,17,Critical,Cardiology,ICU,0,0,12
+365,45,"severe bleeding, cold, stroke symptoms, dizziness",4,1,19,Critical,Neurology,ICU,0,0,13
+366,88,"fatigue, severe headache, moderate breathing difficulty, dizziness",4,0,14,Critical,Pulmonology,ICU,0,1,14
+367,24,"severe bleeding, fatigue, abdominal pain, severe headache",4,1,17,Critical,Neurology,ICU,0,0,15
+368,4,"body pain, cold, stroke symptoms, severe bleeding",4,1,17,Critical,Neurology,ICU,0,0,12
+369,37,"cough, sore throat",2,0,2,Low,General Medicine,General,0,0,1
+370,64,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,7
+371,67,"dizziness, unconscious, moderate breathing difficulty",3,1,16,Critical,Pulmonology,ICU,1,1,15
+372,69,"mild fever, body pain, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,4
+373,66,"abdominal pain, vomiting, mild headache, high fever",4,0,14,Critical,Gastroenterology,ICU,0,0,18
+374,62,"fatigue, mild headache, shortness of breath, mild fever",4,1,15,Critical,Pulmonology,ICU,1,1,11
+375,52,mild fever,1,0,1,Low,General Medicine,General,0,0,2
+376,38,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+377,4,"vomiting, fatigue, seizures, mild headache",4,1,15,Critical,Neurology,ICU,0,0,11
+378,25,chest pain,1,1,8,High,Cardiology,ICU,0,0,8
+379,47,"cough, stroke symptoms, mild fever, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,17
+380,71,sore throat,1,0,3,Low,General Medicine,General,0,0,1
+381,7,"shortness of breath, mild headache, moderate breathing difficulty, mild fever",4,1,15,Critical,Pulmonology,ICU,1,1,20
+382,12,"mild headache, cough, shortness of breath",3,1,10,High,Pulmonology,ICU,0,1,8
+383,4,"palpitations, moderate breathing difficulty",2,0,6,Medium,Cardiology,General,0,1,3
+384,88,"body pain, unconscious, shortness of breath, sore throat",4,1,19,Critical,Pulmonology,ICU,1,1,12
+385,66,"chest pain, dizziness, shortness of breath",3,1,18,Critical,Cardiology,ICU,1,1,18
+386,23,"stroke symptoms, severe headache",2,1,11,High,Neurology,ICU,0,0,5
+387,23,"stroke symptoms, palpitations, unconscious",3,1,16,Critical,Cardiology,ICU,1,0,12
+388,81,"fatigue, dizziness, palpitations",3,0,9,High,Cardiology,Emergency,0,0,5
+389,38,"seizures, vomiting, mild headache",3,1,12,High,Neurology,ICU,0,0,10
+390,25,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8
+391,32,"high fever, chest pain, cold, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,15
+392,18,palpitations,1,0,3,Low,Cardiology,General,0,0,2
+393,38,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+394,10,"shortness of breath, stroke symptoms, mild headache",3,1,14,Critical,Pulmonology,ICU,1,1,14
+395,52,"cough, dizziness, severe headache, moderate breathing difficulty",4,0,12,High,Pulmonology,Emergency,0,1,8
+396,86,"high fever, seizures, body pain",3,1,14,Critical,Neurology,ICU,0,0,14
+397,40,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+398,19,"seizures, vomiting, moderate breathing difficulty, palpitations",4,1,19,Critical,Cardiology,ICU,0,1,11
+399,57,"mild headache, abdominal pain, cough, mild fever",4,0,8,High,Gastroenterology,Emergency,0,0,8
+400,53,"seizures, vomiting, palpitations",3,1,14,Critical,Cardiology,ICU,0,0,13
+401,36,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+402,20,"dizziness, stroke symptoms, cough, cold",4,1,15,Critical,Neurology,ICU,0,0,12
+403,65,"severe bleeding, mild headache, moderate breathing difficulty",3,1,14,Critical,Pulmonology,ICU,0,1,14
+404,17,"abdominal pain, vomiting, seizures, body pain",4,1,17,Critical,Neurology,ICU,0,0,11
+405,34,"cold, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,4
+406,16,"unconscious, shortness of breath, vomiting, high fever",4,1,21,Critical,Pulmonology,ICU,1,1,13
+407,49,"vomiting, moderate breathing difficulty",2,0,6,Medium,Pulmonology,General,0,1,5
+408,51,"severe bleeding, fatigue",2,1,9,High,General Medicine,ICU,0,0,10
+409,30,"chest pain, cold, mild fever, severe bleeding",4,1,17,Critical,Cardiology,ICU,0,0,20
+410,12,"sore throat, mild fever, high fever",3,0,5,Medium,General Medicine,General,0,0,2
+411,10,"cold, mild headache, cough",3,0,3,Low,General Medicine,General,0,0,2
+412,28,dizziness,1,0,3,Low,General Medicine,General,0,0,1
+413,31,"sore throat, cough",2,0,2,Low,General Medicine,General,0,0,2
+414,66,"severe headache, unconscious, sore throat",3,1,14,Critical,Neurology,ICU,1,0,19
+415,54,"severe headache, palpitations, stroke symptoms",3,1,14,Critical,Cardiology,ICU,0,0,17
+416,77,"mild headache, severe headache, unconscious",3,1,14,Critical,Neurology,ICU,1,0,18
+417,85,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,5
+418,79,"vomiting, unconscious, stroke symptoms",3,1,18,Critical,Neurology,ICU,1,0,11
+419,15,"severe headache, palpitations, mild headache",3,0,7,Medium,Cardiology,General,0,0,4
+420,11,"severe headache, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,10
+421,81,cough,1,0,3,Low,General Medicine,General,0,0,1
+422,16,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1
+423,78,chest pain,1,1,10,High,Cardiology,ICU,0,0,8
+424,78,"fatigue, palpitations",2,0,6,Medium,Cardiology,General,0,0,4
+425,71,"sore throat, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,4
+426,17,seizures,1,1,8,High,Neurology,ICU,0,0,7
+427,60,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+428,42,"moderate breathing difficulty, abdominal pain, palpitations, mild headache",4,0,12,High,Cardiology,Emergency,0,1,10
+429,51,"sore throat, mild fever, cough",3,0,3,Low,General Medicine,General,0,0,1
+430,30,"cold, severe headache",2,0,4,Medium,Neurology,General,0,0,4
+431,3,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1
+432,15,"abdominal pain, seizures",2,1,11,High,Neurology,ICU,0,0,9
+433,61,"moderate breathing difficulty, cough, palpitations, vomiting",4,0,14,Critical,Cardiology,ICU,0,1,20
+434,41,"unconscious, dizziness, vomiting, seizures",4,1,21,Critical,Neurology,ICU,1,0,10
+435,56,"sore throat, shortness of breath, severe headache, body pain",4,1,15,Critical,Pulmonology,ICU,1,1,11
+436,49,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+437,87,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,7
+438,73,"cough, severe headache, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,11
+439,77,"body pain, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,5
+440,43,"body pain, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,7
+441,29,"mild headache, mild fever, high fever",3,0,5,Medium,General Medicine,General,0,0,2
+442,27,"unconscious, mild fever, cough, severe bleeding",4,1,17,Critical,General Medicine,ICU,1,0,12
+443,52,"mild fever, cough",2,0,2,Low,General Medicine,General,0,0,2
+444,8,severe headache,1,0,3,Low,Neurology,General,0,0,1
+445,37,"unconscious, moderate breathing difficulty",2,1,11,High,Pulmonology,ICU,0,1,7
+446,3,body pain,1,0,1,Low,General Medicine,General,0,0,1
+447,35,"cough, mild headache, cold, severe headache",4,0,8,High,Neurology,Emergency,0,0,5
+448,29,"seizures, vomiting",2,1,11,High,Neurology,ICU,0,0,8
+449,34,"fatigue, severe bleeding, palpitations, mild fever",4,1,15,Critical,Cardiology,ICU,0,0,19
+450,18,"seizures, moderate breathing difficulty, mild fever, shortness of breath",4,1,19,Critical,Pulmonology,ICU,1,1,19
+451,35,"cough, fatigue",2,0,2,Low,General Medicine,General,0,0,2
+452,82,"stroke symptoms, shortness of breath, severe headache, severe bleeding",4,1,25,Critical,Pulmonology,ICU,1,1,12
+453,28,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7
+454,32,mild fever,1,0,1,Low,General Medicine,General,0,0,2
+455,39,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1
+456,15,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,2
+457,31,"palpitations, cough, fatigue",3,0,5,Medium,Cardiology,General,0,0,4
+458,89,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,6
+459,49,"high fever, sore throat, seizures, vomiting",4,1,17,Critical,Neurology,ICU,0,0,15
+460,74,"fatigue, mild headache, cough",3,0,5,Medium,General Medicine,General,0,0,4
+461,68,"stroke symptoms, dizziness",2,1,13,Critical,Neurology,ICU,0,0,14
+462,65,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,3
+463,15,"severe bleeding, dizziness",2,1,11,High,General Medicine,ICU,0,0,6
+464,24,chest pain,1,1,8,High,Cardiology,ICU,0,0,9
+465,33,high fever,1,0,3,Low,General Medicine,General,0,0,1
+466,56,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+467,5,mild fever,1,0,1,Low,General Medicine,General,0,0,2
+468,86,mild headache,1,0,3,Low,General Medicine,General,0,0,1
+469,88,"seizures, cold, chest pain, high fever",4,1,21,Critical,Cardiology,ICU,0,0,10
+470,6,"stroke symptoms, vomiting, sore throat",3,1,12,High,Neurology,ICU,0,0,7
+471,20,"mild headache, mild fever",2,0,2,Low,General Medicine,General,0,0,1
+472,30,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+473,33,"severe bleeding, abdominal pain",2,1,11,High,Gastroenterology,ICU,0,0,5
+474,85,"moderate breathing difficulty, mild headache",2,0,6,Medium,Pulmonology,General,0,1,2
+475,75,"severe bleeding, chest pain, high fever",3,1,18,Critical,Cardiology,ICU,0,0,11
+476,2,"stroke symptoms, shortness of breath, mild fever",3,1,14,Critical,Pulmonology,ICU,1,1,16
+477,35,"unconscious, chest pain, vomiting",3,1,16,Critical,Cardiology,ICU,1,0,19
+478,38,"mild fever, seizures, unconscious",3,1,14,Critical,Neurology,ICU,1,0,19
+479,55,"cough, mild fever",2,0,2,Low,General Medicine,General,0,0,1
+480,88,"chest pain, mild fever, severe bleeding",3,1,16,Critical,Cardiology,ICU,0,0,13
+481,17,"dizziness, unconscious, abdominal pain",3,1,14,Critical,Gastroenterology,ICU,1,0,12
+482,7,cough,1,0,1,Low,General Medicine,General,0,0,2
+483,19,cold,1,0,1,Low,General Medicine,General,0,0,2
+484,6,cough,1,0,1,Low,General Medicine,General,0,0,1
+485,27,"mild fever, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,3
+486,6,"cough, severe headache, vomiting, stroke symptoms",4,1,17,Critical,Neurology,ICU,0,0,16
+487,61,"shortness of breath, vomiting, mild headache",3,1,14,Critical,Pulmonology,ICU,1,1,18
+488,60,"shortness of breath, stroke symptoms, unconscious, palpitations",4,1,23,Critical,Cardiology,ICU,1,1,12
+489,9,"severe headache, moderate breathing difficulty, cough, mild fever",4,0,10,High,Pulmonology,Emergency,0,1,8
+490,55,"seizures, severe headache, body pain, palpitations",4,1,17,Critical,Cardiology,ICU,0,0,20
+491,72,"vomiting, high fever",2,0,8,High,Gastroenterology,Emergency,0,0,8
+492,74,"moderate breathing difficulty, high fever",2,0,8,High,Pulmonology,Emergency,0,1,7
+493,7,"body pain, moderate breathing difficulty, severe bleeding, high fever",4,1,17,Critical,Pulmonology,ICU,0,1,20
+494,33,dizziness,1,0,3,Low,General Medicine,General,0,0,2
+495,41,"mild headache, mild fever, stroke symptoms",3,1,10,High,Neurology,ICU,0,0,10
+496,85,"mild fever, fatigue, high fever, severe bleeding",4,1,17,Critical,General Medicine,ICU,0,0,13
+497,17,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,5
+498,7,mild headache,1,0,1,Low,General Medicine,General,0,0,1
+499,34,sore throat,1,0,1,Low,General Medicine,General,0,0,2
+500,66,"severe headache, mild fever",2,0,6,Medium,Neurology,General,0,0,3
+501,56,"sore throat, cold, dizziness, body pain",4,0,8,High,General Medicine,Emergency,0,0,10
+502,68,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,8
+503,16,"abdominal pain, shortness of breath, high fever, stroke symptoms",4,1,21,Critical,Pulmonology,ICU,1,1,11
+504,9,"severe bleeding, fatigue, unconscious, vomiting",4,1,19,Critical,Gastroenterology,ICU,1,0,17
+505,33,"mild headache, seizures",2,1,9,High,Neurology,ICU,0,0,10
+506,1,"unconscious, chest pain, moderate breathing difficulty, shortness of breath",4,1,23,Critical,Cardiology,ICU,1,1,13
+507,47,mild headache,1,0,1,Low,General Medicine,General,0,0,1
+508,51,"moderate breathing difficulty, stroke symptoms, sore throat, palpitations",4,1,17,Critical,Cardiology,ICU,0,1,10
+509,77,dizziness,1,0,5,Medium,General Medicine,General,0,0,4
+510,5,mild fever,1,0,1,Low,General Medicine,General,0,0,1
+511,11,chest pain,1,1,8,High,Cardiology,ICU,0,0,5
+512,31,cold,1,0,1,Low,General Medicine,General,0,0,2
+513,62,"moderate breathing difficulty, stroke symptoms, mild fever, abdominal pain",4,1,19,Critical,Pulmonology,ICU,0,1,19
+514,30,fatigue,1,0,1,Low,General Medicine,General,0,0,2
+515,67,"vomiting, unconscious",2,1,13,Critical,Gastroenterology,ICU,1,0,13
+516,64,"stroke symptoms, severe headache",2,1,13,Critical,Neurology,ICU,0,0,19
+517,32,"abdominal pain, dizziness, vomiting",3,0,9,High,Gastroenterology,Emergency,0,0,8
+518,30,"fatigue, abdominal pain, mild fever",3,0,5,Medium,Gastroenterology,General,0,0,5
+519,79,"body pain, mild fever, dizziness",3,0,7,Medium,General Medicine,General,0,0,5
+520,37,"high fever, cough, chest pain, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,20
+521,32,"severe headache, cough, sore throat",3,0,5,Medium,Neurology,General,0,0,5
+522,80,"mild headache, palpitations, high fever, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,18
+523,20,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+524,8,"high fever, seizures, dizziness",3,1,14,Critical,Neurology,ICU,0,0,19
+525,72,"dizziness, mild headache",2,0,6,Medium,General Medicine,General,0,0,2
+526,79,"fatigue, cough, sore throat",3,0,5,Medium,General Medicine,General,0,0,2
+527,83,"vomiting, seizures",2,1,13,Critical,Neurology,ICU,0,0,10
+528,7,"severe bleeding, high fever, unconscious, severe headache",4,1,21,Critical,Neurology,ICU,1,0,11
+529,66,"chest pain, mild fever, dizziness",3,1,14,Critical,Cardiology,ICU,0,0,17
+530,39,"cold, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,6
+531,78,"mild headache, seizures",2,1,11,High,Neurology,ICU,0,0,10
+532,66,"mild fever, body pain",2,0,4,Medium,General Medicine,General,0,0,4
+533,16,"moderate breathing difficulty, high fever",2,0,6,Medium,Pulmonology,General,0,1,5
+534,49,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+535,27,"mild headache, stroke symptoms, palpitations, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,20
+536,89,"cold, cough",2,0,4,Medium,General Medicine,General,0,0,2
+537,22,"severe headache, fatigue",2,0,4,Medium,Neurology,General,0,0,2
+538,86,"body pain, mild headache, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,5
+539,79,"cough, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,5
+540,43,"chest pain, fatigue",2,1,9,High,Cardiology,ICU,0,0,9
+541,80,chest pain,1,1,10,High,Cardiology,ICU,0,0,6
+542,58,"shortness of breath, chest pain",2,1,13,Critical,Cardiology,ICU,1,1,16
+543,59,unconscious,1,1,8,High,General Medicine,ICU,0,0,7
+544,68,"abdominal pain, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,19
+545,12,"unconscious, sore throat, cough, shortness of breath",4,1,17,Critical,Pulmonology,ICU,1,1,20
+546,74,"high fever, mild fever, dizziness",3,0,9,High,General Medicine,Emergency,0,0,8
+547,25,"body pain, fatigue, abdominal pain, seizures",4,1,15,Critical,Neurology,ICU,0,0,17
+548,41,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+549,69,"severe headache, abdominal pain, mild fever",3,0,9,High,Neurology,Emergency,0,0,10
+550,84,"cold, palpitations, cough",3,0,7,Medium,Cardiology,General,0,0,3
+551,20,"high fever, palpitations",2,0,6,Medium,Cardiology,General,0,0,4
+552,23,high fever,1,0,3,Low,General Medicine,General,0,0,1
+553,74,high fever,1,0,5,Medium,General Medicine,General,0,0,4
+554,40,"abdominal pain, sore throat",2,0,4,Medium,Gastroenterology,General,0,0,4
+555,24,"vomiting, cold, moderate breathing difficulty, cough",4,0,10,High,Pulmonology,Emergency,0,1,7
+556,85,"mild headache, sore throat, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,3
+557,2,unconscious,1,1,8,High,General Medicine,ICU,0,0,8
+558,55,palpitations,1,0,3,Low,Cardiology,General,0,0,1
+559,13,"severe bleeding, dizziness, stroke symptoms, cough",4,1,19,Critical,Neurology,ICU,0,0,13
+560,62,"cold, palpitations, mild fever, abdominal pain",4,0,12,High,Cardiology,Emergency,0,0,8
+561,66,"unconscious, sore throat, severe headache, fatigue",4,1,17,Critical,Neurology,ICU,1,0,18
+562,33,palpitations,1,0,3,Low,Cardiology,General,0,0,2
+563,43,"chest pain, mild fever",2,1,9,High,Cardiology,ICU,0,0,10
+564,54,unconscious,1,1,8,High,General Medicine,ICU,0,0,10
+565,20,"seizures, mild headache, moderate breathing difficulty, severe bleeding",4,1,19,Critical,Pulmonology,ICU,0,1,11
+566,33,"palpitations, severe bleeding, vomiting, sore throat",4,1,17,Critical,Cardiology,ICU,0,0,16
+567,70,sore throat,1,0,3,Low,General Medicine,General,0,0,1
+568,28,"body pain, cough, mild fever",3,0,3,Low,General Medicine,General,0,0,1
+569,1,high fever,1,0,3,Low,General Medicine,General,0,0,2
+570,69,"cold, mild headache, dizziness, fatigue",4,0,10,High,General Medicine,Emergency,0,0,7
+571,39,seizures,1,1,8,High,Neurology,ICU,0,0,8
+572,89,"abdominal pain, severe bleeding, high fever",3,1,16,Critical,Gastroenterology,ICU,0,0,10
+573,67,"dizziness, severe headache, cold",3,0,9,High,Neurology,Emergency,0,0,9
+574,11,"unconscious, moderate breathing difficulty",2,1,11,High,Pulmonology,ICU,0,1,9
+575,53,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,5
+576,9,"chest pain, palpitations",2,1,11,High,Cardiology,ICU,0,0,5
+577,57,cold,1,0,1,Low,General Medicine,General,0,0,2
+578,43,"severe headache, chest pain",2,1,11,High,Cardiology,ICU,0,0,5
+579,50,"vomiting, sore throat",2,0,4,Medium,Gastroenterology,General,0,0,4
+580,47,"stroke symptoms, palpitations, moderate breathing difficulty, abdominal pain",4,1,19,Critical,Cardiology,ICU,0,1,15
+581,36,"body pain, fatigue, mild fever",3,0,3,Low,General Medicine,General,0,0,2
+582,63,"cold, cough, palpitations",3,0,7,Medium,Cardiology,General,0,0,2
+583,51,"stroke symptoms, chest pain, seizures, moderate breathing difficulty",4,1,23,Critical,Cardiology,ICU,0,1,19
+584,64,cough,1,0,3,Low,General Medicine,General,0,0,1
+585,73,"palpitations, moderate breathing difficulty, fatigue",3,0,9,High,Cardiology,Emergency,0,1,9
+586,64,"unconscious, severe bleeding, stroke symptoms, vomiting",4,1,25,Critical,Neurology,ICU,1,0,19
+587,86,"dizziness, fatigue",2,0,6,Medium,General Medicine,General,0,0,2
+588,77,"unconscious, dizziness, sore throat, abdominal pain",4,1,19,Critical,Gastroenterology,ICU,1,0,19
+589,51,"cough, sore throat, seizures, severe bleeding",4,1,17,Critical,Neurology,ICU,0,0,19
+590,5,"mild headache, cough",2,0,2,Low,General Medicine,General,0,0,2
+591,8,dizziness,1,0,3,Low,General Medicine,General,0,0,1
+592,42,"chest pain, palpitations, body pain",3,1,12,High,Cardiology,ICU,0,0,5
+593,21,"seizures, high fever, abdominal pain",3,1,14,Critical,Neurology,ICU,0,0,17
+594,77,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,2
+595,6,"moderate breathing difficulty, stroke symptoms, abdominal pain",3,1,14,Critical,Pulmonology,ICU,0,1,13
+596,75,vomiting,1,0,5,Medium,Gastroenterology,General,0,0,4
+597,29,high fever,1,0,3,Low,General Medicine,General,0,0,2
+598,46,"shortness of breath, fatigue",2,1,9,High,Pulmonology,ICU,0,1,9
+599,84,"palpitations, shortness of breath",2,1,13,Critical,Cardiology,ICU,1,1,15
+600,74,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,4
+601,34,"abdominal pain, mild fever, stroke symptoms, seizures",4,1,19,Critical,Neurology,ICU,0,0,12
+602,82,mild fever,1,0,3,Low,General Medicine,General,0,0,1
+603,39,unconscious,1,1,8,High,General Medicine,ICU,0,0,9
+604,86,palpitations,1,0,5,Medium,Cardiology,General,0,0,5
+605,34,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10
+606,63,"mild fever, body pain, cold",3,0,5,Medium,General Medicine,General,0,0,4
+607,34,"high fever, vomiting, seizures, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,0,1,13
+608,24,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,2
+609,39,"body pain, unconscious, severe bleeding, moderate breathing difficulty",4,1,19,Critical,Pulmonology,ICU,1,1,10
+610,73,"fatigue, abdominal pain, seizures",3,1,14,Critical,Neurology,ICU,0,0,15
+611,2,"fatigue, high fever, cough",3,0,5,Medium,General Medicine,General,0,0,4
+612,23,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+613,11,"high fever, cold, mild fever",3,0,5,Medium,General Medicine,General,0,0,2
+614,75,"mild fever, dizziness, high fever",3,0,9,High,General Medicine,Emergency,0,0,9
+615,41,"vomiting, abdominal pain, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,10
+616,68,"high fever, severe headache",2,0,8,High,Neurology,Emergency,0,0,9
+617,70,"mild fever, chest pain",2,1,11,High,Cardiology,ICU,0,0,8
+618,71,body pain,1,0,3,Low,General Medicine,General,0,0,1
+619,22,"seizures, cough",2,1,9,High,Neurology,ICU,0,0,9
+620,56,"mild headache, moderate breathing difficulty, unconscious, high fever",4,1,17,Critical,Pulmonology,ICU,1,1,11
+621,4,severe headache,1,0,3,Low,Neurology,General,0,0,1
+622,14,"dizziness, abdominal pain, mild fever",3,0,7,Medium,Gastroenterology,General,0,0,5
+623,25,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,10
+624,29,severe headache,1,0,3,Low,Neurology,General,0,0,2
+625,28,"unconscious, mild fever, shortness of breath, severe bleeding",4,1,21,Critical,Pulmonology,ICU,1,1,14
+626,20,"severe bleeding, chest pain, abdominal pain",3,1,16,Critical,Cardiology,ICU,0,0,13
+627,42,"abdominal pain, cough, mild headache, severe headache",4,0,10,High,Neurology,Emergency,0,0,6
+628,77,"stroke symptoms, severe bleeding, seizures, vomiting",4,1,25,Critical,Neurology,ICU,0,0,19
+629,51,unconscious,1,1,8,High,General Medicine,ICU,0,0,10
+630,42,"palpitations, body pain, shortness of breath, cough",4,1,15,Critical,Cardiology,ICU,1,1,18
+631,58,"moderate breathing difficulty, high fever, mild headache, body pain",4,0,10,High,Pulmonology,Emergency,0,1,8
+632,66,body pain,1,0,3,Low,General Medicine,General,0,0,2
+633,16,high fever,1,0,3,Low,General Medicine,General,0,0,2
+634,69,"palpitations, severe headache, unconscious, vomiting",4,1,21,Critical,Cardiology,ICU,1,0,10
+635,8,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,10
+636,90,"sore throat, mild fever, fatigue",3,0,5,Medium,General Medicine,General,0,0,2
+637,6,cough,1,0,1,Low,General Medicine,General,0,0,2
+638,72,"seizures, mild headache, severe headache, abdominal pain",4,1,19,Critical,Neurology,ICU,0,0,11
+639,48,"fatigue, sore throat",2,0,2,Low,General Medicine,General,0,0,2
+640,42,"cold, severe headache, chest pain, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,13
+641,49,"shortness of breath, body pain, fatigue, cold",4,1,13,Critical,Pulmonology,ICU,1,1,12
+642,20,"mild fever, sore throat, high fever, body pain",4,0,8,High,General Medicine,Emergency,0,0,9
+643,16,"moderate breathing difficulty, seizures, fatigue",3,1,12,High,Pulmonology,ICU,0,1,10
+644,71,"sore throat, body pain, vomiting",3,0,7,Medium,Gastroenterology,General,0,0,4
+645,34,"dizziness, cough, unconscious",3,1,12,High,General Medicine,ICU,1,0,5
+646,51,"fatigue, moderate breathing difficulty",2,0,4,Medium,Pulmonology,General,0,1,4
+647,3,"unconscious, mild headache, palpitations, high fever",4,1,17,Critical,Cardiology,ICU,1,0,19
+648,4,"dizziness, shortness of breath, seizures",3,1,16,Critical,Pulmonology,ICU,1,1,11
+649,36,"cold, mild fever",2,0,2,Low,General Medicine,General,0,0,2
+650,20,"severe headache, vomiting, cold, seizures",4,1,17,Critical,Neurology,ICU,0,0,16
+651,83,"cold, palpitations, shortness of breath, stroke symptoms",4,1,21,Critical,Cardiology,ICU,1,1,12
+652,33,"palpitations, stroke symptoms, high fever",3,1,14,Critical,Cardiology,ICU,0,0,13
+653,39,"moderate breathing difficulty, high fever, mild fever",3,0,7,Medium,Pulmonology,General,0,1,2
+654,62,"fatigue, unconscious, cold, severe bleeding",4,1,19,Critical,General Medicine,ICU,1,0,15
+655,36,"cough, shortness of breath, dizziness, cold",4,1,15,Critical,Pulmonology,ICU,1,1,16
+656,9,"cough, seizures, mild fever",3,1,10,High,Neurology,ICU,0,0,10
+657,21,"vomiting, shortness of breath",2,1,11,High,Pulmonology,ICU,0,1,6
+658,2,"severe bleeding, seizures, moderate breathing difficulty, shortness of breath",4,1,23,Critical,Pulmonology,ICU,1,1,17
+659,53,"abdominal pain, severe headache",2,0,6,Medium,Neurology,General,0,0,2
+660,42,"moderate breathing difficulty, dizziness, fatigue",3,0,7,Medium,Pulmonology,General,0,1,4
+661,56,unconscious,1,1,8,High,General Medicine,ICU,0,0,10
+662,7,"abdominal pain, shortness of breath, high fever",3,1,14,Critical,Pulmonology,ICU,1,1,15
+663,17,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+664,9,"chest pain, mild headache, shortness of breath, fatigue",4,1,17,Critical,Cardiology,ICU,1,1,16
+665,51,"cold, dizziness, chest pain",3,1,12,High,Cardiology,ICU,0,0,8
+666,28,body pain,1,0,1,Low,General Medicine,General,0,0,1
+667,37,"severe headache, chest pain, seizures, moderate breathing difficulty",4,1,21,Critical,Cardiology,ICU,0,1,17
+668,39,"vomiting, dizziness, severe headache, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,19
+669,48,"high fever, severe bleeding, vomiting, severe headache",4,1,19,Critical,Neurology,ICU,0,0,10
+670,28,"abdominal pain, shortness of breath, body pain, sore throat",4,1,15,Critical,Pulmonology,ICU,1,1,17
+671,23,"high fever, severe headache, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,14
+672,2,"palpitations, severe bleeding, shortness of breath, body pain",4,1,19,Critical,Cardiology,ICU,1,1,17
+673,30,"severe bleeding, sore throat, cold",3,1,10,High,General Medicine,ICU,0,0,5
+674,12,"chest pain, shortness of breath, abdominal pain",3,1,16,Critical,Cardiology,ICU,1,1,10
+675,66,"cough, severe headache, palpitations, abdominal pain",4,0,14,Critical,Cardiology,ICU,0,0,20
+676,81,"severe headache, body pain",2,0,6,Medium,Neurology,General,0,0,2
+677,49,"abdominal pain, severe headache",2,0,6,Medium,Neurology,General,0,0,2
+678,32,"severe bleeding, sore throat, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,14
+679,8,"severe bleeding, shortness of breath, vomiting, cold",4,1,19,Critical,Pulmonology,ICU,1,1,10
+680,15,cough,1,0,1,Low,General Medicine,General,0,0,2
+681,21,"mild headache, stroke symptoms, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,20
+682,7,"stroke symptoms, seizures, severe bleeding",3,1,18,Critical,Neurology,ICU,0,0,20
+683,51,chest pain,1,1,8,High,Cardiology,ICU,0,0,10
+684,80,"vomiting, moderate breathing difficulty, sore throat, palpitations",4,0,14,Critical,Cardiology,ICU,0,1,18
+685,27,"abdominal pain, chest pain, severe headache, fatigue",4,1,17,Critical,Cardiology,ICU,0,0,11
+686,18,"cold, fatigue",2,0,2,Low,General Medicine,General,0,0,1
+687,5,"shortness of breath, mild headache",2,1,9,High,Pulmonology,ICU,0,1,6
+688,22,"shortness of breath, cold, stroke symptoms, high fever",4,1,19,Critical,Pulmonology,ICU,1,1,12
+689,56,"mild fever, mild headache, dizziness",3,0,5,Medium,General Medicine,General,0,0,5
+690,9,"cold, severe headache, stroke symptoms, body pain",4,1,15,Critical,Neurology,ICU,0,0,14
+691,78,unconscious,1,1,10,High,General Medicine,ICU,0,0,7
+692,49,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,9
+693,30,palpitations,1,0,3,Low,Cardiology,General,0,0,2
+694,48,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+695,54,"high fever, moderate breathing difficulty, sore throat, dizziness",4,0,12,High,Pulmonology,Emergency,0,1,7
+696,12,"stroke symptoms, vomiting, high fever, chest pain",4,1,21,Critical,Cardiology,ICU,0,0,12
+697,54,"vomiting, shortness of breath, unconscious",3,1,16,Critical,Pulmonology,ICU,1,1,13
+698,62,"severe bleeding, high fever, cold",3,1,14,Critical,General Medicine,ICU,0,0,16
+699,76,"abdominal pain, severe headache",2,0,8,High,Neurology,Emergency,0,0,8
+700,51,cold,1,0,1,Low,General Medicine,General,0,0,1
+701,60,mild headache,1,0,1,Low,General Medicine,General,0,0,1
+702,57,"stroke symptoms, shortness of breath, dizziness, mild headache",4,1,19,Critical,Pulmonology,ICU,1,1,18
+703,33,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+704,68,"cough, shortness of breath, seizures",3,1,16,Critical,Pulmonology,ICU,1,1,12
+705,77,"stroke symptoms, dizziness",2,1,13,Critical,Neurology,ICU,0,0,12
+706,9,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,5
+707,61,"unconscious, body pain, mild fever, cough",4,1,15,Critical,General Medicine,ICU,1,0,12
+708,78,fatigue,1,0,3,Low,General Medicine,General,0,0,1
+709,72,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,6
+710,14,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,9
+711,76,"seizures, severe bleeding, stroke symptoms, cough",4,1,23,Critical,Neurology,ICU,0,0,18
+712,69,"severe bleeding, mild headache, severe headache",3,1,14,Critical,Neurology,ICU,0,0,10
+713,43,"palpitations, chest pain, moderate breathing difficulty, unconscious",4,1,21,Critical,Cardiology,ICU,1,1,15
+714,62,"dizziness, fatigue, cold, moderate breathing difficulty",4,0,12,High,Pulmonology,Emergency,0,1,5
+715,83,"moderate breathing difficulty, fatigue",2,0,6,Medium,Pulmonology,General,0,1,4
+716,73,"vomiting, mild fever, fatigue, dizziness",4,0,12,High,Gastroenterology,Emergency,0,0,5
+717,78,"moderate breathing difficulty, unconscious, sore throat, stroke symptoms",4,1,21,Critical,Pulmonology,ICU,1,1,20
+718,58,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+719,69,"cold, stroke symptoms, body pain, seizures",4,1,19,Critical,Neurology,ICU,0,0,18
+720,15,"palpitations, severe bleeding",2,1,11,High,Cardiology,ICU,0,0,7
+721,33,"shortness of breath, body pain",2,1,9,High,Pulmonology,ICU,0,1,7
+722,29,"cold, dizziness, sore throat",3,0,5,Medium,General Medicine,General,0,0,4
+723,4,"seizures, severe bleeding, chest pain, high fever",4,1,23,Critical,Cardiology,ICU,0,0,12
+724,79,"sore throat, vomiting",2,0,6,Medium,Gastroenterology,General,0,0,3
+725,47,"seizures, unconscious",2,1,13,Critical,Neurology,ICU,1,0,13
+726,16,"severe bleeding, vomiting, body pain",3,1,12,High,Gastroenterology,ICU,0,0,7
+727,36,vomiting,1,0,3,Low,Gastroenterology,General,0,0,2
+728,82,"severe bleeding, dizziness, stroke symptoms, fatigue",4,1,21,Critical,Neurology,ICU,0,0,13
+729,35,sore throat,1,0,1,Low,General Medicine,General,0,0,1
+730,30,"mild headache, vomiting, palpitations, abdominal pain",4,0,12,High,Cardiology,Emergency,0,0,6
+731,82,dizziness,1,0,5,Medium,General Medicine,General,0,0,4
+732,34,"dizziness, vomiting, seizures, stroke symptoms",4,1,21,Critical,Neurology,ICU,0,0,11
+733,79,"moderate breathing difficulty, fatigue",2,0,6,Medium,Pulmonology,General,0,1,4
+734,30,"moderate breathing difficulty, sore throat, seizures",3,1,12,High,Pulmonology,ICU,0,1,9
+735,39,chest pain,1,1,8,High,Cardiology,ICU,0,0,5
+736,60,"vomiting, unconscious, mild fever",3,1,12,High,Gastroenterology,ICU,1,0,7
+737,74,"abdominal pain, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,12
+738,36,"palpitations, chest pain, cold, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,17
+739,75,"palpitations, stroke symptoms, severe bleeding, body pain",4,1,21,Critical,Cardiology,ICU,0,0,13
+740,17,"body pain, seizures, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,0,13
+741,20,stroke symptoms,1,1,8,High,Neurology,ICU,0,0,8
+742,7,"fatigue, stroke symptoms, palpitations",3,1,12,High,Cardiology,ICU,0,0,9
+743,9,"vomiting, mild fever",2,0,4,Medium,Gastroenterology,General,0,0,3
+744,28,"palpitations, fatigue, chest pain",3,1,12,High,Cardiology,ICU,0,0,7
+745,23,"stroke symptoms, moderate breathing difficulty, dizziness",3,1,14,Critical,Pulmonology,ICU,0,1,16
+746,48,"seizures, cold, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,13
+747,85,"cold, moderate breathing difficulty, high fever, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,13
+748,57,"body pain, high fever, palpitations",3,0,7,Medium,Cardiology,General,0,0,2
+749,49,"palpitations, shortness of breath, cold",3,1,12,High,Cardiology,ICU,1,1,5
+750,88,"vomiting, palpitations, sore throat, unconscious",4,1,19,Critical,Cardiology,ICU,1,0,14
+751,48,"abdominal pain, dizziness, moderate breathing difficulty, chest pain",4,1,19,Critical,Cardiology,ICU,0,1,19
+752,54,"dizziness, body pain, palpitations",3,0,7,Medium,Cardiology,General,0,0,2
+753,15,high fever,1,0,3,Low,General Medicine,General,0,0,2
+754,30,"unconscious, cough, dizziness, mild fever",4,1,15,Critical,General Medicine,ICU,1,0,19
+755,9,"mild fever, sore throat, dizziness",3,0,5,Medium,General Medicine,General,0,0,3
+756,38,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+757,90,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,5
+758,33,"mild headache, unconscious, abdominal pain, cold",4,1,15,Critical,Gastroenterology,ICU,1,0,13
+759,55,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,6
+760,61,"dizziness, body pain",2,0,6,Medium,General Medicine,General,0,0,5
+761,41,"fatigue, vomiting, high fever",3,0,7,Medium,Gastroenterology,General,0,0,4
+762,55,"shortness of breath, high fever",2,1,11,High,Pulmonology,ICU,0,1,6
+763,27,"moderate breathing difficulty, sore throat",2,0,4,Medium,Pulmonology,General,0,1,3
+764,33,cold,1,0,1,Low,General Medicine,General,0,0,2
+765,16,"cough, body pain, unconscious, stroke symptoms",4,1,17,Critical,Neurology,ICU,1,0,13
+766,84,"unconscious, palpitations, chest pain",3,1,18,Critical,Cardiology,ICU,1,0,12
+767,79,"severe headache, body pain",2,0,6,Medium,Neurology,General,0,0,2
+768,29,"moderate breathing difficulty, palpitations, shortness of breath",3,1,14,Critical,Cardiology,ICU,1,1,11
+769,90,palpitations,1,0,5,Medium,Cardiology,General,0,0,2
+770,64,"seizures, dizziness, chest pain",3,1,18,Critical,Cardiology,ICU,0,0,12
+771,2,"severe headache, cold, seizures, sore throat",4,1,15,Critical,Neurology,ICU,0,0,12
+772,63,"dizziness, unconscious, sore throat",3,1,14,Critical,General Medicine,ICU,1,0,15
+773,3,"severe headache, high fever, chest pain",3,1,14,Critical,Cardiology,ICU,0,0,17
+774,12,"cough, chest pain",2,1,9,High,Cardiology,ICU,0,0,7
+775,75,"cough, mild headache, seizures, mild fever",4,1,15,Critical,Neurology,ICU,0,0,18
+776,5,seizures,1,1,8,High,Neurology,ICU,0,0,9
+777,78,"stroke symptoms, cough, moderate breathing difficulty",3,1,14,Critical,Pulmonology,ICU,0,1,17
+778,90,"severe bleeding, body pain",2,1,11,High,General Medicine,ICU,0,0,6
+779,79,fatigue,1,0,3,Low,General Medicine,General,0,0,2
+780,1,"abdominal pain, high fever, severe headache",3,0,9,High,Neurology,Emergency,0,0,5
+781,33,"palpitations, moderate breathing difficulty",2,0,6,Medium,Cardiology,General,0,1,2
+782,1,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1
+783,79,cold,1,0,3,Low,General Medicine,General,0,0,2
+784,78,"abdominal pain, moderate breathing difficulty, severe headache",3,0,11,High,Pulmonology,Emergency,0,1,6
+785,55,"stroke symptoms, shortness of breath",2,1,13,Critical,Pulmonology,ICU,1,1,10
+786,75,"unconscious, mild fever, severe headache, body pain",4,1,17,Critical,Neurology,ICU,1,0,11
+787,43,mild fever,1,0,1,Low,General Medicine,General,0,0,2
+788,20,"dizziness, body pain, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5
+789,30,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1
+790,29,"cold, moderate breathing difficulty, dizziness",3,0,7,Medium,Pulmonology,General,0,1,3
+791,53,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,1
+792,46,"chest pain, mild headache, mild fever, severe headache",4,1,15,Critical,Cardiology,ICU,0,0,10
+793,56,cough,1,0,1,Low,General Medicine,General,0,0,1
+794,24,cold,1,0,1,Low,General Medicine,General,0,0,1
+795,70,"palpitations, stroke symptoms, moderate breathing difficulty",3,1,16,Critical,Cardiology,ICU,0,1,11
+796,50,high fever,1,0,3,Low,General Medicine,General,0,0,2
+797,32,"high fever, unconscious",2,1,11,High,General Medicine,ICU,0,0,9
+798,78,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,4
+799,87,"severe bleeding, unconscious, high fever",3,1,18,Critical,General Medicine,ICU,1,0,14
+800,11,"high fever, stroke symptoms",2,1,11,High,Neurology,ICU,0,0,7
+801,37,"body pain, dizziness, severe bleeding, mild fever",4,1,15,Critical,General Medicine,ICU,0,0,12
+802,25,cold,1,0,1,Low,General Medicine,General,0,0,2
+803,55,"body pain, shortness of breath, fatigue",3,1,10,High,Pulmonology,ICU,0,1,5
+804,37,"vomiting, moderate breathing difficulty",2,0,6,Medium,Pulmonology,General,0,1,2
+805,55,"mild headache, severe headache, abdominal pain, cold",4,0,10,High,Neurology,Emergency,0,0,6
+806,35,cough,1,0,1,Low,General Medicine,General,0,0,1
+807,40,"severe headache, body pain, palpitations",3,0,7,Medium,Cardiology,General,0,0,2
+808,82,"mild fever, vomiting, unconscious, shortness of breath",4,1,21,Critical,Pulmonology,ICU,1,1,13
+809,17,"fatigue, abdominal pain, dizziness",3,0,7,Medium,Gastroenterology,General,0,0,2
+810,15,"sore throat, mild fever",2,0,2,Low,General Medicine,General,0,0,2
+811,2,"chest pain, vomiting, body pain, cold",4,1,15,Critical,Cardiology,ICU,0,0,18
+812,74,"unconscious, high fever, shortness of breath",3,1,18,Critical,Pulmonology,ICU,1,1,12
+813,32,"body pain, vomiting",2,0,4,Medium,Gastroenterology,General,0,0,2
+814,29,"high fever, cough, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,4
+815,6,"vomiting, stroke symptoms, mild headache, severe headache",4,1,17,Critical,Neurology,ICU,0,0,13
+816,60,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,10
+817,39,high fever,1,0,3,Low,General Medicine,General,0,0,2
+818,73,"cold, stroke symptoms, fatigue",3,1,12,High,Neurology,ICU,0,0,7
+819,51,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+820,62,body pain,1,0,3,Low,General Medicine,General,0,0,1
+821,11,"vomiting, mild headache",2,0,4,Medium,Gastroenterology,General,0,0,5
+822,69,"unconscious, abdominal pain, dizziness",3,1,16,Critical,Gastroenterology,ICU,1,0,13
+823,26,"cough, moderate breathing difficulty, seizures, body pain",4,1,15,Critical,Pulmonology,ICU,0,1,13
+824,76,"chest pain, severe headache",2,1,13,Critical,Cardiology,ICU,0,0,16
+825,57,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,6
+826,83,palpitations,1,0,5,Medium,Cardiology,General,0,0,4
+827,39,"severe headache, high fever, sore throat, mild fever",4,0,10,High,Neurology,Emergency,0,0,6
+828,16,seizures,1,1,8,High,Neurology,ICU,0,0,9
+829,84,unconscious,1,1,10,High,General Medicine,ICU,0,0,5
+830,9,"severe headache, body pain, mild headache, seizures",4,1,15,Critical,Neurology,ICU,0,0,19
+831,77,dizziness,1,0,5,Medium,General Medicine,General,0,0,5
+832,52,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+833,51,"mild headache, seizures",2,1,9,High,Neurology,ICU,0,0,10
+834,26,"cough, shortness of breath",2,1,9,High,Pulmonology,ICU,0,1,10
+835,53,"palpitations, severe headache",2,0,6,Medium,Cardiology,General,0,0,4
+836,67,"vomiting, cough, mild headache, severe bleeding",4,1,17,Critical,Gastroenterology,ICU,0,0,12
+837,83,"mild fever, sore throat",2,0,4,Medium,General Medicine,General,0,0,5
+838,83,"dizziness, mild fever, abdominal pain",3,0,9,High,Gastroenterology,Emergency,0,0,8
+839,89,"high fever, mild headache, shortness of breath, sore throat",4,1,17,Critical,Pulmonology,ICU,1,1,14
+840,36,unconscious,1,1,8,High,General Medicine,ICU,0,0,7
+841,32,"severe bleeding, mild headache, body pain, palpitations",4,1,15,Critical,Cardiology,ICU,0,0,13
+842,59,"sore throat, shortness of breath, stroke symptoms",3,1,14,Critical,Pulmonology,ICU,1,1,11
+843,43,high fever,1,0,3,Low,General Medicine,General,0,0,1
+844,5,"abdominal pain, mild fever, fatigue, body pain",4,0,8,High,Gastroenterology,Emergency,0,0,5
+845,70,"sore throat, abdominal pain, high fever",3,0,9,High,Gastroenterology,Emergency,0,0,5
+846,57,"chest pain, stroke symptoms",2,1,13,Critical,Cardiology,ICU,0,0,20
+847,88,"chest pain, severe bleeding, fatigue, shortness of breath",4,1,23,Critical,Cardiology,ICU,1,1,11
+848,13,"high fever, severe headache, dizziness",3,0,9,High,Neurology,Emergency,0,0,8
+849,79,"abdominal pain, body pain, severe bleeding, mild fever",4,1,17,Critical,Gastroenterology,ICU,0,0,12
+850,12,"fatigue, high fever, dizziness, cold",4,0,10,High,General Medicine,Emergency,0,0,7
+851,89,"cold, abdominal pain",2,0,6,Medium,Gastroenterology,General,0,0,3
+852,14,body pain,1,0,1,Low,General Medicine,General,0,0,2
+853,15,"dizziness, palpitations, severe bleeding, sore throat",4,1,17,Critical,Cardiology,ICU,0,0,19
+854,46,"mild fever, mild headache",2,0,2,Low,General Medicine,General,0,0,2
+855,41,cough,1,0,1,Low,General Medicine,General,0,0,1
+856,5,"unconscious, high fever",2,1,11,High,General Medicine,ICU,0,0,6
+857,12,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+858,27,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,7
+859,61,chest pain,1,1,10,High,Cardiology,ICU,0,0,9
+860,15,"vomiting, seizures",2,1,11,High,Neurology,ICU,0,0,7
+861,69,"vomiting, chest pain",2,1,13,Critical,Cardiology,ICU,0,0,17
+862,69,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,5
+863,83,abdominal pain,1,0,5,Medium,Gastroenterology,General,0,0,2
+864,54,"stroke symptoms, high fever",2,1,11,High,Neurology,ICU,0,0,7
+865,64,"cold, cough",2,0,4,Medium,General Medicine,General,0,0,5
+866,39,"seizures, severe headache, cold, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,0,1,15
+867,16,"abdominal pain, fatigue, cough, mild headache",4,0,8,High,Gastroenterology,Emergency,0,0,5
+868,10,"dizziness, moderate breathing difficulty, body pain",3,0,7,Medium,Pulmonology,General,0,1,3
+869,41,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,6
+870,7,cough,1,0,1,Low,General Medicine,General,0,0,1
+871,82,"severe headache, mild headache",2,0,6,Medium,Neurology,General,0,0,3
+872,61,shortness of breath,1,1,10,High,Pulmonology,ICU,0,1,9
+873,55,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,5
+874,54,"stroke symptoms, cold, abdominal pain",3,1,12,High,Neurology,ICU,0,0,6
+875,11,"vomiting, mild headache, unconscious, sore throat",4,1,15,Critical,Gastroenterology,ICU,1,0,18
+876,43,"severe headache, mild headache",2,0,4,Medium,Neurology,General,0,0,5
+877,51,"dizziness, cold",2,0,4,Medium,General Medicine,General,0,0,2
+878,11,"mild headache, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,10
+879,3,"fatigue, mild headache, abdominal pain",3,0,5,Medium,Gastroenterology,General,0,0,3
+880,5,"vomiting, cold, abdominal pain",3,0,7,Medium,Gastroenterology,General,0,0,3
+881,46,"mild fever, shortness of breath, seizures",3,1,14,Critical,Pulmonology,ICU,1,1,12
+882,10,"fatigue, vomiting, palpitations",3,0,7,Medium,Cardiology,General,0,0,2
+883,2,mild headache,1,0,1,Low,General Medicine,General,0,0,2
+884,87,cold,1,0,3,Low,General Medicine,General,0,0,2
+885,76,"shortness of breath, moderate breathing difficulty",2,1,13,Critical,Pulmonology,ICU,1,1,11
+886,58,"sore throat, high fever, severe headache",3,0,7,Medium,Neurology,General,0,0,5
+887,34,"dizziness, seizures, moderate breathing difficulty, palpitations",4,1,19,Critical,Cardiology,ICU,0,1,20
+888,41,"mild headache, unconscious, cough",3,1,10,High,General Medicine,ICU,0,0,10
+889,85,"chest pain, high fever",2,1,13,Critical,Cardiology,ICU,0,0,11
+890,89,"seizures, severe bleeding, shortness of breath, cough",4,1,23,Critical,Pulmonology,ICU,1,1,15
+891,22,"unconscious, moderate breathing difficulty, fatigue",3,1,12,High,Pulmonology,ICU,1,1,6
+892,82,"seizures, moderate breathing difficulty, chest pain",3,1,18,Critical,Cardiology,ICU,0,1,10
+893,84,"mild headache, seizures, palpitations, abdominal pain",4,1,19,Critical,Cardiology,ICU,0,0,10
+894,9,"mild headache, cough",2,0,2,Low,General Medicine,General,0,0,1
+895,40,fatigue,1,0,1,Low,General Medicine,General,0,0,1
+896,27,"mild fever, seizures, cough",3,1,10,High,Neurology,ICU,0,0,5
+897,61,"cold, stroke symptoms, chest pain, fatigue",4,1,19,Critical,Cardiology,ICU,0,0,11
+898,31,"fatigue, unconscious",2,1,9,High,General Medicine,ICU,0,0,8
+899,76,"dizziness, severe bleeding",2,1,13,Critical,General Medicine,ICU,0,0,20
+900,37,unconscious,1,1,8,High,General Medicine,ICU,0,0,7
+901,57,"palpitations, stroke symptoms",2,1,11,High,Cardiology,ICU,0,0,8
+902,39,"mild fever, sore throat, palpitations, cold",4,0,8,High,Cardiology,Emergency,0,0,6
+903,50,"sore throat, mild headache, cold",3,0,3,Low,General Medicine,General,0,0,1
+904,90,"severe headache, cold",2,0,6,Medium,Neurology,General,0,0,3
+905,30,"shortness of breath, unconscious",2,1,13,Critical,Pulmonology,ICU,1,1,13
+906,2,"vomiting, dizziness",2,0,6,Medium,Gastroenterology,General,0,0,2
+907,41,"dizziness, mild fever",2,0,4,Medium,General Medicine,General,0,0,3
+908,83,"cold, chest pain, abdominal pain, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,10
+909,77,stroke symptoms,1,1,10,High,Neurology,ICU,0,0,6
+910,70,"mild headache, high fever, abdominal pain",3,0,9,High,Gastroenterology,Emergency,0,0,7
+911,22,"severe headache, chest pain, vomiting, moderate breathing difficulty",4,1,19,Critical,Cardiology,ICU,0,1,15
+912,20,"mild headache, mild fever",2,0,2,Low,General Medicine,General,0,0,2
+913,82,"dizziness, cough, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18
+914,76,"stroke symptoms, cold",2,1,11,High,Neurology,ICU,0,0,8
+915,81,"severe headache, body pain, stroke symptoms",3,1,14,Critical,Neurology,ICU,0,0,18
+916,28,"severe bleeding, dizziness, shortness of breath",3,1,16,Critical,Pulmonology,ICU,1,1,11
+917,41,"body pain, mild headache, unconscious, stroke symptoms",4,1,17,Critical,Neurology,ICU,1,0,19
+918,75,"abdominal pain, cold, palpitations",3,0,9,High,Cardiology,Emergency,0,0,5
+919,10,"mild fever, cold, severe headache",3,0,5,Medium,Neurology,General,0,0,5
+920,29,chest pain,1,1,8,High,Cardiology,ICU,0,0,10
+921,31,"severe headache, high fever, chest pain, stroke symptoms",4,1,21,Critical,Cardiology,ICU,0,0,11
+922,24,"high fever, abdominal pain, severe bleeding",3,1,14,Critical,Gastroenterology,ICU,0,0,11
+923,66,moderate breathing difficulty,1,0,5,Medium,Pulmonology,General,0,1,2
+924,18,"sore throat, mild headache",2,0,2,Low,General Medicine,General,0,0,2
+925,29,"mild fever, severe bleeding, severe headache, moderate breathing difficulty",4,1,17,Critical,Pulmonology,ICU,0,1,12
+926,61,"severe headache, palpitations",2,0,8,High,Cardiology,Emergency,0,0,9
+927,42,"severe headache, fatigue, sore throat, high fever",4,0,10,High,Neurology,Emergency,0,0,7
+928,27,"stroke symptoms, vomiting, sore throat",3,1,12,High,Neurology,ICU,0,0,7
+929,23,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1
+930,53,"mild headache, cold",2,0,2,Low,General Medicine,General,0,0,2
+931,77,chest pain,1,1,10,High,Cardiology,ICU,0,0,6
+932,39,"chest pain, stroke symptoms, fatigue, high fever",4,1,19,Critical,Cardiology,ICU,0,0,13
+933,1,"fatigue, severe bleeding, moderate breathing difficulty",3,1,12,High,Pulmonology,ICU,0,1,10
+934,68,"unconscious, stroke symptoms, sore throat",3,1,16,Critical,Neurology,ICU,1,0,17
+935,51,"severe bleeding, mild headache, palpitations, vomiting",4,1,17,Critical,Cardiology,ICU,0,0,18
+936,38,"high fever, shortness of breath, mild headache, fatigue",4,1,15,Critical,Pulmonology,ICU,1,1,20
+937,31,"shortness of breath, cough, moderate breathing difficulty, vomiting",4,1,17,Critical,Pulmonology,ICU,1,1,10
+938,71,"severe bleeding, vomiting, severe headache, mild headache",4,1,19,Critical,Neurology,ICU,0,0,11
+939,73,"fatigue, body pain",2,0,4,Medium,General Medicine,General,0,0,3
+940,64,seizures,1,1,10,High,Neurology,ICU,0,0,7
+941,40,"vomiting, cough",2,0,4,Medium,Gastroenterology,General,0,0,3
+942,64,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9
+943,1,"stroke symptoms, severe headache, sore throat, mild headache",4,1,15,Critical,Neurology,ICU,0,0,11
+944,51,"cough, chest pain",2,1,9,High,Cardiology,ICU,0,0,6
+945,37,"unconscious, body pain, stroke symptoms, cold",4,1,17,Critical,Neurology,ICU,1,0,18
+946,40,"sore throat, abdominal pain, cough",3,0,5,Medium,Gastroenterology,General,0,0,5
+947,30,"fatigue, severe bleeding",2,1,9,High,General Medicine,ICU,0,0,9
+948,37,"abdominal pain, severe bleeding",2,1,11,High,Gastroenterology,ICU,0,0,8
+949,76,cough,1,0,3,Low,General Medicine,General,0,0,2
+950,29,chest pain,1,1,8,High,Cardiology,ICU,0,0,9
+951,10,"severe bleeding, moderate breathing difficulty, dizziness, mild fever",4,1,17,Critical,Pulmonology,ICU,0,1,12
+952,12,"palpitations, high fever, mild fever",3,0,7,Medium,Cardiology,General,0,0,5
+953,60,abdominal pain,1,0,3,Low,Gastroenterology,General,0,0,1
+954,1,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,1
+955,14,"body pain, dizziness, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5
+956,1,shortness of breath,1,1,8,High,Pulmonology,ICU,0,1,10
+957,59,"dizziness, fatigue, mild headache",3,0,5,Medium,General Medicine,General,0,0,4
+958,42,"sore throat, abdominal pain, body pain, vomiting",4,0,10,High,Gastroenterology,Emergency,0,0,9
+959,57,"severe bleeding, high fever, unconscious, fatigue",4,1,19,Critical,General Medicine,ICU,1,0,11
+960,69,"vomiting, severe bleeding, cold, palpitations",4,1,19,Critical,Cardiology,ICU,0,0,18
+961,35,moderate breathing difficulty,1,0,3,Low,Pulmonology,General,0,1,2
+962,80,"sore throat, severe headache, vomiting",3,0,9,High,Neurology,Emergency,0,0,9
+963,49,severe bleeding,1,1,8,High,General Medicine,ICU,0,0,10
+964,68,"seizures, chest pain",2,1,15,Critical,Cardiology,ICU,0,0,10
+965,90,sore throat,1,0,3,Low,General Medicine,General,0,0,1
+966,80,"abdominal pain, mild headache, shortness of breath",3,1,14,Critical,Pulmonology,ICU,1,1,17
+967,8,"shortness of breath, sore throat",2,1,9,High,Pulmonology,ICU,0,1,5
+968,45,"shortness of breath, moderate breathing difficulty, dizziness",3,1,14,Critical,Pulmonology,ICU,1,1,14
+969,31,"abdominal pain, cough, palpitations",3,0,7,Medium,Cardiology,General,0,0,4
+970,13,"dizziness, chest pain",2,1,11,High,Cardiology,ICU,0,0,9
+971,34,"sore throat, mild fever",2,0,2,Low,General Medicine,General,0,0,1
+972,10,"abdominal pain, severe headache, cough, mild headache",4,0,10,High,Neurology,Emergency,0,0,5
+973,65,"vomiting, palpitations, shortness of breath",3,1,16,Critical,Cardiology,ICU,1,1,14
+974,38,"high fever, severe headache",2,0,6,Medium,Neurology,General,0,0,3
+975,33,"mild fever, moderate breathing difficulty, vomiting",3,0,7,Medium,Pulmonology,General,0,1,4
+976,45,"chest pain, severe bleeding",2,1,13,Critical,Cardiology,ICU,0,0,16
+977,16,"cold, unconscious",2,1,9,High,General Medicine,ICU,0,0,6
+978,50,"mild fever, moderate breathing difficulty, abdominal pain, unconscious",4,1,17,Critical,Pulmonology,ICU,1,1,15
+979,48,"body pain, palpitations",2,0,4,Medium,Cardiology,General,0,0,4
+980,69,severe bleeding,1,1,10,High,General Medicine,ICU,0,0,9
+981,43,"chest pain, unconscious, dizziness, high fever",4,1,21,Critical,Cardiology,ICU,1,0,11
+982,51,cough,1,0,1,Low,General Medicine,General,0,0,2
+983,87,"shortness of breath, palpitations",2,1,13,Critical,Cardiology,ICU,1,1,15
+984,46,vomiting,1,0,3,Low,Gastroenterology,General,0,0,1
+985,59,"moderate breathing difficulty, mild headache, shortness of breath",3,1,12,High,Pulmonology,ICU,1,1,5
+986,70,"moderate breathing difficulty, mild headache",2,0,6,Medium,Pulmonology,General,0,1,4
+987,2,"seizures, body pain, moderate breathing difficulty, cold",4,1,15,Critical,Pulmonology,ICU,0,1,10
+988,63,"abdominal pain, sore throat",2,0,6,Medium,Gastroenterology,General,0,0,5
+989,85,cold,1,0,3,Low,General Medicine,General,0,0,1
+990,36,"vomiting, cough",2,0,4,Medium,Gastroenterology,General,0,0,2
+991,10,"fatigue, mild fever",2,0,2,Low,General Medicine,General,0,0,1
+992,7,"severe headache, palpitations, seizures",3,1,14,Critical,Cardiology,ICU,0,0,20
+993,29,"cold, moderate breathing difficulty, mild fever",3,0,5,Medium,Pulmonology,General,0,1,2
+994,26,"unconscious, vomiting, cold, mild headache",4,1,15,Critical,Gastroenterology,ICU,1,0,17
+995,90,"body pain, mild headache, chest pain, moderate breathing difficulty",4,1,17,Critical,Cardiology,ICU,0,1,12
+996,70,palpitations,1,0,5,Medium,Cardiology,General,0,0,4
+997,7,"severe headache, body pain, chest pain, cold",4,1,15,Critical,Cardiology,ICU,0,0,19
+998,78,high fever,1,0,5,Medium,General Medicine,General,0,0,5
+999,30,cough,1,0,1,Low,General Medicine,General,0,0,1
+1000,42,"palpitations, body pain, cold",3,0,5,Medium,Cardiology,General,0,0,2

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Bengaluru Hospital Locations | MediConnect{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<main class="hospital-map-shell">
+    <header class="hospital-map-header">
+        <div>
+            <p class="eyebrow">Location reference</p>
+            <h1 id="hospital-map-heading">Bengaluru Hospital Locations</h1>
+            <p class="dashboard-subtitle">A directory of 11 hospital branches with published location and reference information.</p>
+        </div>
+        <a class="secondary-button" href="{{ url_for('home') }}">Back to Home</a>
+    </header>
+
+    <section class="hospital-map-card" aria-labelledby="hospital-map-heading">
+        <div class="hospital-map-notice" role="note">
+            <strong>Reference map only.</strong> Marker locations identify hospital branches and source status. This page does not show live beds, availability, queues, staffing, oxygen, ventilators, or allocation data.
+        </div>
+        <div class="hospital-map-legend" aria-label="Map legend">
+            <span><i class="map-legend-dot" aria-hidden="true"></i> Coordinate reviewed</span>
+            <span><i class="map-legend-dot pending" aria-hidden="true"></i> Review pending or unresolved</span>
+        </div>
+        <div id="real-hospital-map" class="real-hospital-map" role="application" aria-label="Map of Bengaluru hospital locations"></div>
+        <div id="map-hospital-list" class="map-hospital-list" aria-label="Hospital location list">
+            {% for hospital in hospitals %}
+            <article class="map-hospital-row">
+                <div class="map-row-main">
+                    <strong>{{ hospital.display_label }} &middot; {{ hospital.hospital_name }}</strong>
+                    <small>{{ hospital.branch_name }} &middot; {{ hospital.address }}</small>
+                    {% if hospital.total_beds_display %}
+                    <span class="map-row-capacity">Published capacity: {{ hospital.total_beds_display }}{% if hospital.total_beds_conflict %} <em>(source conflict)</em>{% endif %}</span>
+                    {% endif %}
+                </div>
+                <div class="map-hospital-actions">
+                    <span class="map-status {% if hospital.verification_status != 'CONFIRMED' %}pending{% endif %}">{{ hospital.verification_status|replace('_', ' ')|title }}</span>
+                    <a class="secondary-button map-directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ hospital.latitude }},{{ hospital.longitude }}">Directions</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script>
+    (() => {
+        const mapElement = document.getElementById("real-hospital-map");
+        const hospitals = {{ hospitals|tojson }};
+        if (!mapElement || typeof L === "undefined" || !hospitals.length) return;
+
+        const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+        }[character]));
+        const map = L.map(mapElement, { scrollWheelZoom: false });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+
+        const markerGroup = L.featureGroup();
+        const statusLabel = (status) => String(status || "").replace(/_/g, " ");
+        const factMarkup = (fact) => `
+            <div class="map-popup-fact">
+                <span>${escapeHtml(fact.label)}</span>
+                <strong>${escapeHtml(fact.value)}</strong>
+            </div>`;
+        hospitals.forEach((hospital) => {
+            const pending = hospital.verification_status !== "CONFIRMED";
+            const marker = L.marker([hospital.latitude, hospital.longitude], {
+                icon: L.divIcon({
+                    className: `real-map-marker ${pending ? "is-pending" : ""}`,
+                    html: "<span aria-hidden=\"true\"></span>",
+                    iconSize: [22, 22],
+                    iconAnchor: [11, 11]
+                }),
+                title: hospital.display_label + " · " + hospital.hospital_name
+            });
+            const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${hospital.latitude},${hospital.longitude}`)}`;
+            const totalStatus = hospital.field_evidence?.total_beds?.status || "NOT_PUBLISHED";
+            const totalConflict = hospital.total_beds_conflict
+                ? `<span class="map-popup-warning">Conflicting source claims; primary reference shown</span>` : "";
+            const facts = (hospital.capacity_facts || []).map(factMarkup).join("");
+            const sources = (hospital.source_links || []).map((source, index) =>
+                `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Source ${index + 1}</a>`
+            ).join(" · ");
+            const specialties = hospital.specialties_display
+                ? `<p><span class="map-popup-label">Published specialities</span>${escapeHtml(hospital.specialties_display)}${hospital.specialties_conflict ? ` <span class="map-popup-warning">Source descriptions differ</span>` : ""}</p>`
+                : "";
+            const emergency = hospital.emergency_display
+                ? `<p><span class="map-popup-label">Emergency service</span>${escapeHtml(hospital.emergency_display)}${hospital.emergency_conflict ? ` <span class="map-popup-warning">Source conflict</span>` : ""}</p>`
+                : "";
+            marker.bindPopup(`
+                <div class="map-popup-card">
+                    <strong class="map-popup-title">${escapeHtml(hospital.display_label)} · ${escapeHtml(hospital.hospital_name)}</strong>
+                    <span class="map-popup-branch">${escapeHtml(hospital.branch_name)}</span>
+                    <p class="map-popup-address">${escapeHtml(hospital.address)}</p>
+                    <span class="map-popup-status ${pending ? "pending" : ""}">${escapeHtml(statusLabel(hospital.verification_status))}</span>
+                    <div class="map-popup-section">
+                        <span class="map-popup-label">Published capacity</span>
+                        <strong>${escapeHtml(hospital.total_beds_display || "Not published")}</strong>
+                        ${totalConflict}
+                    </div>
+                    ${facts ? `<div class="map-popup-facts">${facts}</div>` : ""}
+                    ${specialties}${emergency}
+                    <details class="map-popup-details">
+                        <summary>Sources and limitations</summary>
+                        <p>${escapeHtml(hospital.notes || "No additional limitation recorded.")}</p>
+                        <p>${sources || "No source link recorded."}</p>
+                        <p>Capacity evidence: ${escapeHtml(statusLabel(totalStatus))}</p>
+                    </details>
+                    <a class="map-popup-directions" href="${directions}" target="_blank" rel="noopener noreferrer">Get directions</a>
+                </div>
+            `);
+            marker.addTo(markerGroup);
+        });
+        markerGroup.addTo(map);
+        map.fitBounds(markerGroup.getBounds().pad(0.08));
+    })();
+</script>
+{% endblock %}
+
+{% block site_footer %}
+<footer class="site-footer">
+    <span>MediConnect &mdash; Hospital location reference</span>
+    <span>Published location reference only</span>
+</footer>
+{% endblock %}
+
+{% block body_class %}hospital-map-page{% endblock %}

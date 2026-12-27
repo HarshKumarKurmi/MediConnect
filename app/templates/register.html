@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Registration | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="login-layout">
+    <section class="login-visual">
+        <p class="eyebrow">Patient access</p>
+        <h1>Create a secure account for your care journey.</h1>
+        <p>Your account lets you submit assessments and review your own allocation history.</p>
+    </section>
+
+    <section class="auth-card">
+        <p class="eyebrow">Get started</p>
+        <h2>Create Patient Account</h2>
+        <p class="auth-subtitle">Create your profile once, then use it for each care assessment.</p>
+
+        <form action="/register" method="post" class="auth-form">
+            {% if error %}<p class="auth-error" role="alert">{{ error }}</p>{% endif %}
+            <label for="name">Full Name</label>
+            <input id="name" type="text" name="name" value="{{ name or '' }}" autocomplete="name" maxlength="200" required>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" maxlength="500" autocomplete="street-address" required>{{ address or '' }}</textarea>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ email or '' }}" autocomplete="email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="new-password" required>
+
+            <label for="confirm-password">Confirm password</label>
+            <input id="confirm-password" type="password" name="confirm_password" autocomplete="new-password" required>
+
+            <button class="primary-button full-width" type="submit">Create Account</button>
+        </form>
+
+        <p class="register-link">Already registered? <a href="/login">Log in</a></p>
+    </section>
+</main>
+{% endblock %}

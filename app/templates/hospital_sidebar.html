@@ -1,0 +1,18 @@
+<aside class="dashboard-sidebar" aria-label="Hospital navigation">
+    <a class="dashboard-brand" href="{{ url_for('hospital_dashboard') }}">
+        <span class="logo-mark" aria-hidden="true">+</span><span>MediConnect</span>
+    </a>
+    <div class="hospital-identity">
+        <span class="identity-avatar" aria-hidden="true">{{ hospital.hospital_name[0] }}</span>
+        <div><strong>{{ hospital.hospital_name }}</strong><span class="online-indicator"><i aria-hidden="true"></i> Operational</span></div>
+    </div>
+    <nav class="dashboard-nav" aria-label="Hospital pages">
+        <a class="{% if active_page == 'overview' %}is-active{% endif %}" href="{{ url_for('hospital_dashboard') }}"><span aria-hidden="true">O</span> Overview</a>
+        <a class="{% if active_page == 'patients' %}is-active{% endif %}" href="{{ url_for('hospital_patients') }}"><span aria-hidden="true">P</span> Patients</a>
+        <a class="{% if active_page == 'resources' %}is-active{% endif %}" href="{{ url_for('hospital_resources') }}"><span aria-hidden="true">R</span> Resources</a>
+        <a class="{% if active_page == 'departments' %}is-active{% endif %}" href="{{ url_for('hospital_departments') }}"><span aria-hidden="true">D</span> Departments</a>
+        <a class="{% if active_page == 'analytics' %}is-active{% endif %}" href="{{ url_for('analytics') }}"><span aria-hidden="true">A</span> Analytics</a>
+        <a class="{% if active_page == 'history' %}is-active{% endif %}" href="{{ url_for('hospital_history') }}"><span aria-hidden="true">H</span> History</a>
+    </nav>
+    <a href="{{ url_for('hospital_logout') }}" class="sidebar-logout"><span aria-hidden="true">L</span> Logout</a>
+</aside>

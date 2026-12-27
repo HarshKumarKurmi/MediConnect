@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Allocation Result | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="result-shell">
+    <section class="result-card">
+        {% if pending_review %}
+        <div class="pending-review-panel" role="status">
+            <p class="eyebrow">Submission recorded</p>
+            <h1>Clinical review required</h1>
+            {% if patient_account and patient_account.full_name %}
+            <p class="patient-context">Assessment submission for <strong>{{ patient_account.full_name }}</strong></p>
+            {% endif %}
+            <p>Your selected symptoms were recorded securely for an appropriately qualified clinical review.</p>
+            <p><strong>Automated clinical assessment and hospital allocation were not performed.</strong></p>
+            <div class="result-section">
+                <h2>Recorded presentations</h2>
+                <div class="tag-row">
+                    {% for symptom in symptoms %}<span class="tag">{{ symptom }}</span>{% endfor %}
+                </div>
+            </div>
+            <p class="muted-note">Review status: {{ pending_review_status }}{% if review_submission_id %} · Reference: {{ review_submission_id }}{% endif %}</p>
+            <div class="result-actions">
+                <a class="primary-button result-action" href="/input">Submit another intake</a>
+                <a class="secondary-button result-action" href="/patient/history">My History</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="result-header">
+            <div>
+                <p class="eyebrow">Allocation Result</p>
+                <h1>{{ hospital }}</h1>
+                <p>Recommended facility based on symptoms, severity, care level, bed capacity, and required department.</p>
+                {% if patient_account and patient_account.full_name %}
+                <p class="patient-context">Assessment for <strong>{{ patient_account.full_name }}</strong></p>
+                {% endif %}
+            </div>
+            <span class="priority-badge priority-{{ priority|lower }}">{{ priority }}</span>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-item">
+                <span>Predicted LOS</span>
+                <strong>{{ los }} days</strong>
+            </div>
+            <div class="result-item">
+                <span>Department</span>
+                <strong>{{ department }}</strong>
+            </div>
+            <div class="result-item">
+                <span>Care Level</span>
+                <strong>{{ care_level }}</strong>
+            </div>
+            <div class="result-item">
+                <span>Severity Score</span>
+                <strong>{{ severity }}</strong>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h2>Patient Requirements</h2>
+            <div class="tag-row">
+                {% for symptom in symptoms %}
+                <span class="tag">{{ symptom }}</span>
+                {% endfor %}
+                <span class="tag">Ventilator: {{ "Yes" if ventilator else "No" }}</span>
+                <span class="tag">Oxygen: {{ "Yes" if oxygen else "No" }}</span>
+                {% if other_symptom %}<span class="tag">Patient note: {{ other_symptom }}</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="result-section optional-details-section">
+            <details class="optional-details">
+                <summary>Add more details about your symptoms (Optional)</summary>
+                <p class="muted-note">These optional details are for context only. They are not sent back through triage, do not change this hospital result, and do not rerun allocation.</p>
+                <div class="optional-details-grid">
+                    <label>Pain severity
+                        <select data-optional-detail>
+                            <option value="">Not provided</option>
+                            <option>1 — Mild</option><option>2 — Mild</option><option>3 — Mild</option>
+                            <option>4 — Moderate</option><option>5 — Moderate</option><option>6 — Moderate</option>
+                            <option>7 — Severe</option><option>8 — Severe</option><option>9 — Severe</option><option>10 — Severe</option>
+                        </select>
+                    </label>
+                    <label>Onset
+                        <select data-optional-detail><option>Not provided</option><option>Sudden</option><option>Gradual</option></select>
+                    </label>
+                    <label>Duration
+                        <input type="text" data-optional-detail maxlength="100" placeholder="e.g. 2 hours">
+                    </label>
+                </div>
+                <button type="button" class="secondary-button optional-details-save" id="save-optional-details">Save for this page only</button>
+                <span class="optional-details-status" id="optional-details-status" role="status" aria-live="polite"></span>
+            </details>
+        </div>
+
+        {% if hospital_details %}
+        <div class="result-section">
+            <h2>Hospital Information</h2>
+            <div class="capacity-grid">
+                <div><span>General Beds</span><strong>{{ hospital_details.available_general_beds }}</strong></div>
+                <div><span>ICU Beds</span><strong>{{ hospital_details.available_icu_beds }}</strong></div>
+                <div><span>Emergency Beds</span><strong>{{ hospital_details.available_emergency_beds }}</strong></div>
+                <div><span>Waiting Time</span><strong>{{ hospital_details.avg_waiting_time_minutes }} min</strong></div>
+            </div>
+            <div class="department-box">
+                <span>Departments Available</span>
+                <p>{{ hospital_details.departments_available }}</p>
+            </div>
+            {% if hospital_details.operational_data_is_simulated %}<p class="muted-note demo-data-notice" role="note">Operational resources and metrics shown here are simulated demonstration values, not live hospital inventory.</p>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="result-section distance-section">
+            <h2>Distance from your location</h2>
+            {% if distance_km is defined and distance_km is not none %}
+            <strong class="distance-value">{{ "%.2f"|format(distance_km) }} km</strong>
+            <p class="muted-note">Straight-line geographic distance. This is not road distance or travel time.</p>
+            {% elif location_provided %}
+            <p class="muted-note">Location provided, but distance is unavailable for this result.</p>
+            {% else %}
+            <p class="muted-note">Location not provided.</p>
+            {% endif %}
+        </div>
+
+        <div class="result-section navigation-section">
+            <h2>Navigation</h2>
+            {% if directions_url is defined and directions_url %}
+            {% if location_provided %}
+            <p class="muted-note">Open directions from your provided location to this hospital in Google Maps.</p>
+            {% else %}
+            <p class="muted-note">Open this hospital in Google Maps and enter an origin for directions.</p>
+            {% endif %}
+            <a class="primary-button navigation-link" href="{{ directions_url }}" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span><small>Opens Google Maps</small></a>
+            {% else %}
+            <p class="muted-note">Directions are unavailable because this hospital does not have valid map coordinates.</p>
+            {% endif %}
+        </div>
+
+        {% if reservation_success and allocation_explanation %}
+        <div class="result-section">
+            <details class="explanation-card">
+                <summary>Why this hospital?</summary>
+                <div class="explanation-content">
+                    <div class="explanation-block">
+                        <h3>Eligibility</h3>
+                        <div class="eligibility-list">
+                            {% for check in allocation_explanation.selected_eligibility_checks %}
+                            <span class="eligibility-check"><span aria-hidden="true">✓</span>{{ check.label }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="explanation-block">
+                        <h3>Ranking snapshot</h3>
+                        <div class="ranking-grid">
+                            <div><span>Hospital load</span><strong>{{ "%.1f"|format(allocation_explanation.selected_hospital_load * 100) }}%</strong></div>
+                            <div><span>Average waiting time</span><strong>{{ allocation_explanation.selected_avg_waiting_time_minutes }} min</strong></div>
+                            <div><span>Patient queue</span><strong>{{ allocation_explanation.selected_patient_queue_length }}</strong></div>
+                            <div><span>Allocation score</span><strong>{{ "%.4f"|format(allocation_explanation.selected_score) }}</strong></div>
+                        </div>
+                        <p class="formula-note">Lower score is better. The score uses hospital load × 0.5 + average waiting time × 0.3 + patient queue × 0.2.</p>
+                    </div>
+
+                    <p class="selection-note">{{ allocation_explanation.selection_reason or "Selected because it had the lowest allocation score among hospitals that satisfied the required department, bed, and equipment checks." }}</p>
+                    {% if allocation_explanation.operational_tolerance is defined and allocation_explanation.operational_tolerance is not none %}
+                    <p class="heuristic-note">Proximity was considered only within an operational tolerance of {{ "%.4f"|format(allocation_explanation.operational_tolerance) }} above the best score ({{ "%.4f"|format(allocation_explanation.best_operational_score) }}). {{ allocation_explanation.operational_tolerance_note or "This is a product/design heuristic, not a clinically validated rule." }}</p>
+                    {% endif %}
+                    {% if allocation_explanation.proximity_influenced_selection %}
+                    <p class="distance-selection-note">Proximity influenced the selection: this hospital was the closest eligible hospital within the acceptable operational score range.</p>
+                    {% elif allocation_explanation.patient_location_available %}
+                    <p class="distance-selection-note">Patient location was provided, but proximity did not displace the score winner.</p>
+                    {% else %}
+                    <p class="distance-selection-note">Patient location was unavailable, so distance was not considered.</p>
+                    {% endif %}
+
+                    {% if allocation_explanation.comparison|length > 1 %}
+                    <div class="explanation-block comparison-block">
+                        <h3>Eligible hospital comparison</h3>
+                        <div class="comparison-list">
+                            {% for candidate in allocation_explanation.comparison %}
+                            <div class="comparison-row {% if candidate.hospital_id == allocation_explanation.selected_hospital_id %}is-selected{% endif %}">
+                                <span>{{ candidate.hospital_name }}{% if candidate.hospital_id == allocation_explanation.selected_hospital_id %}<em>Selected</em>{% endif %}{% if candidate.operationally_acceptable is defined and candidate.operationally_acceptable %}<small>Within range</small>{% endif %}</span>
+                                <strong>{{ "%.4f"|format(candidate.score) }}{% if candidate.distance_km is defined and candidate.distance_km is not none %}<small>{{ "%.2f"|format(candidate.distance_km) }} km</small>{% endif %}</strong>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </details>
+        </div>
+        {% elif not reservation_success and hospital != "No Hospital Available (no beds/equipment match)" %}
+        <div class="result-section allocation-warning" role="alert">The hospital was evaluated, but its resources could not be reserved. No allocation was completed.</div>
+        {% endif %}
+
+        <div class="result-actions">
+            <a class="primary-button result-action" href="/input">Run Another Allocation</a>
+            <a class="secondary-button result-action" href="/patient/history">My History</a>
+        </div>
+        {% endif %}
+    </section>
+</main>
+<script>
+    (() => {
+        const save = document.getElementById("save-optional-details");
+        const status = document.getElementById("optional-details-status");
+        if (save && status) save.addEventListener("click", () => {
+            status.textContent = "Optional details are shown only on this page and were not used for allocation.";
+        });
+    })();
+</script>
+{% endblock %}

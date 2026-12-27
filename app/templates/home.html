@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}MediConnect | Modern Hospital Allocation{% endblock %}
+
+{% block content %}
+<main>
+    <section class="hero-section">
+        <div class="hero-copy">
+            <p class="eyebrow">Clinical coordination platform</p>
+            <h1>Faster routing to the right hospital care</h1>
+            <p class="hero-subtitle">
+                MediConnect helps frontline teams and patients identify the most suitable facility
+                based on urgency, department readiness, and real-time bed availability.
+            </p>
+            <div class="hero-actions">
+                <a class="primary-button" href="/login">Start Allocation</a>
+                <a class="secondary-button" href="/services">Explore Services</a>
+            </div>
+        </div>
+
+        <div class="doctor-visual">
+            <img src="{{ url_for('static', filename='home-hero-medtech.png') }}" alt="Doctor using tablet with medical technology interface">
+            <div class="floating-care-card">
+                <span>Available hospitals</span>
+                <strong>10+</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="section-title centered">
+            <p class="eyebrow">Services</p>
+            <h2>Core clinical support services</h2>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-icon">AI</span>
+                <h3>Clinical Triage Support</h3>
+                <p>Evaluates age, symptoms, and urgency to estimate patient risk and care intensity.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon teal">HA</span>
+                <h3>Hospital Allocation</h3>
+                <p>Recommends a hospital with the right department, staffing profile, and open capacity.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon green">RB</span>
+                <h3>Bed and Unit Visibility</h3>
+                <p>Tracks general, ICU, and emergency availability to support safer placement decisions.</p>
+            </article>
+        </div>
+    </section>
+</main>
+{% endblock %}

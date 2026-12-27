@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}My Patient History | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="history-shell">
+    <section class="result-card history-card">
+        <div class="result-header">
+            <div>
+                <p class="eyebrow">Patient portal</p>
+                <h1>My History</h1>
+                <p>Only assessments created from your account are shown here.</p>
+            </div>
+            <a class="secondary-button" href="/input">New Assessment</a>
+        </div>
+
+        {% if patient_account %}
+        <section class="profile-summary" aria-label="My patient profile">
+            <div><span>Patient</span><strong>{{ patient_account.full_name or 'Profile name not provided' }}</strong></div>
+            <div><span>Address</span><strong>{{ patient_account.address or 'Address not provided' }}</strong></div>
+        </section>
+        {% endif %}
+
+        {% if patients %}
+        <div class="history-list">
+            {% for patient in patients %}
+            <article class="history-item">
+                <div>
+                    <strong>Patient #{{ patient.patient_id }}</strong>
+                    <span>{{ patient.department }} · {{ patient.care_level }} · {{ patient.priority }}</span>
+                </div>
+                <div>
+                    <span>Status</span>
+                    <strong class="status-badge status-{{ patient.status|lower }}">{{ patient.status }}</strong>
+                </div>
+                <div>
+                    <span>Hospital</span>
+                    <strong>{{ patient.hospital.hospital_name if patient.hospital else 'Not assigned' }}</strong>
+                </div>
+                <div>
+                    <span>Predicted LOS</span>
+                    <strong>{{ "%.2f"|format(patient.predicted_los) }} days</strong>
+                </div>
+                <a class="secondary-button" href="{{ url_for('patient_result', patient_id=patient.patient_id) }}">View Result</a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="patient-empty-state">No assessments have been created for this account yet.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

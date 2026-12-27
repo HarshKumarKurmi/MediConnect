@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="content-page contact-page">
+    <section class="contact-hero">
+        <p class="eyebrow">Contact</p>
+        <h1>Get in touch</h1>
+        <p>
+            If you have questions about how MediConnect works or want to understand the
+            allocation process, we are happy to help.
+        </p>
+    </section>
+
+    <section class="contact-main">
+        <section class="contact-form-panel">
+            <p class="eyebrow">Message Us</p>
+            <h2>Send us a message</h2>
+            <form class="contact-form-ui" action="#" method="post">
+                <label for="full-name">Full Name</label>
+                <input id="full-name" name="full_name" type="text" placeholder="Enter your full name" required>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="general-inquiry">General inquiry</option>
+                    <option value="system-explanation">System explanation</option>
+                    <option value="technical-question">Technical question</option>
+                    <option value="feedback">Feedback</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help." required></textarea>
+
+                <button class="primary-button" type="submit">Send Message</button>
+                <p class="response-note">We usually respond within 24-48 hours.</p>
+            </form>
+        </section>
+
+        <aside class="contact-info-panel">
+            <p class="eyebrow">Contact Details</p>
+            <h2>Contact details</h2>
+            <p>
+                This project focuses on improving hospital allocation decisions using structured
+                triage and resource matching.
+            </p>
+
+            <div class="contact-info-grid">
+                <div class="contact-info-item">
+                    <span>Email</span>
+                    <strong>kritayushb@gmail.com</strong>
+                </div>
+                <div class="contact-info-item">
+                    <span>System</span>
+                    <strong>Hospital Allocation Platform</strong>
+                </div>
+                <div class="contact-info-item">
+                    <span>Interface</span>
+                    <strong>Patient Intake Portal</strong>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="contact-context">
+        <p class="eyebrow">Support Scope</p>
+        <h2>When should you contact us?</h2>
+        <div class="contact-context-grid">
+            <article class="context-point">
+                <span>01</span>
+                <p>Questions about how the allocation system works</p>
+            </article>
+            <article class="context-point">
+                <span>02</span>
+                <p>Clarification on decision logic or outputs</p>
+            </article>
+            <article class="context-point">
+                <span>03</span>
+                <p>Feedback on usability or improvements</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact-cta">
+        <p>Prefer to try it yourself?</p>
+        <a class="primary-button" href="/input">Start Patient Intake</a>
+    </section>
+</main>
+{% endblock %}

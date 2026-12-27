@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Login | MediConnect{% endblock %}
+{% block header_class %}compact-header{% endblock %}
+
+{% block content %}
+<main class="login-layout">
+
+    <section class="login-visual">
+        <p class="eyebrow">Hospital access</p>
+
+        <h1>
+            Manage resources and coordinate patient care.
+        </h1>
+
+        <p>
+            Hospital staff can access current resource availability,
+            operational information, and patient allocation details.
+        </p>
+    </section>
+
+    <section class="auth-card">
+        <p class="eyebrow">Hospital Portal</p>
+
+        <h2>Hospital Login</h2>
+
+        <p class="auth-subtitle">
+            Select your hospital to access the coordination dashboard.
+        </p>
+
+        <form action="/hospital/login" method="post" class="auth-form">
+
+            <label for="hospital">Hospital</label>
+
+            <select id="hospital" name="hospital_id" required>
+                <option value="">Select hospital</option>
+
+                {% for hospital in hospitals %}
+                    <option value="{{ hospital.hospital_id }}">
+                        {{ hospital.hospital_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="password">Password</label>
+
+            <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button class="primary-button full-width" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="auth-error">{{ error }}</p>
+        {% endif %}
+
+    </section>
+
+</main>
+{% endblock %}

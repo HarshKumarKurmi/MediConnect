@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital.hospital_name }} — History | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main">
+        <header class="dashboard-topbar"><div><p class="eyebrow">Completed admissions</p><h1>History</h1><p class="dashboard-subtitle">Discharged patient records for {{ hospital.hospital_name }}, newest first.</p></div><div class="dashboard-status"><i aria-hidden="true"></i> Hospital scoped</div></header>
+        <section class="dashboard-section"><div class="section-heading-row"><div><p class="section-kicker">Completed admissions</p><h2>Discharged patients</h2></div><span class="patient-count">{{ patients|length }} records</span></div>
+            {% if patients %}
+            <div class="history-table-wrapper"><table class="history-table"><thead><tr><th>Patient</th><th>Assessment</th><th>Admission</th><th>Discharged</th><th>Duration</th><th></th></tr></thead><tbody>
+            {% for entry in history_rows %}{% set patient = entry.patient %}<tr><td><strong>{{ patient.patient_account.full_name if patient.patient_account and patient.patient_account.full_name else 'Not recorded' }}</strong><span>#{{ patient.patient_id }} · Age {{ patient.age }}</span></td><td><strong>{{ patient.department }} · {{ patient.care_level }}</strong><span>{{ patient.priority }} · LOS {{ "%.2f"|format(patient.predicted_los) }} days</span></td><td>{% if patient.admitted_at %}{{ patient.admitted_at.strftime('%d %b %Y, %H:%M') }}{% else %}Not recorded{% endif %}</td><td>{% if patient.discharged_at %}{{ patient.discharged_at.strftime('%d %b %Y, %H:%M') }}{% else %}Not recorded{% endif %}</td><td>{{ entry.duration }}</td><td><a class="secondary-button" href="{{ url_for('hospital_history_detail', patient_id=patient.patient_id) }}">View Record</a></td></tr>{% endfor %}
+            </tbody></table></div>
+            {% else %}<p class="patient-empty-state">No discharged admissions are recorded for this hospital.</p>{% endif %}
+        </section>
+    </section>
+</main>
+{% endblock %}

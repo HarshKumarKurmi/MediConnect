@@ -1,0 +1,6 @@
+.venv-rl/
+__pycache__/
+research_rl/models/*/*.pt
+research_rl/results/*/*
+!research_rl/models/pilot/.gitkeep
+!research_rl/results/pilot/.gitkeep

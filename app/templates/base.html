@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediConnect{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% block site_header %}
+    <header class="site-header {% block header_class %}{% endblock %}">
+        <div class="site-header-inner">
+            <a class="logo" href="/" aria-label="MediConnect home">
+                <span class="logo-mark" aria-hidden="true">+</span>
+                <span>MediConnect</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/services">Services</a>
+                <a href="/contact">Contact</a>
+                <a href="{{ url_for('hospital_map') }}">Hospital Map</a>
+                {% if not session.get('patient_account_id') %}<a href="{{ url_for('research') }}">Research</a>{% endif %}
+                {% if session.get('patient_account_id') %}
+                <a href="/input">New Assessment</a>
+                <a href="/patient/history">My History</a>
+                <a class="nav-button" href="/patient/logout">Logout</a>
+                {% else %}
+                <a class="nav-button" href="/login">Patient Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+
+    {% block site_footer %}
+    <footer class="site-footer">
+        <span>MediConnect &mdash; Hospital Coordination Interface</span>
+        <span>Built for transparent patient routing decisions</span>
+    </footer>
+    {% endblock %}
+</body>
+</html>

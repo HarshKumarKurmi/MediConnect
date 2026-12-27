@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital.hospital_name }} — Overview | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div>
+                <p class="eyebrow">Hospital operations</p>
+                <h1>{{ hospital.hospital_name }}</h1>
+                <p class="dashboard-subtitle">Current operational status and resource availability.</p>
+            </div>
+            <div class="dashboard-status"><i aria-hidden="true"></i> System operational</div>
+        </header>
+
+        {% if success %}<div class="alert alert-success" role="status">{{ success }}</div>{% endif %}
+        {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+
+        <section class="dashboard-section overview-section" aria-labelledby="overview-heading">
+            <div class="section-heading-row">
+                <div><p class="section-kicker">Overview</p><h2 id="overview-heading">Resource availability</h2></div>
+                <span class="updated-label">{% if hospital.operational_data_is_simulated %}Simulated demonstration resources{% else %}Live from hospital resources{% endif %}</span>
+            </div>
+            {% if hospital.operational_data_notice %}<p class="muted-note demo-data-notice" role="note">{{ hospital.operational_data_notice }}</p>{% endif %}
+            <div class="resource-summary-grid">
+                <article class="summary-card"><div class="summary-card-top"><span class="summary-icon blue">▣</span><span class="summary-label">General beds</span></div><strong>{{ hospital.available_general_beds }}<small> / {{ hospital.total_general_beds }}</small></strong><div class="capacity-meter" aria-label="{{ hospital.available_general_beds }} of {{ hospital.total_general_beds }} general beds available"><span style="width: {{ (hospital.available_general_beds / hospital.total_general_beds * 100)|round(1) }}%"></span></div><span class="summary-caption">Available / configured</span></article>
+                <article class="summary-card"><div class="summary-card-top"><span class="summary-icon purple">✚</span><span class="summary-label">ICU beds</span></div><strong>{{ hospital.available_icu_beds }}<small> / {{ hospital.total_icu_beds }}</small></strong><div class="capacity-meter" aria-label="{{ hospital.available_icu_beds }} of {{ hospital.total_icu_beds }} ICU beds available"><span style="width: {{ (hospital.available_icu_beds / hospital.total_icu_beds * 100)|round(1) }}%"></span></div><span class="summary-caption">Available / configured</span></article>
+                <article class="summary-card"><div class="summary-card-top"><span class="summary-icon teal">✦</span><span class="summary-label">Emergency beds</span></div><strong>{{ hospital.available_emergency_beds }}<small> / {{ hospital.total_emergency_beds }}</small></strong><div class="capacity-meter" aria-label="{{ hospital.available_emergency_beds }} of {{ hospital.total_emergency_beds }} emergency beds available"><span style="width: {{ (hospital.available_emergency_beds / hospital.total_emergency_beds * 100)|round(1) }}%"></span></div><span class="summary-caption">Available / configured</span></article>
+                <article class="summary-card"><div class="summary-card-top"><span class="summary-icon amber">♧</span><span class="summary-label">Ventilators</span></div><strong>{{ hospital.ventilators_available }}<small> / {{ hospital.total_ventilators }}</small></strong><div class="capacity-meter" aria-label="{{ hospital.ventilators_available }} of {{ hospital.total_ventilators }} ventilators available"><span style="width: {{ (hospital.ventilators_available / hospital.total_ventilators * 100)|round(1) }}%"></span></div><span class="summary-caption">Available / configured</span></article>
+                <article class="summary-card"><div class="summary-card-top"><span class="summary-icon green">◉</span><span class="summary-label">Oxygen units</span></div><strong>{{ hospital.oxygen_units }}<small> / {{ hospital.total_oxygen_units }}</small></strong><div class="capacity-meter" aria-label="{{ hospital.oxygen_units }} of {{ hospital.total_oxygen_units }} oxygen units available"><span style="width: {{ (hospital.oxygen_units / hospital.total_oxygen_units * 100)|round(1) }}%"></span></div><span class="summary-caption">Available / configured</span></article>
+            </div>
+        </section>
+
+        <section class="operational-grid" aria-label="Operational metrics">
+            <article class="operational-card load-card"><div class="metric-card-heading"><span>Hospital load</span><span class="metric-pill">Dynamic</span></div><strong>{{ "%.1f"|format(hospital.hospital_load * 100) }}<small>%</small></strong><div class="metric-progress"><span style="width: {{ [hospital.hospital_load * 100, 100]|min }}%"></span></div><p>Based on current configured capacity and availability.</p></article>
+            <article class="operational-card"><div class="metric-card-heading"><span>Average waiting time</span><span class="metric-pill">Dynamic</span></div><strong>{{ hospital.avg_waiting_time_minutes }}<small> min</small></strong><p>For allocated patients awaiting admission.</p></article>
+            <article class="operational-card"><div class="metric-card-heading"><span>Patient queue</span><span class="metric-pill">Dynamic</span></div><strong>{{ hospital.patient_queue_length }}<small> patients</small></strong><p>Currently allocated and waiting for admission.</p></article>
+            <article class="operational-card"><div class="metric-card-heading"><span>Total patients</span><span class="metric-pill">Hospital</span></div><strong>{{ patient_count }}<small> records</small></strong><p>All patient records assigned to this hospital.</p></article>
+        </section>
+
+        <section class="dashboard-section status-summary-section">
+            <div class="section-heading-row"><div><p class="section-kicker">Operational status</p><h2>Keep coordination moving</h2></div></div>
+            <p class="muted-note">Use Patients for admissions and clinical records, Resources for current availability, Departments for coverage, Analytics for forecasts, and History for completed admissions.</p>
+            <div class="overview-links"><a class="secondary-button" href="{{ url_for('hospital_patients') }}">Open Patients</a><a class="secondary-button" href="{{ url_for('hospital_resources') }}">Manage Resources</a><a class="secondary-button" href="{{ url_for('analytics') }}">View Analytics</a></div>
+        </section>
+    </section>
+</main>
+{% endblock %}

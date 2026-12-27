@@ -1,0 +1,11 @@
+hospital_id,hospital_name,latitude,longitude,total_beds,available_general_beds,available_icu_beds,available_emergency_beds,total_general_beds,total_icu_beds,total_emergency_beds,doctors_general,doctors_cardiology,doctors_neurology,doctors_pulmonology,departments_available,ventilators_available,oxygen_units,total_ventilators,total_oxygen_units,operation_theatres,hospital_load,avg_waiting_time_minutes,patient_queue_length
+1,Apollo Hospital,12.9301,77.494922,265,19,28,3,178,65,22,16,8,6,2,"Pulmonology, General Medicine, Cardiology, Emergency, Neurology, Orthopedics",7,23,7,23,7,0.81,42,52
+2,Manipal Hospital,13.131963,77.741603,186,30,13,17,123,35,28,14,4,3,4,"Cardiology, Pulmonology, General Medicine, Neurology",17,28,17,28,6,0.68,58,71
+3,Fortis Hospital,12.994987,77.554085,110,26,4,5,81,17,12,6,9,6,5,"Cardiology, Pulmonology, General Medicine, Orthopedics",3,15,3,15,9,0.68,10,30
+4,Narayana Health,12.902909,77.596385,288,52,17,1,214,54,20,19,5,6,8,"Emergency, Pulmonology, General Medicine, Gastroenterology",18,18,18,18,9,0.76,21,28
+5,Sakra World Hospital,12.89108,77.605342,160,53,9,8,120,24,16,19,4,8,6,"Pulmonology, General Medicine, Cardiology, Emergency, Orthopedics",17,30,17,30,2,0.56,14,31
+6,Aster CMI Hospital,13.098318,77.564261,220,31,9,14,154,37,29,16,10,4,3,"Emergency, General Medicine, Pulmonology, Orthopedics",19,33,19,33,10,0.75,17,92
+7,Columbia Asia Hospital,13.109186,77.568905,285,65,4,2,223,41,21,9,6,2,3,"General Medicine, Cardiology, Emergency, Neurology, Orthopedics",16,14,16,14,3,0.75,20,73
+8,BGS Gleneagles Hospital,12.89596,77.470979,294,171,16,4,247,34,13,5,2,4,8,"General Medicine, Neurology",3,47,3,47,5,0.35,47,81
+9,Cloudnine Hospital,12.952019,77.721095,294,96,32,8,213,59,22,6,2,4,2,"Pulmonology, Emergency, General Medicine, Gastroenterology",8,11,8,11,5,0.54,25,56
+10,Ramaiah Memorial Hospital,13.097638,77.495356,190,79,12,12,143,27,20,12,9,5,2,"Pulmonology, General Medicine, Neurology",2,32,2,32,9,0.46,44,12

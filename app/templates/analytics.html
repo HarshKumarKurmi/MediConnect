@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital_view.name if hospital_view else hospital_name|default('Hospital') }} — Analytics | MediConnect{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block content %}
+<main class="dashboard-shell">
+    {% include "hospital_sidebar.html" %}
+    <section class="dashboard-main analytics-main">
+    <header class="analytics-header">
+        <div>
+            <p class="eyebrow">Hospital planning</p>
+            <h1>{{ hospital_view.name if hospital_view else hospital_name|default('Hospital') }} — Analytics &amp; Resource Planning</h1>
+            <p>Historical trends, seven-day forecasts, and capacity guidance for this hospital only. Values are model estimates, not live utilization.</p>
+        </div>
+        <div class="analytics-header-actions">
+            <span class="metric-pill">Forecast horizon: Next 7 days</span>
+            <a class="secondary-button" href="{{ url_for('hospital_dashboard') }}">Back to Dashboard</a>
+        </div>
+    </header>
+
+    {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+    {% if metrics and hospital_view %}
+    <section class="analytics-section">
+        <div class="section-heading-row"><div><p class="section-kicker">{{ hospital_view.name }}</p><h2>Hospital-specific demand overview</h2></div><span class="updated-label">{{ metrics.historical_observations }} historical observations</span></div>
+        <div class="analytics-stat-grid">
+            <article><span>Avg daily patient arrivals</span><strong>{{ metrics.average_daily_patient_demand }}</strong></article>
+            <article><span>Avg daily required / occupied beds</span><strong>{{ metrics.average_daily_bed_demand }}</strong></article>
+            <article><span>Avg predicted patient arrivals</span><strong>{{ metrics.average_predicted_patient_demand }}</strong></article>
+            <article><span>Avg predicted required / occupied beds</span><strong>{{ metrics.average_predicted_bed_demand }}</strong></article>
+            <article><span>Configured total beds</span><strong>{{ hospital_view.total_general + hospital_view.total_icu + hospital_view.total_emergency }}</strong></article>
+            <article><span>Projected bed gap</span><strong class="{% if hospital_view.projected_bed_gap > 0 %}gap-warning{% endif %}">{{ "%+.2f"|format(hospital_view.projected_bed_gap) }}</strong></article>
+        </div>
+    </section>
+
+    <section class="analytics-section hospital-planning-card">
+        <div class="section-heading-row"><div><p class="section-kicker">Capacity analysis</p><h2>Current resources and projected demand</h2></div><span class="metric-pill">Forecast horizon: Next 7 days</span></div>
+        <div class="planning-grid">
+            <div><span>Current general beds</span><strong>{{ hospital_view.available_general }} / {{ hospital_view.total_general }}</strong></div>
+            <div><span>Current ICU beds</span><strong>{{ hospital_view.available_icu }} / {{ hospital_view.total_icu }}</strong></div>
+            <div><span>Current emergency beds</span><strong>{{ hospital_view.available_emergency }} / {{ hospital_view.total_emergency }}</strong></div>
+            <div><span>Predicted patient arrivals</span><strong>{{ hospital_view.predicted_patient_demand }}</strong></div>
+            <div><span>Projected required / occupied beds</span><strong>{{ hospital_view.predicted_bed_demand }}</strong></div>
+            <div><span>Projected bed gap</span><strong class="{% if hospital_view.projected_bed_gap > 0 %}gap-warning{% endif %}">{{ "%+.2f"|format(hospital_view.projected_bed_gap) }}</strong></div>
+            <div><span>Projected ICU demand / gap</span><strong>{{ hospital_view.projected_icu_demand }} / {{ "%+.2f"|format(hospital_view.projected_icu_gap) }}</strong></div>
+            <div><span>Projected emergency demand / gap</span><strong>{{ hospital_view.projected_emergency_demand }} / {{ "%+.2f"|format(hospital_view.projected_emergency_gap) }}</strong></div>
+        </div>
+        <div class="planning-suggestion"><strong>Planning suggestion</strong><p>{{ hospital_view.suggestion }}</p><small>Decision-support message based on this hospital's model estimates; resources are not changed automatically.</small></div>
+    </section>
+
+    <section class="analytics-charts">
+        <article class="analytics-chart-card"><h2>Historical vs predicted patient arrivals</h2><canvas id="patient-demand-chart" aria-label="Historical and predicted patient arrivals for this hospital"></canvas></article>
+        <article class="analytics-chart-card"><h2>Historical vs predicted required / occupied beds</h2><canvas id="bed-demand-chart" aria-label="Historical and predicted required or occupied beds for this hospital"></canvas></article>
+        <article class="analytics-chart-card"><h2>Historical bed demand by category</h2><canvas id="category-demand-chart" aria-label="General, ICU, and Emergency bed demand for this hospital"></canvas></article>
+        <article class="analytics-chart-card"><h2>Projected required beds vs configured capacity</h2><canvas id="pressure-chart" aria-label="Projected bed demand versus this hospital's configured capacity"></canvas></article>
+    </section>
+    {% endif %}
+</section>
+</main>
+{% if metrics and hospital_view %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(() => {
+    const data = {{ chart_data|tojson }};
+    const line = (id, labels, sets) => new Chart(document.getElementById(id), {type: "line", data: {labels, datasets: sets}, options: {responsive: true, maintainAspectRatio: false, interaction: {mode: "index", intersect: false}, scales: {y: {beginAtZero: true}}, plugins: {legend: {position: "bottom"}}}});
+    const allDates = data.history_dates.concat(data.forecast_dates);
+    line("patient-demand-chart", allDates, [
+        {label: "Historical patient arrivals", data: data.history_patient.concat(Array(data.forecast_dates.length).fill(null)), borderColor: "#5b55e8", backgroundColor: "rgba(91,85,232,.12)", tension: .25},
+        {label: "Predicted patient arrivals", data: Array(data.history_dates.length).fill(null).concat(data.forecast_patient), borderColor: "#14a58c", borderDash: [6,4], tension: .25}
+    ]);
+    line("bed-demand-chart", allDates, [
+        {label: "Historical required / occupied beds", data: data.history_bed.concat(Array(data.forecast_dates.length).fill(null)), borderColor: "#4038bf", tension: .25},
+        {label: "Predicted required / occupied beds", data: Array(data.history_dates.length).fill(null).concat(data.forecast_bed), borderColor: "#d78727", borderDash: [6,4], tension: .25}
+    ]);
+    new Chart(document.getElementById("category-demand-chart"), {type: "bar", data: {labels: data.category_names, datasets: [{label: "Average historical required / occupied beds", data: data.category_values, backgroundColor: ["#5b55e8", "#8b83f1", "#14a58c"]}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {beginAtZero: true}}, plugins: {legend: {display: false}}}});
+    new Chart(document.getElementById("pressure-chart"), {type: "bar", data: {labels: data.pressure_names, datasets: [{label: "Projected required / occupied beds", data: data.pressure_demand, backgroundColor: "#5b55e8"}, {label: "Configured total beds", data: data.pressure_capacity, backgroundColor: "#cbd5e1"}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {beginAtZero: true}}, plugins: {legend: {position: "bottom"}}}});
+})();
+</script>
+{% endif %}
+{% endblock %}

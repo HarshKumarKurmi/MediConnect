@@ -1,0 +1,17 @@
+{
+  "schema_name": "mediconnect_context_question_definitions",
+  "schema_version": "v1",
+  "registry_status": "DISABLED_DRAFT",
+  "activation": {
+    "enabled": false,
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "definitions": [],
+  "notes": [
+    "Infrastructure-only registry; no clinical question definitions are active.",
+    "Catalogue context tags and routing dependency tokens are not automatically converted into questions.",
+    "Unconfigured dependencies must remain explicit and non-evaluated."
+  ]
+}

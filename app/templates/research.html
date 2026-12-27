@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block body_class %}research-dashboard-body{% endblock %}
+
+{% block title %}Allocation Research Lab | MediConnect{% endblock %}
+{% block content %}
+<main class="public-research-page">
+    <header class="public-research-header">
+        <div>
+            <p class="eyebrow">MediConnect research</p>
+            <h1>Allocation Research Lab</h1>
+            <p class="public-research-subtitle">Comparing hospital allocation strategies across normal and resource-constrained scenarios.</p>
+        </div>
+        <a class="secondary-button" href="{{ url_for('hospital_map') }}">Explore Hospital Map</a>
+    </header>
+
+    {% if not lab.available %}
+    <section class="research-empty" role="alert"><strong>Research results are temporarily unavailable.</strong><p>{{ lab.error }}</p></section>
+    {% else %}
+    <p class="research-provenance">Results from a synthetic allocation simulation · estimates are not live hospital performance.</p>
+    <div class="research-controls" aria-label="Chart controls"><span class="research-controls-label">Strategies</span><div id="strategy-filters" class="research-legend" role="group" aria-label="Show or hide strategies">{% for strategy in ['Predictive Demand-Aware', 'Current Score', 'Reinforcement Learning', 'Nearest Eligible'] %}<button type="button" class="strategy-filter is-selected" data-strategy="{{ strategy }}" aria-pressed="true"><i class="legend-dot legend-{{ loop.index }}"></i>{{ strategy }}</button>{% endfor %}</div><button type="button" id="reset-research-view" class="research-reset">Reset view</button></div>
+
+    <section class="research-kpis" aria-label="Research run summary">
+        <article><strong>{{ lab.strategies|length }}</strong><span>Strategies evaluated</span></article>
+        <article><strong>{{ lab.scenario_cards|length }}</strong><span>Scenarios evaluated</span></article>
+        <article><strong>{{ lab.methodology.matched_streams }}</strong><span>Matched scenario/seed runs</span></article>
+        <article><strong>{{ lab.methodology.episode_days }}</strong><span>Simulated days per episode</span></article>
+    </section>
+
+    <div class="research-grid research-grid-top">
+    <section class="research-visual-section research-overall-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Overall strategy performance</p><h2>Lower composite scores indicate better simulated balance</h2></div><span class="research-unit-note">Unmet allocation rate + load imbalance</span></div>
+        <div id="overall-composite-chart" class="research-svg-chart" role="region" aria-label="Overall composite score horizontal bar chart"></div>
+        <p class="research-chart-caption">The composite is the configured research comparison metric. It combines unmet allocation rate and load imbalance; resource utilization is interpreted separately as a trade-off.</p>
+    </section>
+
+    <section class="research-visual-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Scenario performance</p><h2>Composite score heatmap</h2></div><span class="research-unit-note">Lower score · best cells are lighter</span></div>
+        <div id="scenario-heatmap" class="research-svg-chart research-heatmap" role="region" aria-label="Scenario composite score heatmap"></div>
+        <div class="research-heatmap-legend"><span>Lower score</span><i aria-hidden="true"></i><span>Higher score</span></div>
+    </section>
+    </div>
+
+    <section class="research-visual-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Operational metrics</p><h2>How the strategies compare</h2></div><span class="research-unit-note">Seed observations with mean marker</span></div>
+        <div class="research-dot-grid">
+            <article class="research-chart-panel"><h3>Average estimated waiting time</h3><p>Minutes · pre-allocation estimate</p><div id="dot-wait" class="research-svg-chart"></div></article>
+            <article class="research-chart-panel"><h3>Unmet allocation rate</h3><p>Percentage of simulated requests</p><div id="dot-unmet" class="research-svg-chart"></div></article>
+            <article class="research-chart-panel"><h3>Travel distance</h3><p>Kilometres</p><div id="dot-distance" class="research-svg-chart"></div></article>
+            <article class="research-chart-panel"><h3>Load imbalance</h3><p>Standard deviation · unitless</p><div id="dot-imbalance" class="research-svg-chart"></div></article>
+        </div>
+    </section>
+
+    <div class="research-grid research-grid-tradeoff">
+    <section class="research-visual-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Capacity trade-off</p><h2>Utilization versus unmet demand</h2></div><span class="research-unit-note">Overall saved aggregates</span></div>
+        <div id="utilization-scatter" class="research-svg-chart" role="region" aria-label="Resource utilization versus unmet allocation scatter plot"></div>
+        <p class="research-chart-caption">Higher utilization is not automatically better: the useful operating point depends on the balance between capacity use and unserved demand.</p>
+    </section>
+
+    <section class="research-visual-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Priority experience</p><h2>Estimated waiting by priority</h2></div><span class="research-unit-note">Minutes · overall saved aggregates</span></div>
+        <div id="priority-chart" class="research-svg-chart" role="region" aria-label="Priority estimated waiting grouped bar chart"></div>
+    </section>
+    </div>
+
+    <section class="research-visual-section research-scenario-section">
+        <div class="research-section-heading"><div><p class="section-kicker">Scenario explorer</p><h2>Inspect one scenario</h2></div></div>
+        <nav class="research-scenario-tabs" aria-label="Scenario selection">
+        {% for card in lab.scenario_cards %}<a class="research-scenario-tab{% if card.key == selected_scenario %} is-active{% endif %}" href="{{ url_for('research', scenario=card.key) }}">{{ card.label }}</a>{% endfor %}
+        </nav>
+        {% set selected_card = namespace(value=None) %}{% for card in lab.scenario_cards %}{% if card.key == selected_scenario %}{% set selected_card.value = card %}{% endif %}{% endfor %}
+        <p id="selected-scenario-caption" class="research-chart-caption">{{ selected_card.value.label }} · values are directly read from the saved scenario rows.</p>
+        <div class="research-table-wrap"><table class="research-compact-table"><thead><tr><th>Strategy</th><th>Composite</th><th>Avg. estimated wait</th><th>Unmet allocation</th><th>Travel distance</th></tr></thead><tbody id="research-scenario-table-body">
+        {% for strategy in ['Predictive Demand-Aware', 'Current Score', 'Reinforcement Learning', 'Nearest Eligible'] %}{% set metrics = lab.selected_scenario_metrics[selected_scenario][strategy] %}<tr><td><span class="strategy-swatch strategy-{{ loop.index }}"></span>{{ strategy }}</td><td>{{ (metrics['unmet_allocation_rate']['mean'] + metrics['load_imbalance']['mean'])|round(5) }}</td><td>{{ metrics['avg_estimated_wait_minutes']['display'] }}</td><td>{{ metrics['unmet_allocation_rate']['display'] }}</td><td>{{ metrics['avg_distance_km']['display'] }}</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+
+    <details class="research-methodology"><summary>Methodology and evidence</summary><div><p>Four strategies were evaluated across four scenarios using two held-out seeds per scenario, eight matched scenario/seed combinations, and three simulated days per episode. The comparison is paired and descriptive; the small held-out sample does not establish a reliable clinical effect.</p><p>Waiting values are estimated operational proxies. The experiment uses synthetic demand and resources, with no live feeds or clinical outcomes.</p></div></details>
+    {% endif %}
+</main>
+
+{% if lab.available %}
+<script>
+(() => {
+    const strategyOrder = ["Predictive Demand-Aware", "Current Score", "Reinforcement Learning", "Nearest Eligible"];
+    const colors = {"Predictive Demand-Aware": "#5147d6", "Current Score": "#178a79", "Reinforcement Learning": "#c47c25", "Nearest Eligible": "#64748b"};
+    const scenarioOrder = ["normal", "surge", "icu_reduction", "uneven"];
+    const scenarioLabels = {normal: "Normal", surge: "Demand surge", icu_reduction: "ICU reduction", uneven: "Uneven resources"};
+    const selectedScenario = {{ selected_scenario|tojson }};
+    const overall = {{ lab.selected_scenario_metrics['overall']|tojson }};
+    const summaries = {{ lab.selected_scenario_metrics|tojson }};
+    const evaluations = {{ lab.evaluation_by_scenario|tojson }};
+    const metricLabel = {avg_estimated_wait_minutes: "Minutes", unmet_allocation_rate: "%", avg_distance_km: "km", load_imbalance: "std. dev."};
+    const pct = key => key === "unmet_allocation_rate" ? 100 : 1;
+    const fmt = (value, key) => key === "unmet_allocation_rate" ? `${(value * 100).toFixed(1)}%` : (key === "load_imbalance" ? value.toFixed(3) : value.toFixed(2));
+    const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+    const mount = (id, content) => { const node = document.getElementById(id); if (node) node.innerHTML = content; };
+    const axis = (x, y, width, height, max, unit) => `<line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><text x="${x}" y="${y + height + 22}" class="chart-axis-label">0 ${unit}</text><text x="${x + width}" y="${y + height + 22}" text-anchor="end" class="chart-axis-label">${max.toFixed(2)} ${unit}</text>`;
+
+    function compositeBar() {
+        const values = strategyOrder.map(name => ({name, value: summaries.overall[name].unmet_allocation_rate.mean + summaries.overall[name].load_imbalance.mean}));
+        const max = Math.max(...values.map(item => item.value)) * 1.15, x = 178, width = 500, row = 38, top = 18;
+        let svg = `<svg viewBox="0 0 760 190" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="12" class="chart-axis-label">Composite score (lower is better)</text>${axis(x, top, width, row * values.length, max, "score")}`;
+        values.forEach((item, i) => { const y = top + i * row + 7, w = width * item.value / max; svg += `<text x="${x - 10}" y="${y + 17}" text-anchor="end" class="chart-label">${esc(item.name)}</text><rect x="${x}" y="${y}" width="${w}" height="22" rx="6" fill="${colors[item.name]}" class="chart-bar"/><text x="${x + w + 9}" y="${y + 16}" class="chart-value">${item.value.toFixed(5)}</text>`; });
+        mount("overall-composite-chart", svg + "</svg>");
+    }
+
+    function heatmap() {
+        const all = []; strategyOrder.forEach(s => scenarioOrder.forEach(sc => all.push(summaries[sc][s].unmet_allocation_rate.mean + summaries[sc][s].load_imbalance.mean)));
+        const min = Math.min(...all), max = Math.max(...all), x = 190, y = 42, cellW = 130, cellH = 34;
+        let svg = `<svg viewBox="0 0 760 215" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="18" class="chart-axis-label">Scenario composite score · lower is lighter</text>`;
+        scenarioOrder.forEach((sc, i) => svg += `<text x="${x + i * cellW + cellW / 2}" y="34" text-anchor="middle" class="chart-axis-label">${esc(scenarioLabels[sc])}</text>`);
+        strategyOrder.forEach((s, r) => { svg += `<text x="${x - 10}" y="${y + r * cellH + 22}" text-anchor="end" class="chart-label">${esc(s)}</text>`; scenarioOrder.forEach((sc, c) => { const value = summaries[sc][s].unmet_allocation_rate.mean + summaries[sc][s].load_imbalance.mean; const intensity = (value - min) / (max - min || 1); const shade = Math.round(245 - intensity * 105); svg += `<rect x="${x + c * cellW}" y="${y + r * cellH}" width="${cellW - 4}" height="${cellH - 4}" rx="5" fill="rgb(${shade},${shade},${Math.min(255, shade + 8)})"/><text x="${x + c * cellW + (cellW - 4) / 2}" y="${y + r * cellH + 21}" text-anchor="middle" class="chart-value">${value.toFixed(4)}</text>`; }); });
+        mount("scenario-heatmap", svg + "</svg>");
+    }
+
+    function dotPlot(id, key) {
+        const rows = evaluations[selectedScenario], x = 142, width = 360, row = 38, top = 12;
+        const values = strategyOrder.flatMap(s => rows[s].map(item => item[key] * pct(key)));
+        const max = Math.max(...values, 0.01) * 1.18;
+        let svg = `<svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet">${axis(x, top, width, row * strategyOrder.length, max, metricLabel[key])}`;
+        strategyOrder.forEach((s, i) => { const y = top + i * row + 9, mean = summaries[selectedScenario][s][key].mean * pct(key); svg += `<text x="${x - 9}" y="${y + 14}" text-anchor="end" class="chart-label">${esc(s)}</text><line x1="${x}" y1="${y + 11}" x2="${x + width}" y2="${y + 11}" class="chart-track"/>`; rows[s].forEach(item => { const cx = x + width * (item[key] * pct(key)) / max; svg += `<circle cx="${cx}" cy="${y + 11}" r="5" fill="${colors[s]}" class="chart-dot"><title>${s} · seed ${item.seed}: ${fmt(item[key], key)}</title></circle>`; }); const mx = x + width * mean / max; svg += `<line x1="${mx}" y1="${y + 3}" x2="${mx}" y2="${y + 19}" stroke="#17233f" stroke-width="3"/><text x="${Math.min(mx + 7, x + width - 2)}" y="${y + 5}" class="chart-small-value">${fmt(mean / pct(key), key)}</text>`; });
+        mount(id, svg + "</svg>");
+    }
+
+    function scatter() {
+        const x = 72, y = 16, width = 570, height = 190, points = strategyOrder.map(s => ({name: s, x: overall[s].resource_utilization.mean * 100, y: overall[s].unmet_allocation_rate.mean * 100}));
+        const maxX = Math.max(...points.map(p => p.x), 1) * 1.12, maxY = Math.max(...points.map(p => p.y), 1) * 1.15;
+        let svg = `<svg viewBox="0 0 700 245" preserveAspectRatio="xMidYMid meet"><line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + height}" class="chart-axis"/><text x="${x + width / 2}" y="236" text-anchor="middle" class="chart-axis-label">Resource utilization (%)</text><text transform="translate(14 ${y + height / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-label">Unmet allocation (%)</text>`;
+        points.forEach(p => { const cx = x + width * p.x / maxX, cy = y + height - height * p.y / maxY; svg += `<circle cx="${cx}" cy="${cy}" r="8" fill="${colors[p.name]}" class="chart-dot"><title>${p.name}: utilization ${p.x.toFixed(1)}%, unmet ${p.y.toFixed(1)}%</title></circle><text x="${cx + 11}" y="${cy + 4}" class="chart-small-value">${esc(p.name)}</text>`; });
+        mount("utilization-scatter", svg + "</svg>");
+    }
+
+    function priorityBars() {
+        const keys = ["priority_wait_critical", "priority_wait_high", "priority_wait_moderate", "priority_wait_low"], labels = ["Critical", "High", "Moderate", "Low"], x = 80, width = 570, height = 190, y = 16, max = Math.max(...strategyOrder.flatMap(s => keys.map(k => overall[s][k].mean)), 1) * 1.2, groupW = width / keys.length;
+        let svg = `<svg viewBox="0 0 700 245" preserveAspectRatio="xMidYMid meet"><line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><text x="${x + width / 2}" y="236" text-anchor="middle" class="chart-axis-label">Priority category</text><text transform="translate(15 ${y + height / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-label">Estimated minutes</text>`;
+        keys.forEach((key, c) => { const base = x + c * groupW; svg += `<text x="${base + groupW / 2}" y="${y + height + 20}" text-anchor="middle" class="chart-axis-label">${labels[c]}</text>`; strategyOrder.forEach((s, i) => { const barW = groupW / 6, h = height * overall[s][key].mean / max, bx = base + 10 + i * (barW + 5), by = y + height - h; svg += `<rect x="${bx}" y="${by}" width="${barW}" height="${h}" rx="3" fill="${colors[s]}"><title>${s} · ${labels[c]}: ${overall[s][key].display}</title></rect>`; }); });
+        mount("priority-chart", svg + "</svg>");
+    }
+    compositeBar(); heatmap(); dotPlot("dot-wait", "avg_estimated_wait_minutes"); dotPlot("dot-unmet", "unmet_allocation_rate"); dotPlot("dot-distance", "avg_distance_km"); dotPlot("dot-imbalance", "load_imbalance"); scatter(); priorityBars();
+})();
+</script>
+<script>
+(() => {
+    "use strict";
+    const strategyOrder = ["Predictive Demand-Aware", "Current Score", "Reinforcement Learning", "Nearest Eligible"];
+    const colors = {"Predictive Demand-Aware": "#5147d6", "Current Score": "#178a79", "Reinforcement Learning": "#c47c25", "Nearest Eligible": "#64748b"};
+    const scenarioOrder = ["normal", "surge", "icu_reduction", "uneven"];
+    const scenarioLabels = {normal: "Normal", surge: "Demand surge", icu_reduction: "ICU reduction", uneven: "Uneven resources"};
+    const summaries = {{ lab.selected_scenario_metrics|tojson }};
+    const evaluations = {{ lab.evaluation_by_scenario|tojson }};
+    const state = {scenario: {{ selected_scenario|tojson }}, visible: new Set(strategyOrder), highlighted: null};
+    const metricLabels = {avg_estimated_wait_minutes: "Estimated waiting time", unmet_allocation_rate: "Unmet allocation", avg_distance_km: "Travel distance", load_imbalance: "Load imbalance"};
+    const metricUnits = {avg_estimated_wait_minutes: "minutes", unmet_allocation_rate: "%", avg_distance_km: "km", load_imbalance: "unitless std. dev."};
+    const pct = key => key === "unmet_allocation_rate" ? 100 : 1;
+    const format = (value, key) => value == null ? "Unavailable" : key === "unmet_allocation_rate" ? `${(value * 100).toFixed(2)}%` : key === "load_imbalance" ? value.toFixed(4) : value.toFixed(3);
+    const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+    const mount = (id, content) => { const node = document.getElementById(id); if (node) node.innerHTML = content; };
+    const visible = () => strategyOrder.filter(strategy => state.visible.has(strategy));
+    const tip = document.getElementById("research-tooltip") || (() => { const node = document.createElement("div"); node.id = "research-tooltip"; node.className = "research-tooltip"; node.setAttribute("role", "status"); document.body.appendChild(node); return node; })();
+    function showTip(event, html) { tip.innerHTML = html; tip.classList.add("is-visible"); moveTip(event); }
+    function moveTip(event) { const gap = 14, rect = tip.getBoundingClientRect(); let left = event.clientX + gap, top = event.clientY + gap; if (left + rect.width > window.innerWidth - 8) left = event.clientX - rect.width - gap; if (top + rect.height > window.innerHeight - 8) top = event.clientY - rect.height - gap; tip.style.left = `${Math.max(8, left)}px`; tip.style.top = `${Math.max(8, top)}px`; }
+    function hideTip() { tip.classList.remove("is-visible"); }
+    function bindTip(node, html) { node.setAttribute("tabindex", "0"); node.addEventListener("pointerenter", event => showTip(event, html)); node.addEventListener("pointermove", moveTip); node.addEventListener("pointerleave", hideTip); node.addEventListener("focus", event => showTip(event, html)); node.addEventListener("blur", hideTip); }
+    const axis = (x, y, width, height, max, unit) => `<line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><text x="${x}" y="${y + height + 22}" class="chart-axis-label">0 ${unit}</text><text x="${x + width}" y="${y + height + 22}" text-anchor="end" class="chart-axis-label">${max.toFixed(2)} ${unit}</text>`;
+    function baseChart(id) { const node = document.getElementById(id); if (node) node.setAttribute("aria-busy", "true"); return node; }
+    function finishChart(id) { const node = document.getElementById(id); if (node) node.setAttribute("aria-busy", "false"); }
+
+    function renderComposite() {
+        const rows = visible().map(name => ({name, value: summaries.overall[name].unmet_allocation_rate.mean + summaries.overall[name].load_imbalance.mean}));
+        const max = Math.max(...rows.map(item => item.value), .01) * 1.15, x = 178, width = 500, row = 38, top = 18;
+        let svg = `<svg viewBox="0 0 760 ${Math.max(85, 30 + rows.length * row)}" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="12" class="chart-axis-label">Composite score (lower is better)</text>${axis(x, top, width, row * rows.length, max, "score")}`;
+        rows.forEach((item, i) => { const y = top + i * row + 7, w = width * item.value / max, active = !state.highlighted || state.highlighted === item.name; svg += `<text x="${x - 10}" y="${y + 17}" text-anchor="end" class="chart-label">${esc(item.name)}</text><rect x="${x}" y="${y}" width="${w}" height="22" rx="6" fill="${colors[item.name]}" class="chart-bar ${active ? "" : "is-dimmed"}" data-strategy="${esc(item.name)}"/><text x="${x + w + 9}" y="${y + 16}" class="chart-value">${item.value.toFixed(5)}</text>`; });
+        mount("overall-composite-chart", svg + "</svg>");
+        document.querySelectorAll("#overall-composite-chart rect[data-strategy]").forEach(node => bindTip(node, `<strong>${esc(node.dataset.strategy)}</strong><br>Overall composite score (unitless): ${rows.find(row => row.name === node.dataset.strategy).value.toFixed(5)}<br>Lower is better`)); finishChart("overall-composite-chart");
+    }
+
+    function renderHeatmap() {
+        const rows = visible(), all = []; strategyOrder.forEach(s => scenarioOrder.forEach(sc => all.push(summaries[sc][s].unmet_allocation_rate.mean + summaries[sc][s].load_imbalance.mean)));
+        const min = Math.min(...all), max = Math.max(...all), x = 190, y = 42, cellW = 130, cellH = 34;
+        let svg = `<svg viewBox="0 0 760 ${Math.max(100, 55 + rows.length * cellH)}" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="18" class="chart-axis-label">Scenario composite score · lower is lighter</text>`;
+        scenarioOrder.forEach((sc, i) => svg += `<text x="${x + i * cellW + cellW / 2}" y="34" text-anchor="middle" class="chart-axis-label">${esc(scenarioLabels[sc])}</text>`);
+        rows.forEach((strategy, r) => { svg += `<text x="${x - 10}" y="${y + r * cellH + 22}" text-anchor="end" class="chart-label">${esc(strategy)}</text>`; scenarioOrder.forEach((scenario, c) => { const value = summaries[scenario][strategy].unmet_allocation_rate.mean + summaries[scenario][strategy].load_imbalance.mean, intensity = (value - min) / (max - min || 1), shade = Math.round(245 - intensity * 105), selected = state.scenario === scenario ? "is-selected" : "", active = !state.highlighted || state.highlighted === strategy; svg += `<rect x="${x + c * cellW}" y="${y + r * cellH}" width="${cellW - 4}" height="${cellH - 4}" rx="5" fill="rgb(${shade},${shade},${Math.min(255, shade + 8)})" class="heatmap-cell ${selected} ${active ? "" : "is-dimmed"}" role="button" aria-label="${esc(`${strategy}, ${scenarioLabels[scenario]}, composite ${value.toFixed(5)}`)}" data-scenario="${scenario}" data-strategy="${esc(strategy)}"/><text x="${x + c * cellW + (cellW - 4) / 2}" y="${y + r * cellH + 21}" text-anchor="middle" class="chart-value">${value.toFixed(4)}</text>`; }); });
+        mount("scenario-heatmap", svg + "</svg>");
+        document.querySelectorAll("#scenario-heatmap rect.heatmap-cell").forEach(node => { const scenario = node.dataset.scenario, strategy = node.dataset.strategy, value = summaries[scenario][strategy].unmet_allocation_rate.mean + summaries[scenario][strategy].load_imbalance.mean; bindTip(node, `<strong>${esc(strategy)}</strong><br>${esc(scenarioLabels[scenario])}<br>Composite score (unitless): ${value.toFixed(5)}<br>Lower is better`); node.addEventListener("click", () => setScenario(scenario)); node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setScenario(scenario); } }); });
+    }
+
+    function renderDots(id, key) {
+        const rows = visible(), observations = rows.flatMap(strategy => evaluations[state.scenario][strategy].map(item => item[key] == null ? null : item[key] * pct(key)).filter(value => value != null)), x = 142, width = 360, row = 38, top = 12, max = Math.max(...observations, .01) * 1.18;
+        let svg = `<svg viewBox="0 0 560 ${Math.max(85, 35 + rows.length * row)}" preserveAspectRatio="xMidYMid meet">${axis(x, top, width, row * rows.length, max, metricUnits[key])}`;
+        rows.forEach((strategy, i) => { const y = top + i * row + 9, mean = summaries[state.scenario][strategy][key].mean, active = !state.highlighted || state.highlighted === strategy; svg += `<text x="${x - 9}" y="${y + 14}" text-anchor="end" class="chart-label">${esc(strategy)}</text><line x1="${x}" y1="${y + 11}" x2="${x + width}" y2="${y + 11}" class="chart-track"/>`; evaluations[state.scenario][strategy].forEach((item, seedIndex) => { const value = item[key]; if (value == null) { svg += `<text x="${x + 8}" y="${y + 15}" class="chart-small-value">Unavailable</text>`; return; } const cx = x + width * value * pct(key) / max, jitter = seedIndex % 2 ? 4 : -4, nodeId = `${id}-${strategy}-${item.seed}`; svg += `<circle id="${esc(nodeId)}" cx="${cx}" cy="${y + 11 + jitter}" r="5" fill="${colors[strategy]}" class="chart-dot ${active ? "" : "is-dimmed"}"/>`; }); if (mean == null) return; const mx = x + width * mean * pct(key) / max; svg += `<line x1="${mx}" y1="${y + 3}" x2="${mx}" y2="${y + 19}" stroke="#17233f" stroke-width="3" class="mean-marker"/><text x="${Math.min(mx + 7, x + width - 2)}" y="${y + 5}" class="chart-small-value">mean ${format(mean, key)}</text>`; });
+        mount(id, svg + "</svg>");
+        rows.forEach(strategy => evaluations[state.scenario][strategy].forEach(item => { const node = document.getElementById(`${id}-${strategy}-${item.seed}`); if (node) bindTip(node, `<strong>${esc(strategy)}</strong><br>${esc(scenarioLabels[state.scenario])}<br>${esc(metricLabels[key])}: ${format(item[key], key)} ${metricUnits[key]}<br>Seed: ${item.seed}`); })); finishChart(id);
+    }
+
+    function renderScatter() {
+        const rows = visible(), points = rows.map(strategy => ({strategy, x: summaries.overall[strategy].resource_utilization.mean * 100, y: summaries.overall[strategy].unmet_allocation_rate.mean * 100})), x = 72, y = 16, width = 570, height = 190, maxX = Math.max(...points.map(point => point.x), 1) * 1.12, maxY = Math.max(...points.map(point => point.y), 1) * 1.15;
+        let svg = `<svg viewBox="0 0 700 245" preserveAspectRatio="xMidYMid meet"><line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + height}" class="chart-axis"/><text x="${x + width / 2}" y="236" text-anchor="middle" class="chart-axis-label">Resource utilization (%)</text><text transform="translate(14 ${y + height / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-label">Unmet allocation (%)</text>`;
+        points.forEach(point => { const cx = x + width * point.x / maxX, cy = y + height - height * point.y / maxY, selected = state.highlighted === point.strategy ? "is-highlighted" : ""; svg += `<circle cx="${cx}" cy="${cy}" r="8" fill="${colors[point.strategy]}" class="chart-dot scatter-point ${selected}" data-strategy="${esc(point.strategy)}"/><text x="${cx + 11}" y="${cy + 4}" class="chart-small-value">${esc(point.strategy)}</text>`; });
+        mount("utilization-scatter", svg + "</svg>");
+        document.querySelectorAll("#utilization-scatter .scatter-point").forEach(node => { const strategy = node.dataset.strategy, point = points.find(item => item.strategy === strategy); bindTip(node, `<strong>${esc(strategy)}</strong><br>Resource utilization: ${point.x.toFixed(2)}%<br>Unmet allocation: ${point.y.toFixed(2)}%`); node.addEventListener("click", () => { state.highlighted = state.highlighted === strategy ? null : strategy; renderAll(); }); });
+    }
+
+    function renderPriority() {
+        const keys = ["priority_wait_critical", "priority_wait_high", "priority_wait_moderate", "priority_wait_low"], labels = ["Critical", "High", "Moderate", "Low"], rows = visible(), x = 80, width = 570, height = 190, y = 16, values = rows.flatMap(strategy => keys.map(key => summaries.overall[strategy][key].mean).filter(value => value != null)), max = Math.max(...values, 1) * 1.2, groupW = width / keys.length;
+        let svg = `<svg viewBox="0 0 700 245" preserveAspectRatio="xMidYMid meet"><line x1="${x}" y1="${y + height}" x2="${x + width}" y2="${y + height}" class="chart-axis"/><text x="${x + width / 2}" y="236" text-anchor="middle" class="chart-axis-label">Priority category</text><text transform="translate(15 ${y + height / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-label">Estimated minutes</text>`;
+        keys.forEach((key, c) => { const base = x + c * groupW; svg += `<text x="${base + groupW / 2}" y="${y + height + 20}" text-anchor="middle" class="chart-axis-label">${labels[c]}</text>`; rows.forEach((strategy, i) => { const value = summaries.overall[strategy][key].mean, barW = groupW / 6, bx = base + 10 + i * (barW + 5), active = !state.highlighted || state.highlighted === strategy; if (value == null) { svg += `<rect x="${bx}" y="${y + height - 12}" width="${barW}" height="12" rx="3" class="missing-bar ${active ? "" : "is-dimmed"}" data-strategy="${esc(strategy)}" data-key="${key}"/><text x="${bx + barW / 2}" y="${y + height - 16}" text-anchor="middle" class="chart-small-value">N/A</text>`; return; } const h = height * value / max, by = y + height - h; svg += `<rect x="${bx}" y="${by}" width="${barW}" height="${h}" rx="3" fill="${colors[strategy]}" class="priority-bar ${active ? "" : "is-dimmed"} ${state.highlighted === strategy ? "is-highlighted" : ""}" data-strategy="${esc(strategy)}" data-key="${key}"/>`; }); });
+        mount("priority-chart", svg + "</svg>");
+        document.querySelectorAll("#priority-chart .priority-bar, #priority-chart .missing-bar").forEach(node => { const strategy = node.dataset.strategy, key = node.dataset.key; if (!strategy || !key) return; const value = summaries.overall[strategy][key].mean; bindTip(node, `<strong>${esc(strategy)}</strong><br>${esc(labels[keys.indexOf(key)])} priority estimated wait<br>${value == null ? "Unavailable (missing saved value)" : `${format(value, key)} minutes`}`); });
+    }
+
+    function renderTable() { const body = document.getElementById("research-scenario-table-body"), caption = document.getElementById("selected-scenario-caption"); if (!body) return; body.innerHTML = visible().map((strategy, index) => { const metrics = summaries[state.scenario][strategy], composite = metrics.unmet_allocation_rate.mean + metrics.load_imbalance.mean; return `<tr class="${state.highlighted === strategy ? "is-highlighted" : ""}"><td><span class="strategy-swatch strategy-${strategyOrder.indexOf(strategy) + 1}"></span>${esc(strategy)}</td><td>${composite.toFixed(5)}</td><td>${metrics.avg_estimated_wait_minutes.display}</td><td>${metrics.unmet_allocation_rate.display}</td><td>${metrics.avg_distance_km.display}</td></tr>`; }).join(""); if (caption) caption.textContent = `${scenarioLabels[state.scenario]} · values are directly read from the saved scenario rows.`; }
+    function updateControls() { document.querySelectorAll(".research-scenario-tab").forEach(tab => { const active = new URL(tab.href, window.location.href).searchParams.get("scenario") === state.scenario; tab.classList.toggle("is-active", active); tab.setAttribute("aria-current", active ? "page" : "false"); }); document.querySelectorAll(".strategy-filter").forEach(button => { const active = state.visible.has(button.dataset.strategy); button.classList.toggle("is-selected", active); button.setAttribute("aria-pressed", active ? "true" : "false"); }); }
+    function renderAll() { renderComposite(); renderHeatmap(); renderDots("dot-wait", "avg_estimated_wait_minutes"); renderDots("dot-unmet", "unmet_allocation_rate"); renderDots("dot-distance", "avg_distance_km"); renderDots("dot-imbalance", "load_imbalance"); renderScatter(); renderPriority(); renderTable(); updateControls(); }
+    function setScenario(scenario) { if (!scenarioOrder.includes(scenario)) return; state.scenario = scenario; window.history.replaceState({}, "", `/research?scenario=${encodeURIComponent(scenario)}`); hideTip(); renderAll(); }
+    document.querySelectorAll(".research-scenario-tab").forEach(tab => { tab.addEventListener("click", event => { event.preventDefault(); setScenario(new URL(tab.href, window.location.href).searchParams.get("scenario")); }); tab.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setScenario(new URL(tab.href, window.location.href).searchParams.get("scenario")); } }); });
+    document.querySelectorAll(".strategy-filter").forEach(button => button.addEventListener("click", () => { const strategy = button.dataset.strategy; if (state.visible.has(strategy) && state.visible.size === 1) return; if (state.visible.has(strategy)) state.visible.delete(strategy); else state.visible.add(strategy); if (state.highlighted && !state.visible.has(state.highlighted)) state.highlighted = null; renderAll(); }));
+    document.getElementById("reset-research-view")?.addEventListener("click", () => { state.visible = new Set(strategyOrder); state.highlighted = null; renderAll(); });
+    renderAll();
+})();
+</script>
+{% endif %}
+{% endblock %}
